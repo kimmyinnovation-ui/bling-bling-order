@@ -22,7 +22,7 @@
     <button type="submit">提交預約</button>
   </form>
   <div id="status"></div>
-  <p><a id="waLink" href="https://wa.me/90266168" target="_blank" rel="noopener">直接 WhatsApp 9026 6168 查詢</a></p>
+<p><a id="waLink" href="https://wa.me/90266168" target="_blank" rel="noopener">按此打開 WhatsApp 9026 6168 傳送預約（請記得按「傳送」按鈕才算完成聯繫）</a></p>
 
   <script>
     const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxEoCkJWA0SwPfpLAKtBVk6n7ulXzn4yQiYrxYI6zprY8QMD8HFx6RTEh5sEdiZ59TJQA/exec";
@@ -41,6 +41,9 @@
         service: formData.get("service").trim(),
         datetime: formData.get("datetime").trim()
       };
+const submitBtn = e.target.querySelector('button[type="submit"]');
+submitBtn.disabled = true;
+submitBtn.textContent = "傳送中，請稍候...";
 
       statusEl.textContent = "傳送中...";
       try {
@@ -50,7 +53,8 @@
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
         });
-        statusEl.textContent = "已提交！你亦可以按下方 WhatsApp 聯絡我哋確認。";
+        statusEl.textContent = "預約資料已記錄！請再按下方 WhatsApp 連結並按下「傳送」，以便我們即時與你確認。";
+
         const msg = encodeURIComponent(
           `你好，我啱啱提交咗預約：\n姓名：${payload.name}\n電話：${payload.phone}\n項目：${payload.service}\n時段：${payload.datetime}`
         );
