@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bling Bling Order｜叮叮噹預約</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 520px; margin: 32px auto; padding: 0 16px; }
+    label { display: block; margin-top: 12px; font-weight: 600; }
+    input, select, button { width: 100%; padding: 10px; margin-top: 6px; box-sizing: border-box; font-size: 16px; }
+    button { margin-top: 18px; cursor: pointer; }
+    #status { margin-top: 14px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>Bling Bling Order｜叮叮噹</h1>
+  <form id="bookingForm">
+    <label>姓名 <input name="name" required placeholder="例如：陳小姐" /></label>
+    <label>WhatsApp 號碼 <input name="phone" required placeholder="例如：9026 6168" /></label>
+    <label>預約項目 <input name="service" required placeholder="例如：美甲／飾品訂製" /></label>
+    <label>首選時段 <input name="datetime" required placeholder="例如：下週五 15:00" /></label>
+    <button type="submit">提交預約</button>
+  </form>
+  <div id="status"></div>
+  <p><a id="waLink" href="https://wa.me/90266168" target="_blank" rel="noopener">直接 WhatsApp 9026 6168 查詢</a></p>
+
+  <script>
+    const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyItAzkIk9qOHJ72x7s6OsEKDw6cPh3EY9TyiRwfgf5EpK9WOexMMt_e4YBUoAiiJmpZw/exec";
+    const OWNER_WA = "90266168";
+
+    document.getElementById("bookingForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const statusEl = document.getElementById("status");
+      const formData = new FormData(e.target);
+      const payload = {
+        submittedAt: new Date().toISOString(),
+        name: formData.get("name").trim(),
+        phone: formData.get("phone").trim(),
+        service: formData.get("service").trim(),
+        datetime: formData.get("datetime").trim()
+      };
+
+      statusEl.textContent = "傳送中...";
+      try {
+        await fetch(WEBHOOK_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        statusEl.textContent = "已提交！你亦可以按下方 WhatsApp 聯絡我哋確認。";
+        const msg = encodeURIComponent(
+          `你好，我啱啱提交咗預約：\n姓名：${payload.name}\n電話：${payload.phone}\n項目：${payload.service}\n時段：${payload.datetime}`
+        );
+        document.getElementById("waLink").href = `https://wa.me/${OWNER_WA}?text=${msg}`;
+        e.target.reset();
+      } catch (err) {
+        statusEl.textContent = "傳送失敗，請直接點下方 WhatsApp 9026 6168 聯絡。";
+      }
+    });
+  </script>
+</body>
+</html>
