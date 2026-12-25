@@ -53,6 +53,8 @@ submitBtn.textContent = "傳送中，請稍候...";
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
         });
+submitBtn.disabled = false;
+submitBtn.textContent = "提交預約";     
         statusEl.textContent = "預約資料已記錄！請再按下方 WhatsApp 連結並按下「傳送」，以便我們即時與你確認。";
 
         const msg = encodeURIComponent(
