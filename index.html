@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bling Bling Order｜叮叮噹餐牌</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", sans-serif;
+      background: linear-gradient(135deg, #fffbe6 0%, #e6f7f0 100%);
+      color: #465a54; margin: 0; padding: 20px 14px 92px;
+      display: flex; justify-content: center;
+    }
+    .card {
+      background: #fff; width: 100%; max-width: 480px; padding: 24px 20px;
+      border-radius: 24px; border: 2px solid #fdf3c7;
+      box-shadow: 0 12px 32px rgba(102, 187, 159, 0.16);
+    }
+    h1 { font-size: clamp(22px, 6.2vw, 28px); line-height: 1.15; text-align: center; color: #265c57; margin: 0; }
+    .subtitle { text-align: center; font-size: 14px; margin: 6px 0 14px; }
+    .page-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .tab-btn { padding: 10px 6px; border-radius: 12px; border: 1.5px solid #d9efe6; background: #fffdf2; color: #265c57; font-weight: 700; }
+    .tab-btn.active { background: linear-gradient(135deg, #6bd3b2, #3fb08e); color: #fff; border-color: transparent; }
+    .page { display: none; } .page.active { display: block; }
+    .cat-pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; }
+    .cat-pill { flex: 0 0 auto; padding: 6px 12px; border-radius: 999px; border: 1px solid #cce7dd; background: #f5fbf8; color: #265c57; font-size: 13px; }
+    .cat-pill.active { background: #265c57; color: #fff; }
+    .menu-item { display: grid; grid-template-columns: 80px 1fr; gap: 12px; padding: 10px; border: 1.5px solid #e6f3ed; border-radius: 16px; background: #fffdf8; margin-bottom: 10px; }
+    .menu-thumb { width: 80px; height: 80px; border-radius: 12px; object-fit: cover; background: #fdf3c7; }
+    .menu-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
+    .price { font-weight: 800; color: #265c57; }
+    .qty-box { display: flex; align-items: center; gap: 8px; }
+    .qty-btn { width: 28px; height: 28px; border-radius: 999px; border: 1.5px solid #6bd3b2; background: #fff; color: #265c57; font-weight: 700; }
+    .cart-box, label, input, select, textarea { width: 100%; }
+    .cart-box { border: 1.5px solid #d9efe6; border-radius: 16px; padding: 12px; background: #fffdf2; }
+    label { display: block; margin-top: 14px; font-weight: 700; color: #1f2d2a; }
+    input, select, textarea { padding: 12px; margin-top: 6px; border: 1.5px solid #d9efe6; border-radius: 12px; background: #fffdf2; font-size: 15px; }
+    .slot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+    .slot-btn { padding: 9px 6px; border-radius: 10px; border: 1.5px solid #d9efe6; background: #fffdf8; color: #265c57; font-weight: 700; font-size: 14px; }
+    .slot-btn.active { background: #265c57; color: #fff; border-color: #265c57; }
+    .cta, button[type="submit"] { width: 100%; margin-top: 16px; padding: 13px; border: none; border-radius: 999px; background: linear-gradient(135deg, #6bd3b2, #3fb08e); color: #fff; font-size: 16px; font-weight: 700; }
+    #status { margin-top: 12px; padding: 12px; border-radius: 12px; background: #fff8d6; text-align: center; font-weight: 600; }
+    #status:empty { display: none; }
+    #waLink { display: block; margin-top: 12px; padding: 12px; border-radius: 999px; background: #25d366; color: #fff; text-decoration: none; text-align: center; font-weight: 700; }
+    .sticky-bar { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1.5px solid #e2f1ea; padding: 10px 16px; display: flex; justify-content: center; }
+    .sticky-inner { width: 100%; max-width: 480px; display: flex; justify-content: space-between; align-items: center; }
+    .sticky-btn { padding: 10px 18px; border: none; border-radius: 999px; background: #265c57; color: #fff; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div style="display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;">
+      <h1>Bling Bling Order<br />｜叮叮噹</h1>
+      <svg viewBox="0 0 56 56" width="38" height="38" aria-hidden="true">
+        <path d="M28 4 L35 20 L52 22 L39 34 L42 51 L28 42 L14 51 L17 34 L4 22 L21 20 Z" fill="#f9e39c" stroke="#7c6d53" stroke-width="1.8"/>
+        <circle cx="22" cy="27" r="2" fill="#5c4f3c"/><circle cx="34" cy="27" r="2" fill="#5c4f3c"/>
+        <path d="M23 33 Q28 38 33 33" fill="none" stroke="#5c4f3c" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <p class="subtitle">餐牌式預約 ✨ 日曆揀期＋時段</p>
+    <div class="page-tabs">
+      <button type="button" class="tab-btn active" data-page="menu">1. 餐牌</button>
+      <button type="button" class="tab-btn" data-page="cart">2. 落單 (<span id="tabCount">0</span>)</button>
+      <button type="button" class="tab-btn" data-page="order">3. 預約</button>
+    </div>
+    <section id="page-menu" class="page active">
+      <div class="cat-pills" id="catPills"></div>
+      <div id="menuList"></div>
+      <button type="button" class="cta" id="goCartBtn">前往核對已選項目</button>
+    </section>
+
+    <section id="page-cart" class="page">
+      <div class="cart-box" id="cartList"></div>
+      <button type="button" class="cta" id="goOrderBtn">帶入預約表單</button>
+    </section>
+
+    <section id="page-order" class="page">
+      <form id="bookingForm">
+        <label for="f-name">姓名</label>
+        <input id="f-name" name="name" required placeholder="例如：陳小姐" />
+        <label for="f-phone">WhatsApp 號碼</label>
+        <input id="f-phone" name="phone" required placeholder="例如：9026 6168" />
+        <label for="f-service">預約項目（可由餐牌自動帶入）</label>
+        <textarea id="f-service" name="service" required placeholder="例如：美甲 / Facial / 髮型"></textarea>
+        <label for="f-date">選擇日期（日曆）</label>
+        <input id="f-date" name="date" type="date" required />
+        <label>選擇時段</label>
+        <div class="slot-grid" id="slotGrid"></div>
+        <input id="f-time" name="time" type="hidden" required />
+        <button type="submit">提交預約</button>
+      </form>
+    </section>
+
+    <div id="status"></div>
+    <p><a id="waLink" href="https://wa.me/85290266168" target="_blank" rel="noopener">按此打開 WhatsApp 9026 6168 傳送預約（請記得按「傳送」按鈕才算完成聯繫）</a></p>
+  </div>
+
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <div>已選 <strong id="barCount">0</strong> 項・<strong>HK$<span id="barTotal">0</span></strong></div>
+      <button type="button" class="sticky-btn" id="barActionBtn">去預約</button>
+    </div>
+  </div>
+  <script>
+    const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxEoCkJWA0SwPfpLAKtBVk6n7ulXzn4yQiYrxYI6zprY8QMD8HFx6RTEh5sEdiZ59TJQA/exec";
+    const OWNER_WA = "85290266168";
+    const SLOTS = ["11:00", "12:00", "14:00", "15:00", "17:00", "18:00", "19:30"];
+    const svgImg = (t, c) => "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><rect width="160" height="160" fill="${c}"/><text x="80" y="88" font-size="20" text-anchor="middle" fill="#265c57">${t}</text></svg>`);
+    const MENU = [
+      { id: "f1", cat: "Facial", name: "基礎補水重置 Facial", desc: "60 分鐘・清潔導入", price: 600, unit: "", img: svgImg("FACIAL", "#eef8f5") },
+      { id: "f2", cat: "Facial", name: "亮肌提亮 Facial", desc: "75 分鐘・均勻膚色", price: 800, unit: "", img: svgImg("GLOW", "#fff5d6") },
+      { id: "n1", cat: "美甲", name: "軟 Gel 單色／貓眼", desc: "60 分鐘・修甲上色", price: 338, unit: "", img: svgImg("NAIL", "#e6f7f0") },
+      { id: "n2", cat: "美甲", name: "Bling Bling 閃石款", desc: "90 分鐘・立體鑽飾", price: 468, unit: "", img: svgImg("BLING", "#fdf3c7") },
+      { id: "h1", cat: "髮型", name: "洗剪吹造型", desc: "60 分鐘・按面形修剪", price: 500, unit: " 起", img: svgImg("CUT", "#e9f4f0") },
+      { id: "h2", cat: "髮型", name: "染髮／焗油護理", desc: "視長度與髮質報價", price: 650, unit: " 起", img: svgImg("COLOR", "#fff8e7") },
+      { id: "a1", cat: "加購", name: "卸甲／眼部按摩", desc: "可配搭時段加購", price: 150, unit: "", img: svgImg("ADD", "#f3f7f5") }
+    ];
+    const cart = {}; let activeCat = "全部"; let activePage = "menu"; let selectedSlot = SLOTS[0];
+    const dateEl = document.getElementById("f-date");
+    const todayStr = new Date().toISOString().slice(0, 10);
+    dateEl.min = todayStr; dateEl.value = todayStr;
+    const renderSlots = () => {
+      const g = document.getElementById("slotGrid");
+      document.getElementById("f-time").value = selectedSlot;
+      g.innerHTML = SLOTS.map(s => `<button type="button" class="slot-btn ${s === selectedSlot ? "active" : ""}">${s}</button>`).join("");
+      g.querySelectorAll(".slot-btn").forEach((b, i) => b.onclick = () => { selectedSlot = SLOTS[i]; renderSlots(); });
+    };
+    const summary = () => {
+      let count = 0, total = 0; const lines = [];
+      MENU.forEach(m => { const q = cart[m.id] || 0; if (q) { count += q; total += q * m.price; lines.push(`${m.name} x${q} (HK$${q * m.price}${m.unit})`); } });
+      return { count, total, lines };
+    };
+    const syncField = () => { const { lines, total } = summary(); if (lines.length) document.getElementById("f-service").value = `${lines.join("、")}（合計 HK$${total}）`; };
+    const switchPage = p => {
+      activePage = p;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.page === p));
+      document.querySelectorAll(".page").forEach(x => x.classList.toggle("active", x.id === `page-${p}`));
+      if (p === "cart") renderCart(); if (p === "order") syncField();
+      document.getElementById("barActionBtn").textContent = p === "order" ? "返回餐牌" : "去預約";
+    };
+    const renderCats = () => {
+      const cats = ["全部", ...new Set(MENU.map(m => m.cat))];
+      const el = document.getElementById("catPills");
+      el.innerHTML = cats.map(c => `<button type="button" class="cat-pill ${c === activeCat ? "active" : ""}">${c}</button>`).join("");
+      el.querySelectorAll(".cat-pill").forEach((b, i) => b.onclick = () => { activeCat = cats[i]; renderCats(); renderMenu(); });
+    };
+    const renderMenu = () => {
+      const list = activeCat === "全部" ? MENU : MENU.filter(m => m.cat === activeCat);
+      document.getElementById("menuList").innerHTML = list.map(m => `<div class="menu-item"><img class="menu-thumb" src="${m.img}" alt="${m.name}" /><div><strong>${m.name}</strong><div style="font-size:12px;color:#61756f">${m.desc}</div><div class="menu-bottom"><span class="price">HK$${m.price}${m.unit}</span><div class="qty-box"><button type="button" class="qty-btn" onclick="adj('${m.id}',-1)">−</button><span>${cart[m.id] || 0}</span><button type="button" class="qty-btn" onclick="adj('${m.id}',1)">+</button></div></div></div></div>`).join("");
+      const { count, total } = summary();
+      document.getElementById("tabCount").textContent = document.getElementById("barCount").textContent = count;
+      document.getElementById("barTotal").textContent = total;
+    };
+    window.adj = (id, d) => { const n = (cart[id] || 0) + d; if (n <= 0) delete cart[id]; else cart[id] = n; renderMenu(); if (activePage === "cart") renderCart(); syncField(); };
+    const renderCart = () => {
+      const { lines, total } = summary();
+      document.getElementById("cartList").innerHTML = lines.length ? lines.map(l => `<div style="padding:6px 0">${l}</div>`).join("") + `<hr><strong>合計 HK$${total}</strong>` : "未揀項目，可去餐牌加選或直接填寫預約。";
+    };
+    document.querySelectorAll(".tab-btn").forEach(b => b.onclick = () => switchPage(b.dataset.page));
+    document.getElementById("goCartBtn").onclick = () => switchPage("cart");
+    document.getElementById("goOrderBtn").onclick = () => switchPage("order");
+    document.getElementById("barActionBtn").onclick = () => switchPage(activePage === "order" ? "menu" : "order");
+    document.getElementById("bookingForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const fd = new FormData(e.target), btn = e.target.querySelector("button[type='submit']"), st = document.getElementById("status");
+      const datetime = `${fd.get("date")} ${fd.get("time") || selectedSlot}`;
+      const payload = { submittedAt: new Date().toISOString(), name: fd.get("name").trim(), phone: fd.get("phone").trim(), service: fd.get("service").trim(), datetime };
+      btn.disabled = true; btn.textContent = "傳送中..."; st.textContent = "傳送中...";
+      try {
+        await fetch(WEBHOOK_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
+        const waText = `Bling Bling Order｜叮叮噹：\n姓名：${payload.name}\nWhatsApp：${payload.phone}\n項目：${payload.service}\n時段：${payload.datetime}`;
+        document.getElementById("waLink").href = `https://wa.me/${OWNER_WA}?text=${encodeURIComponent(waText)}`;
+        e.target.reset(); dateEl.value = todayStr; selectedSlot = SLOTS[0]; renderSlots();
+        Object.keys(cart).forEach(k => delete cart[k]); renderMenu();
+        st.textContent = "預約資料已記錄！請再按下方 WhatsApp 連結並按下「傳送」。";
+      } catch { st.textContent = "傳送失敗，請直接點下方 WhatsApp 9026 6168 聯絡。"; }
+      btn.disabled = false; btn.textContent = "提交預約";
+    });
+    renderCats(); renderMenu(); renderSlots();
+  </script>
+</body>
+</html>
