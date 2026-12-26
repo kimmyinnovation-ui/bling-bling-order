@@ -160,7 +160,7 @@
   </div>
 
   <script>
-    const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxEoCkJWA0SwPfpLAKtBVk6n7ulXzn4yQiYrxYI6zprY8QMD8HFx6RTEh5sEdiZ59TJQA/exec";
+    const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwxX4deghG6l0FT-jKjurxTQ9bfs7uBQonxXKt55x_aeXkWM89ZR7l5XmKrjmn1YKkAag/exec";
     const WHATSAPP_TARGET = "85290266168";
 
     const PLANS = [
@@ -271,6 +271,7 @@
     function switchTab(name) {
       document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab === name));
       document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + name));
+      document.querySelector(".bar").style.display = name === "book" ? "none" : "block";
     }
 
     document.querySelectorAll(".tab").forEach(t => t.onclick = () => switchTab(t.dataset.tab));
@@ -298,7 +299,8 @@
         gender,
         service: text,
         items: text,
-        slot: slotText
+        slot: slotText,
+        datetime: slotText
       };
 
       const msg = [
