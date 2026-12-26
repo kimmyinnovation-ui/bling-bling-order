@@ -57,14 +57,23 @@ submitBtn.disabled = false;
 submitBtn.textContent = "提交預約";     
         statusEl.textContent = "預約資料已記錄！請再按下方 WhatsApp 連結並按下「傳送」，以便我們即時與你確認。";
 
-        const msg = encodeURIComponent(
-          `你好，我啱啱提交咗預約：\n姓名：${payload.name}\n電話：${payload.phone}\n項目：${payload.service}\n時段：${payload.datetime}`
-        );
-        document.getElementById("waLink").href = `https://wa.me/${OWNER_WA}?text=${msg}`;
+       const waText =
+  `你好，我想預約 Bling Bling Order｜叮叮噹：\n` +
+  `姓名：${payload.name}\n` +
+  `WhatsApp：${payload.phone}\n` +
+  `項目：${payload.service}\n` +
+  `時段：${payload.datetime}`;
+
+const waLinkEl = document.getElementById("waLink");
+if (waLinkEl) {
+  waLinkEl.href = `https://wa.me/85290266168?text=${encodeURIComponent(waText)}`;
+}
         e.target.reset();
       } catch (err) {
-        statusEl.textContent = "傳送失敗，請直接點下方 WhatsApp 9026 6168 聯絡。";
-      }
+  submitBtn.disabled = false;
+  submitBtn.textContent = "提交預約";
+  statusEl.textContent = "傳送失敗，請直接點下方 WhatsApp 9026 6168 聯絡。";
+}
     });
   </script>
 </body>
