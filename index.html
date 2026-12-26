@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bling Bling Order｜叮叮噹預約</title>
-      <style>
+  <style>
     * { box-sizing: border-box; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", sans-serif;
@@ -111,22 +111,22 @@
   </style>
 </head>
 <body>
-  <h1>Bling Bling Order｜叮叮噹</h1>
-  <form id="bookingForm">
-    <label>姓名 <input name="name" required placeholder="例如：陳小姐" /></label>
-    <label>WhatsApp 號碼 <input name="phone" required placeholder="例如：9026 6168" /></label>
-    <label>預約項目 <input name="service" required placeholder="例如：美甲／飾品訂製" /></label>
-    <label>首選時段 <input name="datetime" required placeholder="例如：下週五 15:00" /></label>
-    <button type="submit">提交預約</button>
-  </form>
-  <div id="status"></div>
-<p><a id="waLink" href="https://wa.me/90266168" target="_blank" rel="noopener">按此打開 WhatsApp 9026 6168 傳送預約（請記得按「傳送」按鈕才算完成聯繫）</a></p>
+  <div class="card">
+    <h1>Bling Bling Order｜叮叮噹</h1>
+    <form id="bookingForm">
+      <label>姓名 <input name="name" required placeholder="例如：陳小姐" /></label>
+      <label>WhatsApp 號碼 <input name="phone" required placeholder="例如：9026 6168" /></label>
+      <label>預約項目 <input name="service" required placeholder="例如：美甲／飾品訂製" /></label>
+      <label>首選時段 <input name="datetime" required placeholder="例如：下週五 15:00" /></label>
+      <button type="submit">提交預約</button>
+    </form>
+    <div id="status"></div>
+    <p><a id="waLink" href="https://wa.me/85290266168" target="_blank" rel="noopener">按此打開 WhatsApp 9026 6168 傳送預約（請記得按「傳送」按鈕才算完成聯繫）</a></p>
+  </div>
 
   <script>
     const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxEoCkJWA0SwPfpLAKtBVk6n7ulXzn4yQiYrxYI6zprY8QMD8HFx6RTEh5sEdiZ59TJQA/exec";
-
-
-    const OWNER_WA = "90266168";
+    const OWNER_WA = "85290266168";
 
     document.getElementById("bookingForm").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -139,11 +139,11 @@
         service: formData.get("service").trim(),
         datetime: formData.get("datetime").trim()
       };
-const submitBtn = e.target.querySelector('button[type="submit"]');
-submitBtn.disabled = true;
-submitBtn.textContent = "傳送中，請稍候...";
-
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+      submitBtn.disabled = true;
+      submitBtn.textContent = "傳送中，請稍候...";
       statusEl.textContent = "傳送中...";
+
       try {
         await fetch(WEBHOOK_URL, {
           method: "POST",
@@ -151,28 +151,30 @@ submitBtn.textContent = "傳送中，請稍候...";
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
         });
-submitBtn.disabled = false;
-submitBtn.textContent = "提交預約";     
-        statusEl.textContent = "預約資料已記錄！請再按下方 WhatsApp 連結並按下「傳送」，以便我們即時與你確認。";
 
-       const waText =
-  `你好，我想預約 Bling Bling Order｜叮叮噹：\n` +
-  `姓名：${payload.name}\n` +
-  `WhatsApp：${payload.phone}\n` +
-  `項目：${payload.service}\n` +
-  `時段：${payload.datetime}`;
+        const waText =
+          `你好，我想預約 Bling Bling Order｜叮叮噹：\n` +
+          `姓名：${payload.name}\n` +
+          `WhatsApp：${payload.phone}\n` +
+          `項目：${payload.service}\n` +
+          `時段：${payload.datetime}`;
 
-const waLinkEl = document.getElementById("waLink");
-if (waLinkEl) {
-  waLinkEl.href = `https://wa.me/85290266168?text=${encodeURIComponent(waText)}`;
-}
+        const waLinkEl = document.getElementById("waLink");
+        if (waLinkEl) {
+          waLinkEl.href = `https://wa.me/${OWNER_WA}?text=${encodeURIComponent(waText)}`;
+        }
+
         e.target.reset();
+        statusEl.textContent = "預約資料已記錄！請再按下方 WhatsApp 連結並按下「傳送」，以便我們即時與你確認。";
+        submitBtn.disabled = false;
+        submitBtn.textContent = "提交預約";
       } catch (err) {
-  submitBtn.disabled = false;
-  submitBtn.textContent = "提交預約";
-  statusEl.textContent = "傳送失敗，請直接點下方 WhatsApp 9026 6168 聯絡。";
-}
+        submitBtn.disabled = false;
+        submitBtn.textContent = "提交預約";
+        statusEl.textContent = "傳送失敗，請直接點下方 WhatsApp 9026 6168 聯絡。";
+      }
     });
   </script>
 </body>
+
 </html>
