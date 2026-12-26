@@ -40,8 +40,7 @@
       color: #465a54;
       margin: 0 0 18px;
     }
-
-        label {
+    label {
       display: flex;
       align-items: center;
       gap: 7px;
@@ -56,7 +55,6 @@
       flex: 0 0 18px;
       display: inline-block;
     }
-
     input, select {
       width: 100%;
       padding: 12px 14px;
@@ -129,33 +127,30 @@
 </head>
 <body>
   <div class="card">
-  
-<svg class="bg-doodles" viewBox="0 0 440 120" aria-hidden="true" style="width:100%;height:auto;display:block;margin-bottom:4px;">
-  <!-- 左上星星與小點 -->
-  <path d="M44 26 L48 38 L60 42 L48 46 L44 58 L40 46 L28 42 L40 38 Z" fill="#f7df9c" stroke="#8c7a5b" stroke-width="1.5"/>
-  <circle cx="72" cy="22" r="3" fill="#e8cfa0"/>
-  <!-- 右上小花 -->
-  <g transform="translate(375,34)">
-    <circle cx="0" cy="-9" r="6.5" fill="#f7e3c8" stroke="#8c7a5b" stroke-width="1.2"/>
-    <circle cx="8.5" cy="-2.5" r="6.5" fill="#f7e3c8" stroke="#8c7a5b" stroke-width="1.2"/>
-    <circle cx="5.5" cy="7.5" r="6.5" fill="#f7e3c8" stroke="#8c7a5b" stroke-width="1.2"/>
-    <circle cx="-5.5" cy="7.5" r="6.5" fill="#f7e3c8" stroke="#8c7a5b" stroke-width="1.2"/>
-    <circle cx="-8.5" cy="-2.5" r="6.5" fill="#f7e3c8" stroke="#8c7a5b" stroke-width="1.2"/>
-    <circle cx="0" cy="0" r="4" fill="#fff8e7" stroke="#8c7a5b" stroke-width="1"/>
-  </g>
-  <!-- 笑臉星星 -->
-  <g transform="translate(330,78)">
-    <path d="M0 -24 L7 -8 L24 -6 L11 6 L14 23 L0 14 L-14 23 L-11 6 L-24 -6 L-7 -8 Z" fill="#f9e39c" stroke="#7c6d53" stroke-width="1.8" stroke-linejoin="round"/>
-    <circle cx="-6" cy="-1" r="2" fill="#5c4f3c"/>
-    <circle cx="6" cy="-1" r="2" fill="#5c4f3c"/>
-    <path d="M-5 5 Q0 10 5 5" fill="none" stroke="#5c4f3c" stroke-width="1.8" stroke-linecap="round"/>
-  </g>
-</svg>
+    <svg class="bg-doodles" viewBox="0 0 440 120" aria-hidden="true" style="width:100%;height:auto;display:block;margin-bottom:4px;">
+      <path d="M44 26 L48 38 L60 42 L48 46 L44 58 L40 46 L28 42 L40 38 Z" fill="#f7df9c" stroke="#8c7a5b" stroke-width="1.5"/>
+      <circle cx="72" cy="22" r="3" fill="#e8cfa0"/>
+      <g transform="translate(375,34)">
+        <circle cx="0" cy="-9" r="6.5" fill="#f7e3c8" stroke="#8c7a5b" stroke-width="1.2"/>
+        <circle cx="8.5" cy="-2.5" r="6.5" fill="#f7e3c8" stroke="#8c7a5b" stroke-width="1.2"/>
+        <circle cx="5.5" cy="7.5" r="6.5" fill="#f7e3c8" stroke="#8c7a5b" stroke-width="1.2"/>
+        <circle cx="-5.5" cy="7.5" r="6.5" fill="#f7e3c8" stroke="#8c7a5b" stroke-width="1.2"/>
+        <circle cx="-8.5" cy="-2.5" r="6.5" fill="#f7e3c8" stroke="#8c7a5b" stroke-width="1.2"/>
+        <circle cx="0" cy="0" r="4" fill="#fff8e7" stroke="#8c7a5b" stroke-width="1"/>
+      </g>
+      <g transform="translate(330,78)">
+        <path d="M0 -24 L7 -8 L24 -6 L11 6 L14 23 L0 14 L-14 23 L-11 6 L-24 -6 L-7 -8 Z" fill="#f9e39c" stroke="#7c6d53" stroke-width="1.8" stroke-linejoin="round"/>
+        <circle cx="-6" cy="-1" r="2" fill="#5c4f3c"/>
+        <circle cx="6" cy="-1" r="2" fill="#5c4f3c"/>
+        <path d="M-5 5 Q0 10 5 5" fill="none" stroke="#5c4f3c" stroke-width="1.8" stroke-linecap="round"/>
+      </g>
+    </svg>
 
     <h1>Bling Bling Order｜叮叮噹</h1>
- label>
-          <form id="bookingForm">
-      <label>
+    <p class="subtitle">預約表單 ✨ 期待為你服務！</p>
+
+    <form id="bookingForm">
+      <label for="f-name">
         <svg class="label-icon" viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="12" cy="6.5" r="3.2" fill="#f7e3c8" stroke="#8c7a5b" stroke-width="1.3"/>
           <circle cx="17.2" cy="10.2" r="3.2" fill="#f7e3c8" stroke="#8c7a5b" stroke-width="1.3"/>
@@ -165,59 +160,58 @@
           <circle cx="12" cy="11.5" r="2.6" fill="#fff8e7" stroke="#8c7a5b" stroke-width="1.2"/>
         </svg>
         姓名
-        <input name="name" required placeholder="例如：陳小姐" />
       </label>
+      <input id="f-name" name="name" required placeholder="例如：陳小姐" />
 
-      <label>
+      <label for="f-phone">
         <svg class="label-icon" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M6.6 4.5h2.6c.5 0 .9.3 1 .8l.6 2.8c.1.4 0 .9-.3 1.2l-1.5 1.4a12.5 12.5 0 0 0 5.3 5.3l1.4-1.5c.3-.3.8-.4 1.2-.3l2.8.6c.5.1.8.5.8 1v2.6c0 .6-.4 1-1 1C10.5 20 4 13.5 4 5.5c0-.6.4-1 1-1h1.6Z" fill="#5e6b66"/>
         </svg>
         WhatsApp 號碼
-        <input name="phone" required placeholder="例如：9026 6168" />
       </label>
+      <input id="f-phone" name="phone" required placeholder="例如：9026 6168" />
 
-      <label>
+      <label for="f-service">
         <svg class="label-icon" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M9.5 19.5c-1.4 0-2.5-1.1-2.5-2.5V9.2c0-1.1.9-2 2-2s2 .9 2 2v4.3l3.9-3.9c.8-.8 2-.8 2.8 0 .8.8.8 2 0 2.8l-5.7 5.7c-.7.7-1.6 1.6-2.5 1.6Z" fill="#f7e3c8" stroke="#8c7a5b" stroke-width="1.4" stroke-linejoin="round"/>
           <path d="M17.5 4.2l.8 2.4 2.4.8-2.4.8-.8 2.4-.8-2.4-2.4-.8 2.4-.8.8-2.4Z" fill="#f9e39c"/>
         </svg>
         預約項目
-        <input name="service" required placeholder="例如：美甲 / 飾品訂製" />
       </label>
+      <input id="f-service" name="service" required placeholder="例如：美甲 / 飾品訂製" />
 
-      <label>
+      <label for="f-datetime">
         <svg class="label-icon" viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="12" cy="12" r="8.2" fill="#fffdf6" stroke="#374340" stroke-width="1.8"/>
           <path d="M12 7.5v4.8l3.2 1.9" fill="none" stroke="#374340" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         首選時段
-        <input name="datetime" required placeholder="例如：下週五 15:00" />
       </label>
+      <input id="f-datetime" name="datetime" required placeholder="例如：下週五 15:00" />
 
       <button type="submit">提交預約</button>
     </form>
 
     <div id="status"></div>
     <p><a id="waLink" href="https://wa.me/85290266168" target="_blank" rel="noopener">按此打開 WhatsApp 9026 6168 傳送預約（請記得按「傳送」按鈕才算完成聯繫）</a></p>
-  
-<svg viewBox="0 0 400 56" aria-hidden="true" style="width:100%;height:auto;display:block;margin-top:8px;opacity:0.92;">
-  <g transform="translate(46,10)">
-    <rect x="7" y="16" width="14" height="22" rx="4" fill="#f4e4cf" stroke="#b8a282" stroke-width="1.2"/>
-    <rect x="10" y="5" width="8" height="12" rx="2" fill="#e6dfd3" stroke="#b8a282" stroke-width="1.2"/>
-  </g>
-  <g transform="translate(185,28)">
-    <circle cx="0" cy="-6" r="4.5" fill="#f7e5cf" stroke="#c8b28e" stroke-width="1"/>
-    <circle cx="5.5" cy="-1.5" r="4.5" fill="#f7e5cf" stroke="#c8b28e" stroke-width="1"/>
-    <circle cx="3.5" cy="5" r="4.5" fill="#f7e5cf" stroke="#c8b28e" stroke-width="1"/>
-    <circle cx="-3.5" cy="5" r="4.5" fill="#f7e5cf" stroke="#c8b28e" stroke-width="1"/>
-    <circle cx="-5.5" cy="-1.5" r="4.5" fill="#f7e5cf" stroke="#c8b28e" stroke-width="1"/>
-  </g>
-  <g transform="translate(324,10)">
-    <rect x="7" y="16" width="14" height="22" rx="4" fill="#d9efe6" stroke="#8fb8a8" stroke-width="1.2"/>
-    <rect x="10" y="5" width="8" height="12" rx="2" fill="#e6dfd3" stroke="#b8a282" stroke-width="1.2"/>
-  </g>
-</svg>
 
+    <svg viewBox="0 0 400 56" aria-hidden="true" style="width:100%;height:auto;display:block;margin-top:8px;opacity:0.92;">
+      <g transform="translate(46,10)">
+        <rect x="7" y="16" width="14" height="22" rx="4" fill="#f4e4cf" stroke="#b8a282" stroke-width="1.2"/>
+        <rect x="10" y="5" width="8" height="12" rx="2" fill="#e6dfd3" stroke="#b8a282" stroke-width="1.2"/>
+      </g>
+      <g transform="translate(185,28)">
+        <circle cx="0" cy="-6" r="4.5" fill="#f7e5cf" stroke="#c8b28e" stroke-width="1"/>
+        <circle cx="5.5" cy="-1.5" r="4.5" fill="#f7e5cf" stroke="#c8b28e" stroke-width="1"/>
+        <circle cx="3.5" cy="5" r="4.5" fill="#f7e5cf" stroke="#c8b28e" stroke-width="1"/>
+        <circle cx="-3.5" cy="5" r="4.5" fill="#f7e5cf" stroke="#c8b28e" stroke-width="1"/>
+        <circle cx="-5.5" cy="-1.5" r="4.5" fill="#f7e5cf" stroke="#c8b28e" stroke-width="1"/>
+      </g>
+      <g transform="translate(324,10)">
+        <rect x="7" y="16" width="14" height="22" rx="4" fill="#d9efe6" stroke="#8fb8a8" stroke-width="1.2"/>
+        <rect x="10" y="5" width="8" height="12" rx="2" fill="#e6dfd3" stroke="#b8a282" stroke-width="1.2"/>
+      </g>
+    </svg>
   </div>
 
   <script>
@@ -272,5 +266,4 @@
     });
   </script>
 </body>
-
 </html>
