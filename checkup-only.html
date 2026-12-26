@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HKIPHC 體檢預約｜計劃選單</title>
+  <style>
+    :root {
+      --bg: #f4f7f6;
+      --card: #ffffff;
+      --ink: #1f2d2b;
+      --muted: #5c6f6b;
+      --accent: #1d6f63;
+      --accent-soft: #e6f2ef;
+      --line: #dce5e2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding: 20px 14px 96px;
+    }
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 18px;
+      padding: 22px 18px;
+      box-shadow: 0 10px 30px rgba(20, 40, 36, 0.08);
+    }
+    h1 { margin: 0 0 4px; font-size: 22px; }
+    .sub { margin: 0 0 16px; color: var(--muted); font-size: 13px; }
+    .tabs, .cats { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tab, .cat, .slot {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .tab.active, .cat.active, .slot.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .item {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+    }
+    .tag {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+    .price { font-weight: 700; color: var(--accent); margin-top: 6px; }
+    .qty { display: flex; align-items: center; gap: 8px; }
+    .qty button {
+      width: 30px; height: 30px; border-radius: 50%;
+      border: 1px solid var(--line); background: #fff; font-size: 16px; cursor: pointer;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .field { margin-bottom: 12px; }
+    label { display: block; font-size: 13px; margin-bottom: 5px; font-weight: 600; }
+    input, select {
+      width: 100%; padding: 11px 12px; border: 1px solid var(--line);
+      border-radius: 10px; font-size: 15px; background: #fff;
+    }
+    .slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .slot { border-radius: 10px; text-align: center; }
+    .btn {
+      width: 100%; padding: 13px; border: 0; border-radius: 12px;
+      background: var(--accent); color: #fff; font-size: 15px; font-weight: 600; cursor: pointer;
+    }
+    .note { font-size: 12px; color: var(--muted); margin-top: 10px; line-height: 1.5; }
+    .bar {
+      position: fixed; left: 0; right: 0; bottom: 0;
+      background: #fff; border-top: 1px solid var(--line); padding: 12px 16px;
+    }
+    .bar-in {
+      max-width: 680px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .bar .btn { width: auto; padding: 10px 18px; }
+    .status { margin-top: 10px; font-size: 13px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>健康檢查預約｜HKIPHC 推廣計劃</h1>
+    <p class="sub">餐牌式自選 · 日曆揀期 + 時段（按推廣頁標示整理，實際條款以中心為準）</p>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="menu">1. 計劃</button>
+      <button class="tab" data-tab="cart">2. 落單 (<span id="tabCount">0</span>)</button>
+      <button class="tab" data-tab="book">3. 預約</button>
+    </div>
+
+    <div id="panel-menu" class="panel active">
+      <div class="cats" id="cats"></div>
+      <div id="list"></div>
+    </div>
+
+    <div id="panel-cart" class="panel">
+      <div id="cartList"></div>
+      <p class="note">提示：實際折減、贈品及空腹要求以健康大使確認為準。</p>
+    </div>
+
+    <div id="panel-book" class="panel">
+      <div class="field">
+        <label for="name">姓名</label>
+        <input id="name" placeholder="例如：陳小姐" required />
+      </div>
+      <div class="field">
+        <label for="phone">WhatsApp 號碼</label>
+        <input id="phone" placeholder="例如：9026 6168" required />
+      </div>
+      <div class="field">
+        <label for="gender">性別／組合備註</label>
+        <select id="gender">
+          <option value="女士">女士</option>
+          <option value="男士">男士</option>
+          <option value="二人同行">二人同行</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="date">預約日期</label>
+        <input id="date" type="date" required />
+      </div>
+      <div class="field">
+        <label>首選時段</label>
+        <div class="slots" id="slots"></div>
+      </div>
+      <button class="btn" id="submitBtn" type="button">提交體檢預約</button>
+      <div class="status" id="status"></div>
+      <p class="note">提交後會寫入 Google Sheets（<code>Bookings</code>），並開啟 WhatsApp 預覽訊息。</p>
+    </div>
+  </div>
+
+  <div class="bar">
+    <div class="bar-in">
+      <div id="summary">已選 0 項 · HK$0</div>
+      <button class="btn" id="goBook" type="button">去預約</button>
+    </div>
+  </div>
+
+  <script>
+    const WEBHOOK_URL = "";
+    const WHATSAPP_TARGET = "85290266168";
+
+    const PLANS = [
+      { id: "p1", cat: "全面體檢", tag: "迎新優惠", name: "專科尊尚全面健康檢查（76項參考）", desc: "加倍賞額外再減 $300（以推廣條款為準）", price: 2880, priceLabel: "HK$2,880" },
+      { id: "p2", cat: "全面體檢", tag: "迎新低至", name: "迎新體檢計劃（入門參考）", desc: "推廣頁標示迎新優惠低至 $380", price: 380, priceLabel: "HK$380" },
+      { id: "p3", cat: "全面體檢", tag: "91項套餐", name: "5機3檢皇牌體檢套餐", desc: "全腹超聲波、肺部X光、心電圖、癌症指標等（推廣即減 $3,300）", price: 0, priceLabel: "另行報價" },
+      { id: "p4", cat: "婦科／基因", tag: "77項婦科", name: "婦科尊尚全面健康檢查", desc: "婦科超聲波（子宮/卵巢/膀胱）、柏氏抹片等（額外再減 $300）", price: 2880, priceLabel: "HK$2,880" },
+      { id: "p5", cat: "婦科／基因", tag: "2.5折參考", name: "全效科研基因防癌檢測", desc: "DNA 癌症風險基因檢測相關推廣", price: 2980, priceLabel: "HK$2,980" },
+      { id: "p6", cat: "婦科／基因", tag: "79項升級", name: "革命性升級體檢計劃", desc: "DNA 癌症風險基因檢測＋全面篩查", price: 0, priceLabel: "另行報價" },
+      { id: "p7", cat: "優惠／同行", tag: "迎新立減", name: "首次預約指定計劃立減", desc: "首次預約指定健康檢查計劃扣減", price: -300, priceLabel: "-HK$300" },
+      { id: "p8", cat: "優惠／同行", tag: "二人同行", name: "二人同行優惠（第二位再減 $500）", desc: "需按中心當期同行條款核對", price: 0, priceLabel: "按條款折減" },
+      { id: "p9", cat: "優惠／同行", tag: "贈送參考", name: "腸道益生菌專項檢測（指定禮遇）", desc: "推廣頁標示價值參考 HK$3,800，以當期贈送條件為準", price: 0, priceLabel: "贈送／查詢" }
+    ];
+    const CATS = ["全部", "全面體檢", "婦科／基因", "優惠／同行"];
+    const SLOTS = ["09:00", "10:00", "11:00", "14:00", "15:00", "16:30"];
+
+    let activeCat = "全部";
+    let selectedSlot = SLOTS[0];
+    const cart = {};
+
+    const today = new Date().toISOString().split("T")[0];
+    document.getElementById("date").min = today;
+    document.getElementById("date").value = today;
+
+    function fmtHKD(n) {
+      return n < 0 ? `-HK$${Math.abs(n)}` : `HK$${n}`;
+    }
+
+    function renderCats() {
+      const el = document.getElementById("cats");
+      el.innerHTML = CATS.map(c =>
+        `<button class="cat ${c === activeCat ? "active" : ""}" data-cat="${c}">${c}</button>`
+      ).join("");
+      el.querySelectorAll(".cat").forEach(b => b.onclick = () => {
+        activeCat = b.dataset.cat;
+        renderCats();
+        renderList();
+      });
+    }
+
+    function renderList() {
+      const rows = PLANS.filter(p => activeCat === "全部" || p.cat === activeCat);
+      document.getElementById("list").innerHTML = rows.map(p => {
+        const q = cart[p.id] || 0;
+        return `<div class="item">
+          <div>
+            <span class="tag">${p.tag}</span>
+            <div><strong>${p.name}</strong></div>
+            <div class="sub" style="margin:2px 0 0">${p.desc}</div>
+            <div class="price">${p.priceLabel}</div>
+          </div>
+          <div class="qty">
+            <button type="button" onclick="chg('${p.id}',-1)">-</button>
+            <span>${q}</span>
+            <button type="button" onclick="chg('${p.id}',1)">+</button>
+          </div>
+        </div>`;
+      }).join("");
+    }
+
+    window.chg = function(id, d) {
+      cart[id] = Math.max(0, (cart[id] || 0) + d);
+      if (!cart[id]) delete cart[id];
+      renderList();
+      renderCart();
+      updateBar();
+    };
+
+    function getItemsText() {
+      const entries = Object.entries(cart);
+      if (!entries.length) return { text: "", total: 0, count: 0 };
+      let total = 0, count = 0;
+      const parts = entries.map(([id, q]) => {
+        const p = PLANS.find(x => x.id === id);
+        const sub = p.price * q;
+        total += sub;
+        count += q;
+        const unit = p.price !== 0 ? ` (${fmtHKD(sub)})` : ` (${p.priceLabel})`;
+        return `${p.name} x${q}${unit}`;
+      });
+      return { text: `${parts.join("、")}（合計 ${fmtHKD(total)}）`, total, count };
+    }
+
+    function renderCart() {
+      const { text } = getItemsText();
+      document.getElementById("cartList").innerHTML = text
+        ? `<div class="item"><div><strong>已選體檢項目</strong><div class="sub" style="margin-top:4px">${text}</div></div></div>`
+        : `<p class="sub">尚未選擇任何體檢計劃。</p>`;
+    }
+
+    function updateBar() {
+      const { total, count } = getItemsText();
+      document.getElementById("tabCount").textContent = count;
+      document.getElementById("summary").textContent = `已選 ${count} 項 · ${fmtHKD(total)}`;
+    }
+
+    function renderSlots() {
+      const el = document.getElementById("slots");
+      el.innerHTML = SLOTS.map(s =>
+        `<button type="button" class="slot ${s === selectedSlot ? "active" : ""}" data-slot="${s}">${s}</button>`
+      ).join("");
+      el.querySelectorAll(".slot").forEach(b => b.onclick = () => {
+        selectedSlot = b.dataset.slot;
+        renderSlots();
+      });
+    }
+
+    function switchTab(name) {
+      document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab === name));
+      document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + name));
+    }
+
+    document.querySelectorAll(".tab").forEach(t => t.onclick = () => switchTab(t.dataset.tab));
+    document.getElementById("goBook").onclick = () => switchTab("book");
+
+    document.getElementById("submitBtn").onclick = async () => {
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const gender = document.getElementById("gender").value;
+      const date = document.getElementById("date").value;
+      const { text, count } = getItemsText();
+      const status = document.getElementById("status");
+
+      if (!name || !phone || !date || !count) {
+        status.textContent = "請先揀選最少 1 項體檢計劃，並填寫姓名、WhatsApp 與日期。";
+        return;
+      }
+
+      const slotText = `${date} ${selectedSlot}`;
+      const payload = {
+        source: "bodycheck.html",
+        name,
+        whatsapp: phone,
+        gender,
+        items: text,
+        slot: slotText
+      };
+
+      const msg = [
+        "體檢預約查詢（HKIPHC 推廣參考）：",
+        `姓名：${name}`,
+        `WhatsApp：${phone}`,
+        `組合：${gender}`,
+        `項目：${text}`,
+        `時段：${slotText}`
+      ].join("\n");
+
+      if (WEBHOOK_URL) {
+        try {
+          await fetch(WEBHOOK_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          status.textContent = "已提交紀錄，正在開啟 WhatsApp…";
+        } catch (e) {
+          status.textContent = "寫入提示異常，仍可透過 WhatsApp 傳送預約。";
+        }
+      } else {
+        status.textContent = "尚未填入 WEBHOOK_URL，已為你準備 WhatsApp 訊息。";
+      }
+
+      window.open(`https://wa.me/${WHATSAPP_TARGET}?text=${encodeURIComponent(msg)}`, "_blank");
+    };
+
+    renderCats();
+    renderList();
+    renderCart();
+    updateBar();
+    renderSlots();
+  </script>
+</body>
+</html>
