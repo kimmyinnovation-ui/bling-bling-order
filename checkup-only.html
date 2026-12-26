@@ -96,7 +96,22 @@
       display: flex; justify-content: space-between; align-items: center; gap: 12px;
     }
     .bar .btn { width: auto; padding: 10px 18px; }
-    .status { margin-top: 10px; font-size: 13px; font-weight: 600; }
+    .status {
+      margin-top: 12px; padding: 12px; border-radius: 12px;
+      background: #eef6f4; font-size: 13px; font-weight: 600; text-align: center;
+    }
+    .status:empty { display: none; }
+    #waLink {
+      display: none;
+      margin-top: 12px;
+      padding: 13px;
+      border-radius: 999px;
+      background: #25d366;
+      color: #fff;
+      text-decoration: none;
+      text-align: center;
+      font-weight: 700;
+    }
   </style>
 </head>
 <body>
@@ -148,7 +163,10 @@
       <p class="note">溫馨提示：提交前請向健康大使確認空腹時數、贈品條款及實際包含項目（以中心最新單張為準）。</p>
       <button class="btn" id="submitBtn" type="button">提交體檢預約</button>
       <div class="status" id="status"></div>
-      <p class="note">提交後會寫入 Google Sheets（<code>Bookings</code>），並開啟 WhatsApp 預覽訊息。</p>
+      <a id="waLink" href="https://wa.me/85290266168" target="_blank" rel="noopener">
+        按此打開 WhatsApp 傳送預約（請記得按「傳送」）
+      </a>
+      <p class="note">提交後會寫入 Google Sheets（<code>Bookings</code>）及寄出通知電郵，再按上方 WhatsApp 按鈕完成聯繫。</p>
     </div>
   </div>
 
@@ -160,7 +178,7 @@
   </div>
 
   <script>
-    const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwxX4deghG6l0FT-jKjurxTQ9bfs7uBQonxXKt55x_aeXkWM89ZR7l5XmKrjmn1YKkAag/exec";
+    const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxEoCkJWA0SwPfpLAKtBVk6n7ulXzn4yQiYrxYI6zprY8QMD8HFx6RTEh5sEdiZ59TJQA/exec";
     const WHATSAPP_TARGET = "85290266168";
 
     const PLANS = [
@@ -278,12 +296,19 @@
     document.getElementById("goBook").onclick = () => switchTab("book");
 
     document.getElementById("submitBtn").onclick = async () => {
-      const name = document.getElementById("name").value.trim();
-      const phone = document.getElementById("phone").value.trim();
-      const gender = document.getElementById("gender").value;
-      const date = document.getElementById("date").value;
-      const { text, count } = getItemsText();
+      const nameEl = document.getElementById("name");
+      const phoneEl = document.getElementById("phone");
+      const genderEl = document.getElementById("gender");
+      const dateEl = document.getElementById("date");
+      const btn = document.getElementById("submitBtn");
       const status = document.getElementById("status");
+      const waLink = document.getElementById("waLink");
+
+      const name = nameEl.value.trim();
+      const phone = phoneEl.value.trim();
+      const gender = genderEl.value;
+      const date = dateEl.value;
+      const { text, count } = getItemsText();
 
       if (!name || !phone || !date || !count) {
         status.textContent = "請先揀選最少 1 項體檢計劃，並填寫姓名、WhatsApp 與日期。";
@@ -292,6 +317,7 @@
 
       const slotText = `${date} ${selectedSlot}`;
       const payload = {
+        submittedAt: new Date().toISOString(),
         source: "checkup-only.html",
         name,
         phone,
@@ -312,23 +338,40 @@
         `時段：${slotText}`
       ].join("\n");
 
-      if (WEBHOOK_URL) {
-        try {
-          await fetch(WEBHOOK_URL, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
-          });
-          status.textContent = "已提交紀錄，正在開啟 WhatsApp…";
-        } catch (e) {
-          status.textContent = "寫入提示異常，仍可透過 WhatsApp 傳送預約。";
-        }
-      } else {
-        status.textContent = "尚未填入 WEBHOOK_URL，已為你準備 WhatsApp 訊息。";
+      btn.disabled = true;
+      btn.textContent = "傳送中...";
+      status.textContent = "正在記錄預約資料…";
+
+      try {
+        await fetch(WEBHOOK_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+
+        waLink.href = `https://wa.me/${WHATSAPP_TARGET}?text=${encodeURIComponent(msg)}`;
+        waLink.style.display = "block";
+
+        Object.keys(cart).forEach(k => delete cart[k]);
+        renderList();
+        renderCart();
+        updateBar();
+        nameEl.value = "";
+        phoneEl.value = "";
+        dateEl.value = today;
+        selectedSlot = SLOTS[0];
+        renderSlots();
+
+        status.textContent = "預約資料已記錄！請按下方綠色 WhatsApp 按鈕並按「傳送」。";
+      } catch (e) {
+        waLink.href = `https://wa.me/${WHATSAPP_TARGET}?text=${encodeURIComponent(msg)}`;
+        waLink.style.display = "block";
+        status.textContent = "傳送紀錄時遇到異常，仍可按下方 WhatsApp 按鈕聯絡。";
       }
 
-      window.open(`https://wa.me/${WHATSAPP_TARGET}?text=${encodeURIComponent(msg)}`, "_blank");
+      btn.disabled = false;
+      btn.textContent = "提交體檢預約";
     };
 
     renderCats();
