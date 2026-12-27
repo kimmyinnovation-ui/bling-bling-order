@@ -3,284 +3,108 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>課程預訂｜清雅幾何風</title>
+  <title>Flow & Core Studio｜Pilates · 瑜伽 · 私人教練預約</title>
   <style>
     :root {
-      --bg: #f3f6fa;
-      --surface: #ffffff;
-      --primary: #2b5b84;
-      --accent: #e07a5f;
-      --text: #1f2937;
-      --muted: #64748b;
-      --border: rgba(43, 91, 132, 0.16);
+      --bg: #eef3f8;
+      --card: #ffffff;
+      --ink: #1e293b;
+      --muted: #5f6f82;
+      --accent: #2b5b84;
+      --accent-dark: #1d4261;
+      --accent-soft: #e6eff7;
+      --gold: #e07a5f;
+      --line: #d6e0ea;
     }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
+    * { box-sizing: border-box; }
     body {
-      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
-      color: var(--text);
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", sans-serif;
       background-color: var(--bg);
       background-image:
-        radial-gradient(circle at 10% 15%, rgba(43, 91, 132, 0.14), transparent 36%),
-        radial-gradient(circle at 90% 10%, rgba(224, 122, 95, 0.15), transparent 34%),
-        radial-gradient(rgba(43, 91, 132, 0.12) 1px, transparent 1px);
-      background-size: auto, auto, 22px 22px;
-      line-height: 1.65;
-      min-height: 100vh;
+        radial-gradient(circle at 12% 8%, rgba(43, 91, 132, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(224, 122, 95, 0.15) 0%, transparent 38%),
+        radial-gradient(rgba(43, 91, 132, 0.15) 1.1px, transparent 1.1px);
+      background-size: auto, auto, 20px 20px;
+      color: var(--ink);
+      padding: 16px 12px 104px;
     }
-
-    .container { max-width: 1040px; margin: 0 auto; padding: 28px 20px 60px; }
-
-    nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: rgba(255, 255, 255, 0.88);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 12px 24px;
-      margin-bottom: 28px;
-      backdrop-filter: blur(8px);
+    .wrap {
+      max-width: 580px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 18px 44px rgba(29, 66, 97, 0.11);
+      border: 1px solid var(--line);
     }
-
-    .brand { font-weight: 700; color: var(--primary); letter-spacing: 0.04em; }
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      margin-left: 18px;
-      font-size: 0.95rem;
-      font-weight: 500;
-    }
-    .nav-links a:hover { color: var(--primary); }
-
-    header {
-      background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(243,246,250,0.92));
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 48px 36px;
-      margin-bottom: 32px;
-      box-shadow: 0 12px 30px rgba(31, 41, 55, 0.06);
+    .hero {
       position: relative;
+      padding: 28px 22px 24px;
+      text-align: center;
+      background:
+        radial-gradient(rgba(255,255,255,0.16) 1px, transparent 1px),
+        linear-gradient(135deg, #1b3a57 0%, #2b5b84 62%, #4a7ea8 100%);
+      background-size: 18px 18px, auto;
+      color: #fff;
       overflow: hidden;
     }
-
-    header::after {
+    .hero::before {
       content: "";
       position: absolute;
-      width: 240px;
-      height: 240px;
+      width: 200px; height: 200px;
       border-radius: 50%;
-      border: 26px solid rgba(43, 91, 132, 0.07);
-      right: -60px;
-      bottom: -80px;
+      border: 22px solid rgba(224, 122, 95, 0.25);
+      top: -85px; right: -65px;
     }
-
-    h1 { font-size: 2.1rem; color: var(--primary); margin-bottom: 10px; }
-    .subtitle { color: var(--muted); max-width: 580px; margin-bottom: 22px; }
-
-    .btn {
-      display: inline-block;
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      cursor: pointer;
-      text-decoration: none;
-      padding: 12px 28px;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 0.98rem;
-      transition: transform 0.2s ease, opacity 0.2s ease;
-    }
-    .btn:hover { transform: translateY(-2px); opacity: 0.92; }
-
-    .section-title { font-size: 1.35rem; color: var(--primary); margin-bottom: 16px; }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
-      margin-bottom: 36px;
-    }
-
-    .card {
-      background: var(--surface);
-      border-radius: 16px;
-      padding: 24px;
-      border-top: 4px solid var(--primary);
-      box-shadow: 0 6px 18px rgba(31, 41, 55, 0.05);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .card h3 { font-size: 1.15rem; color: var(--primary); margin-bottom: 6px; }
-    .meta { font-size: 0.88rem; color: var(--accent); font-weight: 600; margin-bottom: 10px; }
-    .card p { color: var(--muted); font-size: 0.94rem; margin-bottom: 16px; }
-
-    .card-footer {
-      display: flex;
-      justify-content: space-between;
+    .hero-badge {
+      display: inline-flex;
       align-items: center;
-      padding-top: 12px;
-      border-top: 1px dashed var(--border);
-    }
-
-    .price { font-weight: 700; color: var(--text); }
-    .select-btn {
-      background: rgba(43, 91, 132, 0.1);
-      color: var(--primary);
-      border: none;
+      gap: 6px;
+      background: rgba(224, 122, 95, 0.9);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      padding: 5px 12px;
       border-radius: 999px;
-      padding: 6px 14px;
-      font-weight: 600;
-      cursor: pointer;
+      margin-bottom: 10px;
     }
-    .select-btn:hover { background: var(--primary); color: #fff; }
-
-    .booking-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 32px;
-      box-shadow: 0 10px 26px rgba(31, 41, 55, 0.06);
+    .hero h1 { margin: 0 0 6px; font-size: 26px; letter-spacing: 0.5px; font-weight: 700; }
+    .hero p { margin: 0 auto 14px; font-size: 13.5px; color: rgba(255, 255, 255, 0.9); max-width: 340px; line-height: 1.5; }
+    .trust-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; font-size: 12px; }
+    .trust-pill { background: rgba(15, 23, 42, 0.25); padding: 4px 10px; border-radius: 999px; }
+    .content { padding: 18px 18px 24px; }
+    .tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      background: #edf2f7; padding: 5px; border-radius: 14px; margin-bottom: 16px;
     }
-
-    form {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-      margin-top: 16px;
+    .tab {
+      border: 0; background: transparent; color: var(--muted);
+      border-radius: 10px; padding: 10px 6px; font-size: 13px; font-weight: 700; cursor: pointer;
     }
-
-    label { display: block; font-size: 0.88rem; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
-    input, select {
-      width: 100%;
-      padding: 11px 14px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.95rem;
-      background: #f8fafc;
-      color: var(--text);
+    .tab.active { background: #fff; color: var(--accent-dark); box-shadow: 0 4px 10px rgba(29, 66, 97, 0.08); }
+    .cats { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px; }
+    .cats::-webkit-scrollbar { display: none; }
+    .cat {
+      flex: 0 0 auto; border: 1px solid var(--line); background: #fff; color: var(--ink);
+      border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 600; cursor: pointer;
     }
-    .full-row { grid-column: 1 / -1; }
-
-    .result {
-      display: none;
-      margin-top: 18px;
-      padding: 14px 18px;
-      border-radius: 12px;
-      background: #ecfdf5;
-      color: #065f46;
-      border: 1px solid #a7f3d0;
-      font-size: 0.95rem;
+    .cat.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .item {
+      border: 1.5px solid var(--line); border-radius: 18px; padding: 14px; margin-bottom: 12px;
+      display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; background: #fff;
     }
-
-    footer { text-align: center; color: var(--muted); font-size: 0.88rem; margin-top: 40px; }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <nav>
-      <div class="brand">MoveWell 運動空間</div>
-      <div class="nav-links">
-        <a href="#classes">熱門課程</a>
-        <a href="#booking">立即預訂</a>
-      </div>
-    </nav>
-
-    <header>
-      <h1>找到你的節奏，輕鬆預約每堂課</h1>
-      <p class="subtitle">結合柔和藍灰與點陣微圖案，讓瀏覽課表與線上預訂一目了然。挑選喜歡的課程，一分鐘完成登記。</p>
-      <a href="#booking" class="btn">前往填寫預訂</a>
-    </header>
-
-    <h2 id="classes" class="section-title">本週熱門課程</h2>
-    <section class="grid">
-      <div class="card">
-        <div>
-          <h3>核心肌力與伸展</h3>
-          <div class="meta">週二・四 19:00｜60 分鐘</div>
-          <p>強化核心穩定度，搭配深度伸展釋放肩頸與下背壓力，適合各程度學員。</p>
-        </div>
-        <div class="card-footer">
-          <span class="price">HK$180</span>
-          <button class="select-btn" onclick="pickClass('核心肌力與伸展')">選擇此課</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <div>
-          <h3>長跑配速與體能訓練</h3>
-          <div class="meta">週一・四 07:30｜75 分鐘</div>
-          <p>間歇跑與步頻調整練習，逐步提升有氧耐力與 10K 表現。</p>
-        </div>
-        <div class="card-footer">
-          <span class="price">HK$200</span>
-          <button class="select-btn" onclick="pickClass('長跑配速與體能訓練')">選擇此課</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <div>
-          <h3>晨間舒壓流動瑜伽</h3>
-          <div class="meta">週三・六 09:00｜60 分鐘</div>
-          <p>透過呼吸與溫和流動串聯，喚醒全身關節與專注力，展開輕盈一天。</p>
-        </div>
-        <div class="card-footer">
-          <span class="price">HK$160</span>
-          <button class="select-btn" onclick="pickClass('晨間舒壓流動瑜伽')">選擇此課</button>
-        </div>
-      </div>
-    </section>
-
-    <section id="booking" class="booking-box">
-      <h2 class="section-title">線上預約表單</h2>
-      <form id="bookingForm">
-        <div>
-          <label for="course">選擇課程</label>
-          <select id="course" required>
-            <option value="核心肌力與伸展">核心肌力與伸展</option>
-            <option value="長跑配速與體能訓練">長跑配速與體能訓練</option>
-            <option value="晨間舒壓流動瑜伽">晨間舒壓流動瑜伽</option>
-          </select>
-        </div>
-        <div>
-          <label for="date">預約日期</label>
-          <input type="date" id="date" required />
-        </div>
-        <div>
-          <label for="name">聯絡姓名</label>
-          <input type="text" id="name" placeholder="請輸入姓名" required />
-        </div>
-        <div>
-          <label for="phone">聯絡電話</label>
-          <input type="tel" id="phone" placeholder="例如：9123 4567" required />
-        </div>
-        <div class="full-row">
-          <button type="submit" class="btn">確認提交預約</button>
-        </div>
-      </form>
-      <div id="result" class="result"></div>
-    </section>
-
-    <footer>© 2026 MoveWell 運動空間｜清雅幾何風預訂示範</footer>
-  </div>
-
-  <script>
-    function pickClass(name) {
-      document.getElementById("course").value = name;
-      document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
-    }
-    document.getElementById("bookingForm").addEventListener("submit", function (e) {
-      e.preventDefault();
-      const course = document.getElementById("course").value;
-      const date = document.getElementById("date").value;
-      const name = document.getElementById("name").value;
-      const result = document.getElementById("result");
-      result.style.display = "block";
-      result.textContent = `✅ 預約成功！${name} 已預訂 ${date} 的「${course}」，我們將於課前傳送提醒。`;
-    });
-  </script>
-</body>
-</html>
+    .item.selected { border-color: var(--gold); background: #fffaf8; box-shadow: 0 6px 16px rgba(224, 122, 95, 0.12); }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+    .tag { display: inline-block; background: var(--accent-soft); color: var(--accent-dark); font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+    .tag.hot { background: #fdece7; color: #b84a2d; }
+    .item-title { font-size: 15.5px; font-weight: 700; color: var(--ink); }
+    .item-desc { font-size: 12.5px; color: var(--muted); margin-top: 4px; line-height: 1.45; }
+    .price-row { display: flex; align-items: baseline; gap: 8px; margin-top: 8px; }
+    .price { font-weight: 800; color: var(--accent-dark); font-size: 16px; }
+    .orig { font-size: 12px; color: #94a3b8; text-decoration: line-through; }
+    .qty { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .qty-controls { display: flex; align-items: center; gap: 7px; }
+    .qty button {
+      width: 32px; height
