@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>暖調紋理風網頁</title>
+  <style>
+    :root {
+      --bg: #f7f1e8;
+      --surface: #fffdf9;
+      --primary: #2f5d50;
+      --accent: #c08552;
+      --text: #3b3129;
+      --muted: #6e5f53;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+      color: var(--text);
+      background-color: var(--bg);
+      background-image:
+        repeating-linear-gradient(
+          45deg,
+          rgba(47, 93, 80, 0.04) 0px,
+          rgba(47, 93, 80, 0.04) 1px,
+          transparent 1px,
+          transparent 14px
+        ),
+        radial-gradient(circle at 80% 20%, rgba(192, 133, 82, 0.16), transparent 45%);
+      line-height: 1.8;
+      min-height: 100vh;
+    }
+
+    .container { max-width: 980px; margin: 0 auto; padding: 48px 20px; }
+
+    header {
+      background: var(--surface);
+      border: 1px solid rgba(192, 133, 82, 0.35);
+      border-radius: 12px;
+      padding: 52px 38px;
+      margin-bottom: 32px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 10px 26px rgba(59, 49, 41, 0.06);
+    }
+
+    header::before {
+      content: "";
+      display: block;
+      width: 64px;
+      height: 3px;
+      background: var(--accent);
+      margin: 0 auto 20px;
+    }
+
+    h1 { font-size: 2.1rem; color: var(--primary); letter-spacing: 0.08em; margin-bottom: 12px; }
+    .subtitle { color: var(--muted); max-width: 580px; margin: 0 auto 26px; }
+
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 28px;
+      border-radius: 6px;
+      font-family: "Noto Sans TC", sans-serif;
+      letter-spacing: 0.05em;
+      transition: background 0.2s ease;
+    }
+    .btn:hover { background: #23463c; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid rgba(47, 93, 80, 0.14);
+      border-radius: 12px;
+      padding: 26px;
+      box-shadow: 0 6px 16px rgba(59, 49, 41, 0.04);
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: "Noto Sans TC", sans-serif;
+      font-size: 0.78rem;
+      color: var(--accent);
+      border: 1px solid rgba(192, 133, 82, 0.5);
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .card h2 { font-size: 1.25rem; color: var(--primary); margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.96rem; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 48px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>暖調紋理風</h1>
+      <p class="subtitle">溫潤的米杏色搭配極淡斜線織紋與森林綠，呈現宛如紙本與布料般的沈靜氛圍。</p>
+      <a href="#features" class="btn">了解更多</a>
+    </header>
+
+    <section id="features" class="grid">
+      <div class="card">
+        <span class="tag">色彩</span>
+        <h2>自然大地色系</h2>
+        <p>米杏、森林綠與赤陶棕互相呼應，柔和不刺眼，長時間閱讀也不易疲勞。</p>
+      </div>
+      <div class="card">
+        <span class="tag">紋理</span>
+        <h2>45 度細斜線背景</h2>
+        <p>低透明度斜紋營造微微的織物質感，讓純色底圖不再單調。</p>
+      </div>
+      <div class="card">
+        <span class="tag">氣質</span>
+        <h2>襯線字體排版</h2>
+        <p>搭配居中標題與細線裝飾，適合分享故事、文化內容或個人作品。</p>
+      </div>
+    </section>
+
+    <footer>© 2026 暖調紋理風示範頁面</footer>
+  </div>
+</body>
+</html>
