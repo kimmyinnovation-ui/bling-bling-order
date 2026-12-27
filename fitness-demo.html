@@ -6,221 +6,368 @@
   <title>Flow & Core Studio｜Pilates · 瑜伽 · 私人教練預約</title>
   <style>
     :root {
-      --bg: #f6f4f0;
+      --bg: #f3efe9;
       --card: #ffffff;
-      --ink: #2c2a27;
-      --muted: #6e6a63;
-      --accent: #7a8471;
-      --accent-dark: #5c6554;
-      --accent-soft: #eef0ec;
-      --line: #e4e0d8;
+      --ink: #24211e;
+      --muted: #706960;
+      --accent: #6b7660;
+      --accent-dark: #4f5946;
+      --accent-soft: #eef0ea;
+      --gold: #c9a66b;
+      --line: #e5dfd5;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", sans-serif;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 10% 0%, #eae3d5 0%, transparent 45%),
+        radial-gradient(circle at 90% 10%, #e5ebe0 0%, transparent 40%),
+        var(--bg);
       color: var(--ink);
-      padding: 20px 14px 96px;
+      padding: 16px 12px 104px;
     }
     .wrap {
-      max-width: 600px;
+      max-width: 580px;
       margin: 0 auto;
       background: var(--card);
-      border-radius: 20px;
-      padding: 24px 18px;
-      box-shadow: 0 12px 32px rgba(44, 42, 39, 0.06);
-      border: 1px solid var(--line);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 18px 44px rgba(36, 33, 30, 0.09);
+      border: 1px solid rgba(229, 223, 213, 0.8);
     }
-    .brand { text-align: center; margin-bottom: 16px; }
-    .brand-badge {
-      display: inline-block;
-      background: var(--accent-soft);
-      color: var(--accent-dark);
+    /* Hero 頂部橫幅 */
+    .hero {
+      position: relative;
+      padding: 28px 22px 24px;
+      text-align: center;
+      background: linear-gradient(135deg, #2f352b 0%, #56614d 60%, #7d8871 100%);
+      color: #fff;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.16) 0%, transparent 70%);
+      top: -80px; right: -60px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 1px;
+      letter-spacing: 0.8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 26px;
+      letter-spacing: 0.5px;
+      font-weight: 700;
+    }
+    .hero p {
+      margin: 0 auto 14px;
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 340px;
+      line-height: 1.5;
+    }
+    .trust-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.92);
+    }
+    .trust-pill {
+      background: rgba(0, 0, 0, 0.18);
       padding: 4px 10px;
       border-radius: 999px;
-      margin-bottom: 6px;
     }
-    h1 { margin: 0 0 4px; font-size: 22px; color: var(--ink); }
-    .sub { margin: 0; color: var(--muted); font-size: 13px; }
+    .content { padding: 18px 18px 24px; }
+    /* 分頁 Tabs */
     .tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin: 18px 0 14px;
+      gap: 6px;
+      background: #f5f2ec;
+      padding: 5px;
+      border-radius: 14px;
+      margin-bottom: 16px;
     }
     .tab {
-      border: 1px solid var(--line);
-      background: #faf9f6;
-      color: var(--ink);
-      border-radius: 12px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 10px;
       padding: 10px 6px;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
+      transition: all 0.2s ease;
     }
     .tab.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
+      background: #fff;
+      color: var(--accent-dark);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
     }
-    .cats { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .cat, .slot {
+    /* 分類膠囊 */
+    .cats {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 14px;
+    }
+    .cats::-webkit-scrollbar { display: none; }
+    .cat {
+      flex: 0 0 auto;
       border: 1px solid var(--line);
       background: #fff;
       color: var(--ink);
       border-radius: 999px;
       padding: 7px 14px;
       font-size: 13px;
+      font-weight: 600;
       cursor: pointer;
+      transition: all 0.2s ease;
     }
-    .cat.active, .slot.active {
+    .cat.active {
       background: var(--accent-dark);
       color: #fff;
       border-color: var(--accent-dark);
     }
+    /* 課程卡片 */
     .item {
-      border: 1px solid var(--line);
-      border-radius: 16px;
+      border: 1.5px solid var(--line);
+      border-radius: 18px;
       padding: 14px;
-      margin-bottom: 10px;
-      display: flex;
-      justify-content: space-between;
+      margin-bottom: 12px;
+      display: grid;
+      grid-template-columns: 1fr auto;
       gap: 12px;
       align-items: center;
-      background: #fffefd;
+      background: #fff;
+      transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
+    .item.selected {
+      border-color: var(--accent);
+      background: #fafbf8;
+      box-shadow: 0 6px 16px rgba(107, 118, 96, 0.1);
+    }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
     .tag {
       display: inline-block;
       background: var(--accent-soft);
       color: var(--accent-dark);
       font-size: 11px;
-      font-weight: 600;
-      padding: 2px 8px;
+      font-weight: 700;
+      padding: 3px 9px;
       border-radius: 999px;
-      margin-bottom: 4px;
     }
-    .price { font-weight: 700; color: var(--accent-dark); margin-top: 6px; font-size: 15px; }
-    .qty { display: flex; align-items: center; gap: 8px; }
+    .tag.hot {
+      background: #fdf3e1;
+      color: #9e6b1d;
+    }
+    .item-title { font-size: 15.5px; font-weight: 700; color: var(--ink); }
+    .item-desc { font-size: 12.5px; color: var(--muted); margin-top: 4px; line-height: 1.45; }
+    .price-row { display: flex; align-items: baseline; gap: 8px; margin-top: 8px; }
+    .price { font-weight: 800; color: var(--accent-dark); font-size: 16px; }
+    .orig { font-size: 12px; color: #9c958b; text-decoration: line-through; }
+    .qty {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .qty-controls { display: flex; align-items: center; gap: 7px; }
     .qty button {
-      width: 30px; height: 30px; border-radius: 50%;
-      border: 1px solid var(--accent); background: #fff; color: var(--accent-dark);
-      font-size: 16px; font-weight: 700; cursor: pointer;
+      width: 32px; height: 32px; border-radius: 50%;
+      border: 1.5px solid var(--accent); background: #fff; color: var(--accent-dark);
+      font-size: 18px; line-height: 1; font-weight: 700; cursor: pointer;
+      transition: all 0.15s ease;
     }
-    .panel { display: none; }
+    .qty button:active { transform: scale(0.92); background: var(--accent-soft); }
+    .qty span { min-width: 18px; text-align: center; font-weight: 700; font-size: 14px; }
+    /* 預約表單 */
+    .panel { display: none; animation: fadeIn 0.22s ease; }
     .panel.active { display: block; }
-    .field { margin-bottom: 12px; }
-    label { display: block; font-size: 13px; margin-bottom: 5px; font-weight: 600; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .field { margin-bottom: 13px; }
+    label { display: block; font-size: 13px; margin-bottom: 6px; font-weight: 700; color: var(--ink); }
     input, select, textarea {
-      width: 100%; padding: 11px 12px; border: 1px solid var(--line);
-      border-radius: 10px; font-size: 15px; background: #faf9f6; color: var(--ink);
+      width: 100%; padding: 12px 13px; border: 1.5px solid var(--line);
+      border-radius: 12px; font-size: 15px; background: #faf9f6; color: var(--ink);
+      transition: border-color 0.2s ease;
     }
-    textarea { resize: vertical; min-height: 64px; }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #fff;
+    }
+    textarea { resize: vertical; min-height: 68px; }
     .slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .slot { border-radius: 10px; text-align: center; padding: 9px 6px; }
+    .slot {
+      border: 1.5px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 12px;
+      text-align: center;
+      padding: 10px 6px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .slot.active {
+      background: var(--accent-dark);
+      color: #fff;
+      border-color: var(--accent-dark);
+      box-shadow: 0 4px 10px rgba(79, 89, 70, 0.22);
+    }
     .btn {
-      width: 100%; padding: 13px; border: 0; border-radius: 999px;
-      background: var(--accent); color: #fff; font-size: 15px; font-weight: 700; cursor: pointer;
+      width: 100%; padding: 14px; border: 0; border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+      color: #fff; font-size: 15.5px; font-weight: 700; cursor: pointer;
+      box-shadow: 0 8px 20px rgba(79, 89, 70, 0.22);
+      transition: transform 0.15s ease;
     }
+    .btn:active { transform: scale(0.98); }
     .btn:disabled { opacity: 0.65; }
-    .note { font-size: 12px; color: var(--muted); margin-top: 10px; line-height: 1.5; }
-    .bar {
-      position: fixed; left: 0; right: 0; bottom: 0;
-      background: #fff; border-top: 1px solid var(--line); padding: 12px 16px;
+    .note { font-size: 12px; color: var(--muted); margin-top: 10px; line-height: 1.5; text-align: center; }
+    .promo-box {
+      background: #fdf8ee;
+      border: 1px dashed #dfc28e;
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-size: 12.5px;
+      color: #7c5922;
+      margin-bottom: 14px;
+      text-align: center;
+      font-weight: 600;
     }
-    .bar-in {
-      max-width: 600px; margin: 0 auto;
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
-      font-size: 14px;
-    }
-    .bar .btn { width: auto; padding: 10px 20px; }
     .status {
       margin-top: 12px; padding: 12px; border-radius: 12px;
-      background: var(--accent-soft); font-size: 13px; font-weight: 600; text-align: center;
+      background: var(--accent-soft); font-size: 13.5px; font-weight: 700; text-align: center; color: var(--accent-dark);
     }
     .status:empty { display: none; }
     #waLink {
       display: none;
       margin-top: 12px;
-      padding: 13px;
+      padding: 14px;
       border-radius: 999px;
       background: #25d366;
       color: #fff;
       text-decoration: none;
       text-align: center;
       font-weight: 700;
+      box-shadow: 0 8px 18px rgba(37, 211, 102, 0.28);
     }
+    /* 底部浮動欄 */
+    .bar {
+      position: fixed; left: 0; right: 0; bottom: 0;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--line);
+      padding: 12px 16px;
+      box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.05);
+    }
+    .bar-in {
+      max-width: 580px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .bar-summary { font-size: 13px; color: var(--muted); }
+    .bar-summary strong { display: block; font-size: 17px; color: var(--accent-dark); }
+    .bar .btn { width: auto; padding: 11px 24px; font-size: 14.5px; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="brand">
-      <span class="brand-badge">DEMO 示範版</span>
+    <div class="hero">
+      <div class="hero-badge">✨ DEMO 示範版 · 新客首堂優惠</div>
       <h1>Flow & Core Studio</h1>
-      <p class="sub">Pilates · 瑜伽 · 私人健身教練｜自助預約系統</p>
+      <p>專注體態雕塑、核心強化與痛症紓緩，一按自選時段，無須來回等回覆。</p>
+      <div class="trust-row">
+        <span class="trust-pill">★ 4.9 / 5 學員好評</span>
+        <span class="trust-pill">✓ 1對1 專業評估</span>
+        <span class="trust-pill">⚡ 10秒自助預約</span>
+      </div>
     </div>
 
-    <div class="tabs">
-      <button class="tab active" data-tab="menu">1. 課程</button>
-      <button class="tab" data-tab="cart">2. 已選 (<span id="tabCount">0</span>)</button>
-      <button class="tab" data-tab="book">3. 預約</button>
-    </div>
+    <div class="content">
+      <div class="tabs">
+        <button class="tab active" data-tab="menu">1. 揀課程</button>
+        <button class="tab" data-tab="cart">2. 已選 (<span id="tabCount">0</span>)</button>
+        <button class="tab" data-tab="book">3. 預約</button>
+      </div>
 
-    <div id="panel-menu" class="panel active">
-      <div class="cats" id="cats"></div>
-      <div id="list"></div>
-    </div>
+      <div id="panel-menu" class="panel active">
+        <div class="promo-box">🎁 新學員首次預約即享體驗價，二人同行再免體態評估費！</div>
+        <div class="cats" id="cats"></div>
+        <div id="list"></div>
+      </div>
 
-    <div id="panel-cart" class="panel">
-      <div id="cartList"></div>
-      <p class="note">提示：實際上課地點、取消／改期條款及教練配對以工作室確認為準。</p>
-    </div>
+      <div id="panel-cart" class="panel">
+        <div id="cartList"></div>
+        <p class="note">提示：實際上課地點、改期條款及教練配對以工作室 WhatsApp 確認為準。</p>
+      </div>
 
-    <div id="panel-book" class="panel">
-      <div class="field">
-        <label for="name">姓名</label>
-        <input id="name" placeholder="例如：陳小姐 / Alex" required />
+      <div id="panel-book" class="panel">
+        <div class="field">
+          <label for="name">姓名</label>
+          <input id="name" placeholder="例如：陳小姐 / Alex" required />
+        </div>
+        <div class="field">
+          <label for="phone">WhatsApp 號碼</label>
+          <input id="phone" placeholder="例如：9026 6168" required />
+        </div>
+        <div class="field">
+          <label for="level">運動經驗／程度</label>
+          <select id="level">
+            <option value="零基礎／初學者">零基礎／初學者</option>
+            <option value="有基本經驗（可跟普通節奏）">有基本經驗（可跟普通節奏）</option>
+            <option value="進階／想針對特定肌群訓練">進階／想針對特定肌群訓練</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="injury">舊患或特別目標備註（選填）</label>
+          <textarea id="injury" placeholder="例如：腰背較緊、想改善圓肩、產後修復…"></textarea>
+        </div>
+        <div class="field">
+          <label for="date">首選上課日期</label>
+          <input id="date" type="date" required />
+        </div>
+        <div class="field">
+          <label>首選時段</label>
+          <div class="slots" id="slots"></div>
+        </div>
+        <button class="btn" id="submitBtn" type="button">立即鎖定首選時段</button>
+        <div class="status" id="status"></div>
+        <a id="waLink" href="https://wa.me/85290266168" target="_blank" rel="noopener">
+          按此打開 WhatsApp 確認預約（請記得按「傳送」）
+        </a>
+        <p class="note">提交後會自動寫入 Google Sheets（<code>Bookings</code>）及寄出通知電郵，無需預先付款。</p>
       </div>
-      <div class="field">
-        <label for="phone">WhatsApp 號碼</label>
-        <input id="phone" placeholder="例如：9026 6168" required />
-      </div>
-      <div class="field">
-        <label for="level">運動經驗／程度</label>
-        <select id="level">
-          <option value="零基礎／初學者">零基礎／初學者</option>
-          <option value="有基本經驗（可跟普通節奏）">有基本經驗（可跟普通節奏）</option>
-          <option value="進階／想針對特定肌群訓練">進階／想針對特定肌群訓練</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="injury">舊患或特別目標備註（選填）</label>
-        <textarea id="injury" placeholder="例如：腰背較緊、想改善圓肩、產後修復…"></textarea>
-      </div>
-      <div class="field">
-        <label for="date">首選上課日期</label>
-        <input id="date" type="date" required />
-      </div>
-      <div class="field">
-        <label>首選時段</label>
-        <div class="slots" id="slots"></div>
-      </div>
-      <button class="btn" id="submitBtn" type="button">提交課程預約</button>
-      <div class="status" id="status"></div>
-      <a id="waLink" href="https://wa.me/85290266168" target="_blank" rel="noopener">
-        按此打開 WhatsApp 傳送預約（請記得按「傳送」）
-      </a>
-      <p class="note">提交後會自動寫入 Google Sheets（<code>Bookings</code>）及寄出通知電郵，再按上方 WhatsApp 按鈕確認上課時間。</p>
     </div>
   </div>
 
   <div class="bar">
     <div class="bar-in">
-      <div id="summary">已選 0 項 · HK$0</div>
-      <button class="btn" id="goBook" type="button">去預約</button>
+      <div class="bar-summary">已選 <span id="barCount">0</span> 項課程<strong id="barTotal">HK$0</strong></div>
+      <button class="btn" id="goBook" type="button">去預約 →</button>
     </div>
   </div>
 
@@ -229,14 +376,14 @@
     const WHATSAPP_TARGET = "85290266168";
 
     const PLANS = [
-      { id: "c1", cat: "體驗試堂", tag: "新手推薦", name: "Reformer Pilates 1對1 體驗堂", desc: "55 分鐘・體態評估＋核心啟動訓練", price: 580, priceLabel: "HK$580" },
-      { id: "c2", cat: "體驗試堂", tag: "首次優惠", name: "私人健身訓練 (PT) 評估試堂", desc: "60 分鐘・目標設定＋動作模式檢測", price: 480, priceLabel: "HK$480" },
-      { id: "c3", cat: "體驗試堂", tag: "小班體驗", name: "舒展瑜伽 / 痛症紓緩小班", desc: "60 分鐘・最多 6 人，適合上班族放鬆", price: 220, priceLabel: "HK$220" },
-      { id: "c4", cat: "1對1 / 雙人", tag: "私教課程", name: "1對1 器械 Pilates 單堂", desc: "55 分鐘・度身訂造改善圓肩／腰背", price: 950, priceLabel: "HK$950" },
-      { id: "c5", cat: "1對1 / 雙人", tag: "二人同行", name: "Duet 雙人器械 Pilates 體驗", desc: "55 分鐘・2人總價，適合閨蜜／情侶", price: 960, priceLabel: "HK$960 / 2人" },
-      { id: "c6", cat: "1對1 / 雙人", tag: "私教課程", name: "1對1 私人健身教練單堂", desc: "60 分鐘・增肌減脂／體能提升", price: 850, priceLabel: "HK$850" },
-      { id: "c7", cat: "套票優惠", tag: "最受歡迎", name: "10 堂 1對1 私教套票", desc: "有效期 4 個月・平均 HK$780/堂", price: 7800, priceLabel: "HK$7,800" },
-      { id: "c8", cat: "套票優惠", tag: "小班靈活", name: "10 堂瑜伽 / 墊上 Pilates 套票", desc: "有效期 3 個月・彈性揀期預約", price: 1980, priceLabel: "HK$1,980" }
+      { id: "c1", cat: "體驗試堂", tag: "🔥 最多人揀", hot: true, duration: "55 分鐘", name: "Reformer Pilates 1對1 體驗堂", desc: "專人體態評估＋核心啟動訓練，改善圓肩腰酸", price: 580, origPrice: "HK$950", priceLabel: "HK$580" },
+      { id: "c2", cat: "體驗試堂", tag: "首次優惠", hot: true, duration: "60 分鐘", name: "私人健身訓練 (PT) 評估試堂", desc: "目標設定＋動作模式檢測＋個人化訓練建議", price: 480, origPrice: "HK$850", priceLabel: "HK$480" },
+      { id: "c3", cat: "體驗試堂", tag: "小班體驗", hot: false, duration: "60 分鐘", name: "舒展瑜伽 / 痛症紓緩小班", desc: "最多 6 人精緻小班，適合上班族放鬆肩頸", price: 220, origPrice: "HK$320", priceLabel: "HK$220" },
+      { id: "c4", cat: "1對1 / 雙人", tag: "私教課程", hot: false, duration: "55 分鐘", name: "1對1 器械 Pilates 單堂", desc: "度身訂造訓練計劃，針對改善體態線條", price: 950, origPrice: "", priceLabel: "HK$950" },
+      { id: "c5", cat: "1對1 / 雙人", tag: "👯 二人同行", hot: true, duration: "55 分鐘", name: "Duet 雙人器械 Pilates 體驗", desc: "2人總價（人均 $480），適合閨蜜／情侶一齊上", price: 960, origPrice: "HK$1,360", priceLabel: "HK$960" },
+      { id: "c6", cat: "1對1 / 雙人", tag: "私教課程", hot: false, duration: "60 分鐘", name: "1對1 私人健身教練單堂", desc: "增肌減脂／體能提升／重訓姿勢矯正", price: 850, origPrice: "", priceLabel: "HK$850" },
+      { id: "c7", cat: "套票優惠", tag: "最抵套票", hot: true, duration: "4 個月有效", name: "10 堂 1對1 私教套票", desc: "平均每堂只需 HK$780，靈活預約時段", price: 7800, origPrice: "HK$9,500", priceLabel: "HK$7,800" },
+      { id: "c8", cat: "套票優惠", tag: "小班靈活", hot: false, duration: "3 個月有效", name: "10 堂瑜伽 / 墊上 Pilates 套票", desc: "自由配搭唔同時段課程，輕鬆養成習慣", price: 1980, origPrice: "", priceLabel: "HK$1,980" }
     ];
     const CATS = ["全部", "體驗試堂", "1對1 / 雙人", "套票優惠"];
     const SLOTS = ["09:30", "11:00", "13:00", "15:00", "18:30", "20:00"];
@@ -249,9 +396,7 @@
     document.getElementById("date").min = today;
     document.getElementById("date").value = today;
 
-    function fmtHKD(n) {
-      return `HK$${n}`;
-    }
+    function fmtHKD(n) { return `HK$${n.toLocaleString()}`; }
 
     function renderCats() {
       const el = document.getElementById("cats");
@@ -269,17 +414,25 @@
       const rows = PLANS.filter(p => activeCat === "全部" || p.cat === activeCat);
       document.getElementById("list").innerHTML = rows.map(p => {
         const q = cart[p.id] || 0;
-        return `<div class="item">
+        return `<div class="item ${q > 0 ? "selected" : ""}">
           <div>
-            <span class="tag">${p.tag}</span>
-            <div><strong>${p.name}</strong></div>
-            <div class="sub" style="margin:3px 0 0">${p.desc}</div>
-            <div class="price">${p.priceLabel}</div>
+            <div class="meta-row">
+              <span class="tag ${p.hot ? "hot" : ""}">${p.tag}</span>
+              <span class="tag">${p.duration}</span>
+            </div>
+            <div class="item-title">${p.name}</div>
+            <div class="item-desc">${p.desc}</div>
+            <div class="price-row">
+              <span class="price">${p.priceLabel}</span>
+              ${p.origPrice ? `<span class="orig">${p.origPrice}</span>` : ""}
+            </div>
           </div>
           <div class="qty">
-            <button type="button" onclick="chg('${p.id}',-1)">-</button>
-            <span>${q}</span>
-            <button type="button" onclick="chg('${p.id}',1)">+</button>
+            <div class="qty-controls">
+              <button type="button" onclick="chg('${p.id}',-1)">−</button>
+              <span>${q}</span>
+              <button type="button" onclick="chg('${p.id}',1)">+</button>
+            </div>
           </div>
         </div>`;
       }).join("");
@@ -310,14 +463,15 @@
     function renderCart() {
       const { text } = getItemsText();
       document.getElementById("cartList").innerHTML = text
-        ? `<div class="item"><div><strong>已選課程／套票</strong><div class="sub" style="margin-top:4px">${text}</div></div></div>`
-        : `<p class="sub">尚未選擇任何課程。</p>`;
+        ? `<div class="item selected" style="grid-template-columns:1fr"><div><div class="item-title">已選課程／套票</div><div class="item-desc" style="margin-top:6px;font-size:13.5px;color:#24211e">${text}</div></div></div>`
+        : `<p class="note">尚未選擇任何課程，請先到「1. 揀課程」挑選。</p>`;
     }
 
     function updateBar() {
       const { total, count } = getItemsText();
       document.getElementById("tabCount").textContent = count;
-      document.getElementById("summary").textContent = `已選 ${count} 項 · ${fmtHKD(total)}`;
+      document.getElementById("barCount").textContent = count;
+      document.getElementById("barTotal").textContent = fmtHKD(total);
     }
 
     function renderSlots() {
@@ -421,7 +575,7 @@
       }
 
       btn.disabled = false;
-      btn.textContent = "提交課程預約";
+      btn.textContent = "立即鎖定首選時段";
     };
 
     renderCats();
