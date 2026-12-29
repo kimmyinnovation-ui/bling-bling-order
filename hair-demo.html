@@ -1,1 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atelier Hair Lounge｜剪髮・染髮・頭皮護理預約 Demo</title>
+  <style>
+    :root {
+      --bg: #f6f4f1;
+      --card: #ffffff;
+      --ink: #232220;
+      --muted: #6c6760;
+      --accent: #8a6a4b;
+      --accent-dark: #694e34;
+      --accent-soft: #f4eee8;
+      --line: #e4ddd4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", sans-serif;
+      background:
+        radial-gradient(circle at 12% 0%, #ede4d8 0%, transparent 42%),
+        radial-gradient(circle at 90% 10%, #e7ece9 0%, transparent 38%),
+        var(--bg);
+      color: var(--ink);
+      padding: 16px 12px 104px;
+    }
+    .wrap {
+      max-width: 580px; margin: 0 auto; background: var(--card); border-radius: 26px;
+      overflow: hidden; box-shadow: 0 18px 42px rgba(35, 34, 32, 0.08); border: 1px solid var(--line);
+    }
+    .hero {
+      padding: 26px 22px 22px; text-align: center;
+      background: linear-gradient(135deg, #4b3929 0%, #73573d 60%, #9a7a5c 100%);
+      color: #fff;
+    }
+    .badge {
+      display: inline-block; background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 999px; padding: 4px 12px; font-size: 11px; font-weight: 700; margin-bottom: 8px;
+    }
+    .hero h1 { margin: 0 0 6px; font-size: 24px; }
+    .hero p { margin: 0 auto 12px; font-size: 13.5px; color: rgba(255,255,255,0.94); max-width: 350px; line-height: 1.5; }
+    .trust-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; font-size: 11.5px; }
+    .trust-pill { background: rgba(0,0,0,0.18); padding: 4px 10px; border-radius: 999px; }
+    .content { padding: 18px 18px 24px; }
+    .tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      background: #f5f2ed; padding: 5px; border-radius: 14px; margin-bottom: 16px;
+    }
+    .tab {
+      border: 0; background: transparent; color: var(--muted);
+      border-radius: 10px; padding: 10px 6px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .tab.active { background: #fff; color: var(--accent-dark); box-shadow: 0 4px 10px rgba(0,0,0,0.06); }
+    .cats { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px; }
+    .cats::-webkit-scrollbar { display: none; }
+    .cat {
+      flex: 0 0 auto; border: 1px solid var(--line); background: #fff; color: var(--ink);
+      border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .cat.active { background: var(--accent-dark); color: #fff; border-color: var(--accent-dark); }
+    .item {
+      border: 1.5px solid var(--line); border-radius: 18px; padding: 14px; margin-bottom: 12px;
+      display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; background: #fff;
+    }
+    .item.selected { border-color: var(--accent); background: #fcfaf7; box-shadow: 0 6px 16px rgba(138,106,75,0.12); }
+    .meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+    .tag { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-dark); }
+    .tag.hot { background: #faebd7; color: #8f5616; }
+    .title { font-size: 15px; font-weight: 700; }
+    .desc { font-size: 12.5px; color: var(--muted); margin-top: 4px; line-height: 1.45; }
+    .price-row { display: flex; align-items: baseline; gap: 8px; margin-top: 8px; }
+    .price { font-size: 16px; font-weight: 800; color: var(--accent-dark); }
+    .qty { display: flex; align-items: center; gap: 7px; }
+    .qty button {
+      width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--accent);
+      background: #fff; color: var(--accent-dark); font-size: 18px; font-weight: 700; cursor: pointer;
+    }
+    .qty span { min-width: 18px; text-align: center; font-weight: 700; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .field { margin-bottom: 12px; }
+    label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+    input, select, textarea {
+      width: 100%; padding: 11px 12px; border: 1.5px solid var(--line);
+      border-radius: 12px; font-size: 15px; background: #faf8f5; color: var(--ink);
+    }
+    textarea { min-height: 64px; resize: vertical; }
+    .slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .slot {
+      border: 1.5px solid var(--line); background: #fff; color: var(--ink);
+      border-radius: 12px; padding: 9px 6px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .slot.active { background: var(--accent-dark); color: #fff; border-color: var(--accent-dark); }
+    .promo-box {
+      background: #f8f3ec; border: 1px dashed #cbb59c; border-radius: 14px;
+      padding: 10px 14px; font-size: 12.5px; color: #694e34; margin-bottom: 14px; text-align: center; font-weight: 600;
+    }
+    .btn {
+      width: 100%; padding: 13px; border: 0; border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+      color: #fff; font-size: 15px; font-weight: 700; cursor: pointer;
+    }
+    .note { font-size: 12px; color: var(--muted); text-align: center; margin-top: 10px; line-height: 1.5; }
+    .status {
+      margin-top: 12px; padding: 12px; border-radius: 12px;
+      background: var(--accent-soft); color: var(--accent-dark); font-size: 13px; font-weight: 700; text-align: center;
+    }
+    .status:empty { display: none; }
+    #waLink {
+      display: none; margin-top: 12px; padding: 13px; border-radius: 999px;
+      background: #25d366; color: #fff; text-decoration: none; text-align: center; font-weight: 700;
+    }
+    .bar {
+      position: fixed; left: 0; right: 0; bottom: 0;
+      background: rgba(255,255,255,0.95); border-top: 1px solid var(--line); padding: 12px 16px;
+    }
+    .bar-in { max-width: 580px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .bar-sum { font-size: 13px; color: var(--muted); }
+    .bar-sum strong { display: block; font-size: 17px; color: var(--accent-dark); }
+    .bar .btn { width: auto; padding: 10px 22px; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div class="badge">✂️ DEMO 示範版 · 髮型屋預約</div>
+      <h1>Atelier Hair Lounge</h1>
+      <p>剪髮造型、無氨染髮、電髮及頭皮深層淨化，先揀服務再約髮型師。</p>
+      <div class="trust-row">
+        <span class="trust-pill">✓ 1對1 髮型諮詢</span>
+        <span class="trust-pill">🌿 頭皮護理選項</span>
+        <span class="trust-pill">⚡ 10秒自助預約</span>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="tabs">
+        <button class="tab active" data-tab="menu">1. 揀項目</button>
+        <button class="tab" data-tab="cart">2. 已選 (<span id="tabCount">0</span>)</button>
+        <button class="tab" data-tab="book">3. 預約</button>
+      </div>
+
+      <div id="panel-menu" class="panel active">
+        <div class="promo-box">✂️ 新客首次剪髮或染髮，免費送頭皮檢測及吹整造型！</div>
+        <div class="cats" id="cats"></div>
+        <div id="list"></div>
+      </div>
+
+      <div id="panel-cart" class="panel">
+        <div id="cartList"></div>
+        <p class="note">提示：如涉及漂髮或長度較長，最終收費以髮型師當日評估為準。</p>
+      </div>
+
+      <div id="panel-book" class="panel">
+        <div class="field">
+          <label for="name">客人姓名</label>
+          <input id="name" placeholder="例如：阿朗 / Grace" required />
+        </div>
+        <div class="field">
+          <label for="phone">WhatsApp 號碼</label>
+          <input id="phone" placeholder="例如：9026 6168" required />
+        </div>
+        <div class="field">
+          <label for="hairLen">頭髮長度／髮質</label>
+          <select id="hairLen">
+            <option value="短髮">短髮</option>
+            <option value="及肩／中長髮">及肩／中長髮</option>
+            <option value="長髮">長髮</option>
+            <option value="易出油／敏感頭皮">易出油／敏感頭皮</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="note">髮型要求／備註（選填）</label>
+          <textarea id="note" placeholder="例如：想留自然層次、遮白髮、避免漂髮…"></textarea>
+        </div>
+        <div class="field">
+          <label for="date">首選預約日期</label>
+          <input id="date" type="date" required />
+        </div>
+        <div class="field">
+          <label>首選時段</label>
+          <div class="slots" id="slots"></div>
+        </div>
+        <button class="btn" id="submitBtn" type="button">提交髮型預約</button>
+        <div class="status" id="status"></div>
+        <a id="waLink" href="https://wa.me/85290266168" target="_blank" rel="noopener">
+          按此打開 WhatsApp 確認預約（請記得按「傳送」）
+        </a>
+        <p class="note">提交後會自動寫入 Google Sheets（<code>Bookings</code>）及寄出通知電郵。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="bar">
+    <div class="bar-in">
+      <div class="bar-sum">已選 <span id="barCount">0</span> 項服務<strong id="barTotal">HK$0</strong></div>
+      <button class="btn" id="goBook" type="button">去預約 →</button>
+    </div>
+  </div>
+
+  <script>
+    const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxEoCkJWA0SwPfpLAKtBVk6n7ulXzn4yQiYrxYI6zprY8QMD8HFx6RTEh5sEdiZ59TJQA/exec";
+    const WHATSAPP_TARGET = "85290266168";
+
+    const SERVICES = [
+      { id: "h1", cat: "剪髮／造型", tag: "🔥 最多人揀", hot: true, duration: "約 60 分鐘", name: "精準剪髮＋洗吹造型", desc: "按面型及髮流修剪，易打理唔易炸毛", price: 320 },
+      { id: "h2", cat: "染髮／電髮", tag: "人氣推薦", hot: true, duration: "約 120 分鐘", name: "植物低敏全頭染髮", desc: "柔和色調＋護色鎖色護理", price: 680 },
+      { id: "h3", cat: "染髮／電髮", tag: "自然弧度", hot: false, duration: "約 150 分鐘", name: "韓式氣墊曲髮／負離子", desc: "提升髮根蓬鬆度，減少毛躁", price: 880 },
+      { id: "h4", cat: "頭皮／護髮", tag: "深層淨化", hot: true, duration: "約 45 分鐘", name: "頭皮去角質＋水氧淨化", desc: "清走油脂殘留，舒緩痕癢與頭氣", price: 380 },
+      { id: "h5", cat: "頭皮／護髮", tag: "修護加購", hot: false, duration: "加購 25 分鐘", name: "角蛋白深層修護髮膜", desc: "針對染燙後乾旱受損髮絲", price: 240 }
+    ];
+    const CATS = ["全部", "剪髮／造型", "染髮／電髮", "頭皮／護髮"];
+    const SLOTS = ["10:30", "12:30", "14:30", "16:30", "18:30", "20:00"];
+
+    let activeCat = "全部";
+    let selectedSlot = SLOTS[0];
+    const cart = {};
+    const today = new Date().toISOString().split("T")[0];
+    document.getElementById("date").min = today;
+    document.getElementById("date").value = today;
+
+    function fmtHKD(n) { return `HK$${n.toLocaleString()}`; }
+    function renderCats() {
+      const el = document.getElementById("cats");
+      el.innerHTML = CATS.map(c => `<button class="cat ${c === activeCat ? "active" : ""}" data-cat="${c}">${c}</button>`).join("");
+      el.querySelectorAll(".cat").forEach(b => b.onclick = () => { activeCat = b.dataset.cat; renderCats(); renderList(); });
+    }
+    function renderList() {
+      const rows = SERVICES.filter(s => activeCat === "全部" || s.cat === activeCat);
+      document.getElementById("list").innerHTML = rows.map(s => {
+        const q = cart[s.id] || 0;
+        return `<div class="item ${q > 0 ? "selected" : ""}">
+          <div>
+            <div class="meta"><span class="tag ${s.hot ? "hot" : ""}">${s.tag}</span><span class="tag">${s.duration}</span></div>
+            <div class="title">${s.name}</div>
+            <div class="desc">${s.desc}</div>
+            <div class="price-row"><span class="price">${fmtHKD(s.price)}</span></div>
+          </div>
+          <div class="qty">
+            <button type="button" onclick="chg('${s.id}',-1)">−</button>
+            <span>${q}</span>
+            <button type="button" onclick="chg('${s.id}',1)">+</button>
+          </div>
+        </div>`;
+      }).join("");
+    }
+    window.chg = function(id, d) {
+      cart[id] = Math.max(0, (cart[id] || 0) + d);
+      if (!cart[id]) delete cart[id];
+      renderList(); renderCart(); updateBar();
+    };
+    function getSummary() {
+      const entries = Object.entries(cart);
+      if (!entries.length) return { text: "", total: 0, count: 0 };
+      let total = 0, count = 0;
+      const parts = entries.map(([id, q]) => {
+        const s = SERVICES.find(x => x.id === id);
+        const sub = s.price * q;
+        total += sub; count += q;
+        return `${s.name} x${q} (${fmtHKD(sub)})`;
+      });
+      return { text: `${parts.join("、")}（合計 ${fmtHKD(total)}）`, total, count };
+    }
+    function renderCart() {
+      const { text } = getSummary();
+      document.getElementById("cartList").innerHTML = text
+        ? `<div class="item selected" style="grid-template-columns:1fr"><div><div class="title">已選髮型服務</div><div class="desc" style="margin-top:6px;color:#232220">${text}</div></div></div>`
+        : `<p class="note">尚未選擇任何服務，請先到「1. 揀項目」挑選。</p>`;
+    }
+    function updateBar() {
+      const { total, count } = getSummary();
+      document.getElementById("tabCount").textContent = count;
+      document.getElementById("barCount").textContent = count;
+      document.getElementById("barTotal").textContent = fmtHKD(total);
+    }
+    function renderSlots() {
+      const el = document.getElementById("slots");
+      el.innerHTML = SLOTS.map(s => `<button type="button" class="slot ${s === selectedSlot ? "active" : ""}" data-slot="${s}">${s}</button>`).join("");
+      el.querySelectorAll(".slot").forEach(b => b.onclick = () => { selectedSlot = b.dataset.slot; renderSlots(); });
+    }
+    function switchTab(name) {
+      document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab === name));
+      document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + name));
+      document.querySelector(".bar").style.display = name === "book" ? "none" : "block";
+    }
+    document.querySelectorAll(".tab").forEach(t => t.onclick = () => switchTab(t.dataset.tab));
+    document.getElementById("goBook").onclick = () => switchTab("book");
+
+    document.getElementById("submitBtn").onclick = async () => {
+      const nameEl = document.getElementById("name");
+      const phoneEl = document.getElementById("phone");
+      const hairLen = document.getElementById("hairLen").value;
+      const noteEl = document.getElementById("note");
+      const dateEl = document.getElementById("date");
+      const btn = document.getElementById("submitBtn");
+      const status = document.getElementById("status");
+      const waLink = document.getElementById("waLink");
+
+      const name = nameEl.value.trim();
+      const phone = phoneEl.value.trim();
+      const note = noteEl.value.trim() || "無特別備註";
+      const date = dateEl.value;
+      const { text, count } = getSummary();
+
+      if (!name || !phone || !date || !count) {
+        status.textContent = "請先揀選最少 1 項髮型服務，並填寫姓名、WhatsApp 與日期。";
+        return;
+      }
+
+      const slotText = `${date} ${selectedSlot}`;
+      const fullService = `${text}｜髮質：${hairLen}｜備註：${note}`;
+      const payload = {
+        submittedAt: new Date().toISOString(),
+        source: "hair-demo.html",
+        name, phone, whatsapp: phone, gender: hairLen,
+        service: fullService, items: fullService, slot: slotText, datetime: slotText
+      };
+      const msg = [
+        "Atelier Hair Lounge 預約（示範版）：",
+        `姓名：${name}`, `WhatsApp：${phone}`, `髮質：${hairLen}`,
+        `備註：${note}`, `項目：${text}`, `時段：${slotText}`
+      ].join("\n");
+
+      btn.disabled = true; btn.textContent = "傳送中..."; status.textContent = "正在記錄預約資料…";
+      try {
+        await fetch(WEBHOOK_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
+        waLink.href = `https://wa.me/${WHATSAPP_TARGET}?text=${encodeURIComponent(msg)}`;
+        waLink.style.display = "block";
+        Object.keys(cart).forEach(k => delete cart[k]);
+        renderList(); renderCart(); updateBar();
+        nameEl.value = ""; phoneEl.value = ""; noteEl.value = ""; dateEl.value = today; selectedSlot = SLOTS[0]; renderSlots();
+        status.textContent = "預約資料已記錄！請按下方綠色 WhatsApp 按鈕並按「傳送」。";
+      } catch (e) {
+        waLink.href = `https://wa.me/${WHATSAPP_TARGET}?text=${encodeURIComponent(msg)}`;
+        waLink.style.display = "block";
+        status.textContent = "傳送紀錄時遇到異常，仍可按下方 WhatsApp 按鈕聯絡。";
+      }
+      btn.disabled = false; btn.textContent = "提交髮型預約";
+    };
+
+    renderCats(); renderList(); renderCart(); updateBar(); renderSlots();
+  </script>
+</body>
+</html>
 
