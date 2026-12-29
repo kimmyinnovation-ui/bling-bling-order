@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bling Bling Order｜自助預約網頁方案・行業 Demo 選購</title>
+  <title>Bling Bling Order｜自助預約網頁方案・風格選購</title>
   <style>
     :root {
       --bg: #f4f1ec;
@@ -79,36 +79,43 @@
     }
     .hub-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 9px;
     }
-    @media (max-width: 520px) {
-      .hub-grid { grid-template-columns: 1fr; }
+    @media (max-width: 560px) {
+      .hub-grid { grid-template-columns: repeat(2, 1fr); }
     }
     .hub-card {
       background: #fff;
       border: 1px solid #d7e6e0;
-      border-radius: 14px;
-      padding: 11px 12px;
-    }
-    .hub-name {
-      font-size: 13.5px;
-      font-weight: 800;
-      color: var(--ink);
-      margin-bottom: 6px;
-    }
-    .hub-links { display: flex; flex-wrap: wrap; gap: 6px; }
-    .hub-link {
+      border-radius: 16px;
+      padding: 12px 10px;
+      text-align: center;
       text-decoration: none;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid #c5dfd6;
-      padding: 4px 9px;
-      border-radius: 999px;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .hub-link:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .hub-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-2);
+      box-shadow: 0 8px 18px rgba(38, 92, 87, 0.1);
+    }
+    .hub-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      background: var(--accent-soft);
+    }
+    .hub-name { font-size: 13.5px; font-weight: 800; }
+    .hub-sub { font-size: 11px; color: var(--muted); }
     .tabs {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
       background: #f2f5f3; padding: 5px; border-radius: 14px; margin-bottom: 16px;
@@ -127,10 +134,15 @@
     .cat.active { background: var(--accent); color: #fff; border-color: var(--accent); }
     .item {
       border: 1.5px solid var(--line); border-radius: 18px; padding: 14px; margin-bottom: 12px;
-      display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; background: #fff;
+      display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; background: #fff;
     }
     .item.selected { border-color: var(--accent-2); background: #f8fcfa; box-shadow: 0 6px 16px rgba(63, 176, 142, 0.12); }
-    .meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+    .item-icon {
+      width: 50px; height: 50px; border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 25px; background: var(--accent-soft); flex-shrink: 0;
+    }
+    .meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 5px; }
     .tag {
       font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
       background: var(--accent-soft); color: var(--accent);
@@ -140,12 +152,11 @@
     .title-link { color: var(--ink); text-decoration: none; border-bottom: 1px dashed #9fc4b8; }
     .title-link:hover { color: var(--accent); }
     .desc { font-size: 12.5px; color: var(--muted); margin-top: 4px; line-height: 1.45; }
-    .fit { font-size: 11.5px; color: var(--accent); margin-top: 6px; font-weight: 600; }
     .demo-row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-top: 8px; }
     .price { font-size: 16px; font-weight: 800; color: var(--accent); margin-right: 4px; }
     .demo-link {
       font-size: 11.5px; font-weight: 700; color: var(--accent); text-decoration: none;
-      border: 1px solid #cbe4dc; padding: 3px 9px; border-radius: 999px; background: #f4faf7;
+      border: 1px solid #cbe4dc; padding: 3px 10px; border-radius: 999px; background: #f4faf7;
     }
     .demo-link:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
     .qty { display: flex; align-items: center; gap: 7px; }
@@ -206,81 +217,81 @@
 <body>
   <div class="wrap">
     <div class="hero">
-      <div class="badge">✨ Bling Bling Order · 行業 Demo 選購中心</div>
+      <div class="badge">✨ Bling Bling Order · 風格產品型錄</div>
       <h1>自助預約網頁方案</h1>
-      <p>按行業揀 Demo 試撳，睇啱先落單！一鍵接通 Google Sheets、電郵通知及 WhatsApp，唔使交貴價 SaaS 月租。</p>
+      <p>點圖案即睇真實示範，唔使交貴價 SaaS 月租；揀啱風格直接落單或約諮詢。</p>
       <div class="audience-strip">
-        <span class="audience-pill">美容</span>
-        <span class="audience-pill">美甲</span>
-        <span class="audience-pill">髮型</span>
-        <span class="audience-pill">寵物用品</span>
-        <span class="audience-pill">寵物美容</span>
-        <span class="audience-pill">Fitness</span>
-        <span class="audience-pill">瑜伽</span>
-        <span class="audience-pill">Pilates</span>
-        <span class="audience-pill">體檢</span>
+        <span class="audience-pill">🧴 美容</span>
+        <span class="audience-pill">💅 美甲</span>
+        <span class="audience-pill">✂️ 髮型</span>
+        <span class="audience-pill">🛍️ 寵物用品</span>
+        <span class="audience-pill">🛁 寵物美容</span>
+        <span class="audience-pill">🧘 Fitness / 瑜伽 / Pilates</span>
+        <span class="audience-pill">🩺 體檢</span>
       </div>
     </div>
 
     <div class="content">
       <div class="demo-hub">
-        <div class="demo-hub-title">按行業快速開 Demo（撳對應 HTML 即可試用）：</div>
+        <div class="demo-hub-title">介面選擇（撳圖案直接試用）：</div>
         <div class="hub-grid">
-          <div class="hub-card">
-            <div class="hub-name">🧴 美容</div>
-            <div class="hub-links">
-              <a class="hub-link" href="./beauty-demo.html" target="_blank" rel="noopener">beauty-demo.html ↗</a>
-              <a class="hub-link" href="./index.html" target="_blank" rel="noopener">index.html ↗</a>
-              <a class="hub-link" href="./menu.html" target="_blank" rel="noopener">menu.html ↗</a>
-              <a class="hub-link" href="./index-old.html" target="_blank" rel="noopener">index-old.html ↗</a>
-            </div>
-          </div>
-          <div class="hub-card">
-            <div class="hub-name">💅 美甲</div>
-            <div class="hub-links">
-              <a class="hub-link" href="./nail-demo.html" target="_blank" rel="noopener">nail-demo.html ↗</a>
-            </div>
-          </div>
-          <div class="hub-card">
-            <div class="hub-name">✂️ 髮型</div>
-            <div class="hub-links">
-              <a class="hub-link" href="./hair-demo.html" target="_blank" rel="noopener">hair-demo.html ↗</a>
-            </div>
-          </div>
-          <div class="hub-card">
-            <div class="hub-name">🐾 寵物用品 / 美容</div>
-            <div class="hub-links">
-              <a class="hub-link" href="./pet-shop-demo.html" target="_blank" rel="noopener">pet-shop-demo.html ↗</a>
-              <a class="hub-link" href="./pet-grooming-demo.html" target="_blank" rel="noopener">pet-grooming-demo.html ↗</a>
-            </div>
-          </div>
-          <div class="hub-card">
-            <div class="hub-name">🧘 Fitness / 瑜伽 / Pilates</div>
-            <div class="hub-links">
-              <a class="hub-link" href="./fitness-demo.html" target="_blank" rel="noopener">fitness-demo.html ↗</a>
-              <a class="hub-link" href="./fitness-demo1.html" target="_blank" rel="noopener">demo1 ↗</a>
-              <a class="hub-link" href="./fitness-demo2.html" target="_blank" rel="noopener">demo2 ↗</a>
-              <a class="hub-link" href="./fitness-demo3.html" target="_blank" rel="noopener">demo3 ↗</a>
-            </div>
-          </div>
-          <div class="hub-card">
-            <div class="hub-name">🩺 體檢 / 健康中心</div>
-            <div class="hub-links">
-              <a class="hub-link" href="./checkup-only.html" target="_blank" rel="noopener">checkup-only.html ↗</a>
-            </div>
-          </div>
+          <a class="hub-card" href="./beauty-demo.html" target="_blank" rel="noopener">
+            <div class="hub-icon" style="background:#f6ebe6;">🧴</div>
+            <div class="hub-name">美容館</div>
+            <div class="hub-sub">Facial・導入預約</div>
+          </a>
+          <a class="hub-card" href="./nail-demo.html" target="_blank" rel="noopener">
+            <div class="hub-icon" style="background:#fae8ef;">💅</div>
+            <div class="hub-name">美甲店</div>
+            <div class="hub-sub">Gel甲・卸甲預約</div>
+          </a>
+          <a class="hub-card" href="./hair-demo.html" target="_blank" rel="noopener">
+            <div class="hub-icon" style="background:#f4eee8;">✂️</div>
+            <div class="hub-name">髮型屋</div>
+            <div class="hub-sub">剪染燙・頭皮護理</div>
+          </a>
+          <a class="hub-card" href="./menu.html" target="_blank" rel="noopener">
+            <div class="hub-icon" style="background:#eef4f1;">📋</div>
+            <div class="hub-name">甜美餐牌風</div>
+            <div class="hub-sub">多款服務加購</div>
+          </a>
+          <a class="hub-card" href="./pet-shop-demo.html" target="_blank" rel="noopener">
+            <div class="hub-icon" style="background:#fff1e2;">🛍️</div>
+            <div class="hub-name">寵物用品</div>
+            <div class="hub-sub">糧食・零食選物</div>
+          </a>
+          <a class="hub-card" href="./pet-grooming-demo.html" target="_blank" rel="noopener">
+            <div class="hub-icon" style="background:#e6f5f4;">🛁</div>
+            <div class="hub-name">寵物美容</div>
+            <div class="hub-sub">洗護・手剪 Spa</div>
+          </a>
+          <a class="hub-card" href="./fitness-demo.html" target="_blank" rel="noopener">
+            <div class="hub-icon" style="background:#eef0ea;">🧘</div>
+            <div class="hub-name">Pilates / 瑜伽</div>
+            <div class="hub-sub">靜謐工作室風</div>
+          </a>
+          <a class="hub-card" href="./fitness-demo1.html" target="_blank" rel="noopener">
+            <div class="hub-icon" style="background:#e9f1f5;">🏋️</div>
+            <div class="hub-name">運動館 A款</div>
+            <div class="hub-sub">私教・小班示範</div>
+          </a>
+          <a class="hub-card" href="./checkup-only.html" target="_blank" rel="noopener">
+            <div class="hub-icon" style="background:#e9f3fa;">🩺</div>
+            <div class="hub-name">體檢中心</div>
+            <div class="hub-sub">健康計劃分流</div>
+          </a>
         </div>
       </div>
 
       <div class="tabs">
-        <button class="tab active" data-tab="menu">1. 揀方案</button>
+        <button class="tab active" data-tab="menu">1. 揀風格</button>
         <button class="tab" data-tab="cart">2. 清單 (<span id="tabCount">0</span>)</button>
         <button class="tab" data-tab="book">3. 落單/預約</button>
       </div>
 
       <div id="panel-menu" class="panel active">
         <div class="info-box">
-          💡 <strong>收費模式：</strong>一口價設定費（可加購月費維護）。美容、美甲、髮型已拆開獨立 Demo，撳名或按鈕即可試用。
+          💡 <strong>收費模式：</strong>一口價設定費（可加購月費維護）。撳圖案或「試睇 Demo ↗」即可開啟對應風格。
         </div>
         <div class="cats" id="cats"></div>
         <div id="list"></div>
@@ -347,134 +358,17 @@
     const WHATSAPP_TARGET = "85290266168";
 
     const PRODUCTS = [
-      {
-        id: "p-beauty",
-        cat: "美容",
-        tag: "🔥 美容專屬",
-        hot: true,
-        name: "美容院預約方案",
-        desc: "Facial／療程餐牌＋加購計算＋iOS 防空白頁 WhatsApp 落單",
-        fit: "已連接 beauty-demo.html",
-        price: 1800,
-        primaryDemo: "./beauty-demo.html",
-        demos: [
-          { label: "美容 Demo (beauty-demo.html)", url: "./beauty-demo.html" },
-          { label: "index.html", url: "./index.html" },
-          { label: "menu.html", url: "./menu.html" },
-          { label: "index-old.html", url: "./index-old.html" }
-        ]
-      },
-      {
-        id: "p-nail",
-        cat: "美甲",
-        tag: "💅 美甲專屬",
-        hot: true,
-        name: "美甲店預約方案",
-        desc: "Soft Gel／貓眼／手繪款＋卸甲狀況選項＋一鍵留位",
-        fit: "已連接 nail-demo.html",
-        price: 1800,
-        primaryDemo: "./nail-demo.html",
-        demos: [
-          { label: "美甲 Demo (nail-demo.html)", url: "./nail-demo.html" }
-        ]
-      },
-      {
-        id: "p-hair",
-        cat: "髮型",
-        tag: "✂️ 髮型專屬",
-        hot: true,
-        name: "髮型屋預約方案",
-        desc: "剪髮／染髮／電髮／頭皮淨化＋髮質備註＋自助預約",
-        fit: "已連接 hair-demo.html",
-        price: 1800,
-        primaryDemo: "./hair-demo.html",
-        demos: [
-          { label: "髮型 Demo (hair-demo.html)", url: "./hair-demo.html" }
-        ]
-      },
-      {
-        id: "p-pet-shop",
-        cat: "寵物",
-        tag: "毛孩選物",
-        hot: true,
-        name: "寵物用品網店預約方案",
-        desc: "糧食／零食／日用分類＋自取或送貨備註＋WhatsApp 落單",
-        fit: "已連接 pet-shop-demo.html",
-        price: 2200,
-        primaryDemo: "./pet-shop-demo.html",
-        demos: [
-          { label: "寵物用品 (pet-shop-demo.html)", url: "./pet-shop-demo.html" }
-        ]
-      },
-      {
-        id: "p-pet-grooming",
-        cat: "寵物",
-        tag: "毛孩 Spa",
-        hot: true,
-        name: "寵物美容洗護預約方案",
-        desc: "洗澡／手剪／貓咪去油＋體型與個性備註＋一鍵留位",
-        fit: "已連接 pet-grooming-demo.html",
-        price: 2200,
-        primaryDemo: "./pet-grooming-demo.html",
-        demos: [
-          { label: "寵物美容 (pet-grooming-demo.html)", url: "./pet-grooming-demo.html" }
-        ]
-      },
-      {
-        id: "p-fitness",
-        cat: "運動／體檢",
-        tag: "精品感",
-        hot: true,
-        name: "Fitness／瑜伽／Pilates 課程方案",
-        desc: "課程時長徽章＋程度／傷患備註＋套票展示＋多款示範版",
-        fit: "已連接 fitness-demo.html",
-        price: 2200,
-        primaryDemo: "./fitness-demo.html",
-        demos: [
-          { label: "主推版 (fitness-demo.html)", url: "./fitness-demo.html" },
-          { label: "demo1", url: "./fitness-demo1.html" },
-          { label: "demo2", url: "./fitness-demo2.html" },
-          { label: "demo3", url: "./fitness-demo3.html" }
-        ]
-      },
-      {
-        id: "p-checkup",
-        cat: "運動／體檢",
-        tag: "體檢分流",
-        hot: false,
-        name: "體檢／健康中心預約方案",
-        desc: "多套餐篩選＋同行／組合備註＋清晰預約提示",
-        fit: "已連接 checkup-only.html",
-        price: 2400,
-        primaryDemo: "./checkup-only.html",
-        demos: [
-          { label: "體檢頁 (checkup-only.html)", url: "./checkup-only.html" }
-        ]
-      },
-      {
-        id: "p-maint-basic",
-        cat: "加購／月費",
-        tag: "可選月費",
-        hot: false,
-        name: "基礎維護月費（每月 1 個月）",
-        desc: "每月最多 2 次改價／轉餐牌／加時段＋Sheet 與電郵監察",
-        fit: "建議搭配任何一口價方案",
-        price: 380,
-        primaryDemo: "",
-        demos: []
-      },
-      {
-        id: "p-maint-pro",
-        cat: "加購／月費",
-        tag: "進階支援",
-        hot: false,
-        name: "成長營運月費（每月 1 個月）",
-        desc: "包基礎維護＋每月 4 張 IG/Threads 宣傳圖＋QR Code 更新",
-        fit: "適合想持續推新客嘅小店",
-        price: 680,
-        primaryDemo: "",
-        demos: []
-      }
+      { id: "p-beauty", cat: "美容", icon: "🧴", iconBg: "#f6ebe6", tag: "🔥 美容專屬", hot: true, name: "美容館預約風格", desc: "Facial／導入療程餐牌＋加購計算＋iOS 防空白頁 WhatsApp 落單", price: 1800, demo: "./beauty-demo.html" },
+      { id: "p-nail", cat: "美甲", icon: "💅", iconBg: "#fae8ef", tag: "美甲專屬", hot: true, name: "美甲店預約風格", desc: "Soft Gel／貓眼／手繪款＋卸甲狀況選項＋一鍵留位", price: 1800, demo: "./nail-demo.html" },
+      { id: "p-hair", cat: "髮型", icon: "✂️", iconBg: "#f4eee8", tag: "髮型專屬", hot: true, name: "髮型屋預約風格", desc: "剪髮／染髮／電髮／頭皮淨化＋髮質備註＋自助預約", price: 1800, demo: "./hair-demo.html" },
+      { id: "p-menu", cat: "美容", icon: "📋", iconBg: "#eef4f1", tag: "餐牌版", hot: false, name: "甜美餐牌預約風格", desc: "簡潔分類與數量加減，適合多項目快速自助落單", price: 1800, demo: "./menu.html" },
+      { id: "p-pet-shop", cat: "寵物", icon: "🛍️", iconBg: "#fff1e2", tag: "毛孩選物", hot: true, name: "寵物用品選物風格", desc: "糧食／零食／日用分類＋自取或送貨備註＋WhatsApp 落單", price: 2200, demo: "./pet-shop-demo.html" },
+      { id: "p-pet-grooming", cat: "寵物", icon: "🛁", iconBg: "#e6f5f4", tag: "毛孩 Spa", hot: true, name: "寵物美容洗護風格", desc: "洗澡／手剪／貓咪去油＋體型與個性備註＋一鍵留位", price: 2200, demo: "./pet-grooming-demo.html" },
+      { id: "p-fitness", cat: "運動／體檢", icon: "🧘", iconBg: "#eef0ea", tag: "精品感", hot: true, name: "Pilates / 瑜伽工作室風格", desc: "課程時長徽章＋程度／傷患備註＋套票展示", price: 2200, demo: "./fitness-demo.html" },
+      { id: "p-fitness-alt", cat: "運動／體檢", icon: "🏋️", iconBg: "#e9f1f5", tag: "多款變體", hot: false, name: "私人教練／運動館風格", desc: "支援多教練、體驗堂與套票預約示範", price: 2200, demo: "./fitness-demo1.html" },
+      { id: "p-checkup", cat: "運動／體檢", icon: "🩺", iconBg: "#e9f3fa", tag: "體檢分流", hot: false, name: "體檢／健康中心風格", desc: "多套餐篩選＋同行／組合備註＋清晰預約提示", price: 2400, demo: "./checkup-only.html" },
+      { id: "p-maint-basic", cat: "加購／月費", icon: "🛠️", iconBg: "#f2f5f3", tag: "可選月費", hot: false, name: "基礎維護月費（每月）", desc: "每月最多 2 次改價／轉餐牌／加時段＋Sheet 與電郵監察", price: 380, demo: "" },
+      { id: "p-maint-pro", cat: "加購／月費", icon: "📈", iconBg: "#fdf3dc", tag: "進階支援", hot: false, name: "成長營運月費（每月）", desc: "包基礎維護＋每月 4 張宣傳圖＋QR Code 更新", price: 680, demo: "" }
     ];
     const CATS = ["全部", "美容", "美甲", "髮型", "寵物", "運動／體檢", "加購／月費"];
     const SLOTS = ["10:30", "12:30", "15:00", "17:00", "19:00", "20:30"];
@@ -505,13 +399,11 @@
       const rows = PRODUCTS.filter(p => activeCat === "全部" || p.cat === activeCat);
       document.getElementById("list").innerHTML = rows.map(p => {
         const q = cart[p.id] || 0;
-        const titleHtml = p.primaryDemo
-          ? `<a class="title-link" href="${p.primaryDemo}" target="_blank" rel="noopener">${p.name}</a>`
+        const titleHtml = p.demo
+          ? `<a class="title-link" href="${p.demo}" target="_blank" rel="noopener">${p.name}</a>`
           : p.name;
-        const demoButtons = (p.demos || []).map(d =>
-          `<a class="demo-link" href="${d.url}" target="_blank" rel="noopener">${d.label} ↗</a>`
-        ).join("");
         return `<div class="item ${q > 0 ? "selected" : ""}">
+          <div class="item-icon" style="background:${p.iconBg}">${p.icon}</div>
           <div>
             <div class="meta">
               <span class="tag ${p.hot ? "hot" : ""}">${p.tag}</span>
@@ -519,10 +411,9 @@
             </div>
             <div class="title">${titleHtml}</div>
             <div class="desc">${p.desc}</div>
-            <div class="fit">${p.fit}</div>
             <div class="demo-row">
               <span class="price">${fmtHKD(p.price)}</span>
-              ${demoButtons}
+              ${p.demo ? `<a class="demo-link" href="${p.demo}" target="_blank" rel="noopener">試睇 Demo ↗</a>` : ""}
             </div>
           </div>
           <div class="qty">
@@ -560,7 +451,7 @@
       const { text } = getSummary();
       document.getElementById("cartList").innerHTML = text
         ? `<div class="item selected" style="grid-template-columns:1fr"><div><div class="title">已選方案</div><div class="desc" style="margin-top:6px;font-size:13.5px;color:#222523">${text}</div></div></div>`
-        : `<p class="note">尚未選擇任何方案，請先到「1. 揀方案」加選。</p>`;
+        : `<p class="note">尚未選擇任何方案，請先到「1. 揀風格」加選。</p>`;
     }
 
     function updateBar() {
