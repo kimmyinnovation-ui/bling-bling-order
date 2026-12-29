@@ -34,7 +34,6 @@
     }
     .wrap { max-width: 820px; margin: 0 auto; padding: 14px 12px 24px; }
 
-    /* 最頂：Bling Bling Order Hero Banner */
     .hero {
       position: relative;
       overflow: hidden;
@@ -251,7 +250,6 @@
     .stepper button:active { transform: scale(0.94); }
     .stepper span { min-width: 22px; text-align: center; font-size: 15.5px; font-weight: 800; }
 
-    /* 訂購／方案諮詢登記表單 */
     .booking-card {
       background: linear-gradient(180deg, #f9fcfa 0%, #eff5f1 100%);
       border: 1.5px solid #c7d9cf;
@@ -366,13 +364,13 @@
       <h1>自助預約網頁方案</h1>
       <p>點圖案即睇真實示範，唔使交貴價 SaaS 月租；揀啱風格直接落單或約諮詢。</p>
       <nav class="hero-pills" aria-label="快速跳轉分類">
-        <a class="hero-pill" href="#planList" onclick="selectCat('美容')">🧴 美容</a>
-        <a class="hero-pill" href="#planList" onclick="selectCat('美甲')">💅 美甲</a>
-        <a class="hero-pill" href="#planList" onclick="selectCat('髮型')">✂️ 髮型</a>
-        <a class="hero-pill" href="#planList" onclick="selectCat('寵物')">🛍️ 寵物用品</a>
-        <a class="hero-pill" href="#planList" onclick="selectCat('寵物美容')">🛁 寵物美容</a>
-        <a class="hero-pill" href="#planList" onclick="selectCat('運動')">🧘 Fitness / 瑜伽 / Pilates</a>
-        <a class="hero-pill" href="#planList" onclick="selectCat('體檢')">🩺 體檢</a>
+        <a class="hero-pill" href="#planList" data-cat="美容">🧴 美容</a>
+        <a class="hero-pill" href="#planList" data-cat="美甲">💅 美甲</a>
+        <a class="hero-pill" href="#planList" data-cat="髮型">✂️ 髮型</a>
+        <a class="hero-pill" href="#planList" data-cat="寵物">🛍️ 寵物用品</a>
+        <a class="hero-pill" href="#planList" data-cat="寵物美容">🛁 寵物美容</a>
+        <a class="hero-pill" href="#planList" data-cat="運動">🧘 Fitness / 瑜伽 / Pilates</a>
+        <a class="hero-pill" href="#planList" data-cat="體檢">🩺 體檢</a>
       </nav>
     </header>
 
@@ -392,7 +390,15 @@
 
       <div class="field">
         <label for="planSource">選擇方案 / Demo 來源</label>
-        <select id="planSource"></select>
+        <select id="planSource">
+          <option value="pet">PawPick 寵物用品方案</option>
+          <option value="beauty">美容館預約風格</option>
+          <option value="nail">美甲店預約風格</option>
+          <option value="hair">髮型屋預約風格</option>
+          <option value="pet-groom">寵物美容洗護方案</option>
+          <option value="fitness">Fitness / 瑜伽 / Pilates 方案</option>
+          <option value="checkup">體檢中心預約方案</option>
+        </select>
       </div>
 
       <div class="field">
@@ -431,85 +437,164 @@
   </div>
 
   <script>
-    const API_URL = ""; // 填入 Apps Script Web App 網址（.../exec）
-    const WHATSAPP_PHONE = "85200000000"; // 收單 WhatsApp 號碼（含國碼、唔加 +）
-    const CATS = ["全部", "美容", "美甲", "髮型", "寵物", "寵物美容", "運動", "體檢"];
+    (function () {
+      const API_URL = "";
+      const WHATSAPP_PHONE = "85200000000";
+      const CATS = ["全部", "美容", "美甲", "髮型", "寵物", "寵物美容", "運動", "體檢"];
 
-    const PLANS = [
-      { id: "pet", cat: "寵物", badge: "寵物專屬", title: "PawPick 寵物用品方案", desc: "天然糧食、零食與預約時段鎖定 + WhatsApp 落單", price: 1800, demo: "./pet-shop-demo.html" },
-      { id: "beauty", cat: "美容", badge: "美容專屬", title: "美容館預約風格", desc: "Facial / 導入療程餐牌 + 加購計算 + WhatsApp 落單", price: 1800, demo: "./beauty-demo.html" },
-      { id: "nail", cat: "美甲", badge: "美甲專屬", title: "美甲店預約風格", desc: "Soft Gel / 貓眼 / 手繪款 + 卸甲選項 + 一鍵留位", price: 1800, demo: "./nail-demo.html" },
-      { id: "hair", cat: "髮型", badge: "髮型專屬", title: "髮型屋預約風格", desc: "剪髮 / 染髮 / 電髮 + 髮質備註 + 自助預約", price: 1800, demo: "./hair-demo.html" },
-      { id: "pet-groom", cat: "寵物美容", badge: "寵物美容", title: "寵物美容洗護方案", desc: "洗護、手剪 Spa 與時段鎖定 + WhatsApp 確認", price: 1800, demo: "./pet-grooming-demo.html" },
-      { id: "fitness", cat: "運動", badge: "運動工作室", title: "Fitness / 瑜伽 / Pilates 方案", desc: "小班／私教預約與時段管理", price: 1800, demo: "./fitness.demo3.html" },
-      { id: "checkup", cat: "體檢", badge: "健康計劃", title: "體檢中心預約方案", desc: "套餐揀選、日期時段鎖定與諮詢分流", price: 1800, demo: "./checkup-only.html" }
-    ];
+      const PLANS = [
+        { id: "pet", cat: "寵物", badge: "寵物專屬", title: "PawPick 寵物用品方案", desc: "天然糧食、零食與預約時段鎖定 + WhatsApp 落單", price: 1800, demo: "./pet-shop-demo.html" },
+        { id: "beauty", cat: "美容", badge: "美容專屬", title: "美容館預約風格", desc: "Facial / 導入療程餐牌 + 加購計算 + WhatsApp 落單", price: 1800, demo: "./beauty-demo.html" },
+        { id: "nail", cat: "美甲", badge: "美甲專屬", title: "美甲店預約風格", desc: "Soft Gel / 貓眼 / 手繪款 + 卸甲選項 + 一鍵留位", price: 1800, demo: "./nail-demo.html" },
+        { id: "hair", cat: "髮型", badge: "髮型專屬", title: "髮型屋預約風格", desc: "剪髮 / 染髮 / 電髮 + 髮質備註 + 自助預約", price: 1800, demo: "./hair-demo.html" },
+        { id: "pet-groom", cat: "寵物美容", badge: "寵物美容", title: "寵物美容洗護方案", desc: "洗護、手剪 Spa 與時段鎖定 + WhatsApp 確認", price: 1800, demo: "./pet-grooming-demo.html" },
+        { id: "fitness", cat: "運動", badge: "運動工作室", title: "Fitness / 瑜伽 / Pilates 方案", desc: "小班／私教預約與時段管理", price: 1800, demo: "./fitness.demo3.html" },
+        { id: "checkup", cat: "體檢", badge: "健康計劃", title: "體檢中心預約方案", desc: "套餐揀選、日期時段鎖定與諮詢分流", price: 1800, demo: "./checkup-only.html" }
+      ];
 
-    let activeCat = "全部";
-    let qtyMap = {};
+      let activeCat = "全部";
+      const qtyMap = {};
 
-    function renderPlanSourceOptions() {
-      const sel = document.getElementById("planSource");
-      const prev = sel.value;
-      sel.innerHTML = PLANS.map(p => `<option value="${p.id}">${p.title}</option>`).join("");
-      if (prev && PLANS.some(p => p.id === prev)) sel.value = prev;
-    }
+      function selectCat(cat) {
+        activeCat = CATS.includes(cat) ? cat : "全部";
+        renderCats();
+        renderPlans();
+      }
 
-    window.selectCat = function(cat) {
-      activeCat = cat;
-      renderCats();
-      renderPlans();
-    };
+      function renderCats() {
+        const el = document.getElementById("catList");
+        if (!el) return;
+        el.innerHTML = CATS.map(c =>
+          `<button type="button" class="cat-btn ${c === activeCat ? "active" : ""}" data-cat="${c}">${c}</button>`
+        ).join("");
+        el.querySelectorAll(".cat-btn").forEach(b => {
+          b.addEventListener("click", () => selectCat(b.dataset.cat));
+        });
+      }
 
-    function renderCats() {
-      const el = document.getElementById("catList");
-      el.innerHTML = CATS.map(c => `<button type="button" class="cat-btn ${c === activeCat ? "active" : ""}" data-cat="${c}">${c}</button>`).join("");
-      el.querySelectorAll(".cat-btn").forEach(b => b.onclick = () => selectCat(b.dataset.cat));
-    }
-
-    function renderPlans() {
-      const list = PLANS.filter(p => activeCat === "全部" || p.cat === activeCat);
-      const el = document.getElementById("planList");
-      el.innerHTML = list.map(p => {
-        const q = qtyMap[p.id] || 0;
-        return `
-          <div class="plan-card ${q > 0 ? "selected" : ""}">
-            <div>
-              <div class="badges"><span class="badge">${p.badge}</span><span class="badge">${p.cat}</span></div>
-              <h3 class="plan-title">${p.title}</h3>
-              <p class="plan-desc">${p.desc}</p> <div class="plan-foot"> <span class="plan-price">HK$${p.price.toLocaleString()}</span>
-                <a class="demo-link" href="${p.demo}">試睇 Demo（測試版）↗</a>
+      function renderPlans() {
+        const el = document.getElementById("planList");
+        if (!el) return;
+        const list = PLANS.filter(p => activeCat === "全部" || p.cat === activeCat);
+        el.innerHTML = list.map(p => {
+          const q = qtyMap[p.id] || 0;
+          return `
+            <div class="plan-card ${q > 0 ? "selected" : ""}">
+              <div>
+                <div class="badges"><span class="badge">${p.badge}</span><span class="badge">${p.cat}</span></div>
+                <h3 class="plan-title">${p.title}</h3>
+                <p class="plan-desc">${p.desc}</p>
+                <div class="plan-foot">
+                  <span class="plan-price">HK$${p.price.toLocaleString()}</span>
+                  <a class="demo-link" href="${p.demo}">試睇 Demo（測試版）↗</a>
+                </div>
+              </div>
+              <div class="stepper">
+                <button type="button" data-id="${p.id}" data-delta="-1" aria-label="減少數量">−</button>
+                <span>${q}</span>
+                <button type="button" data-id="${p.id}" data-delta="1" aria-label="增加數量">+</button>
               </div>
             </div>
-            <div class="stepper">
-              <button type="button" onclick="changeQty('${p.id}', -1)" aria-label="減少數量">−</button>
-              <span>${q}</span>
-              <button type="button" onclick="changeQty('${p.id}', 1)" aria-label="增加數量">+</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
+          `;
+        }).join("");
 
-    window.changeQty = function(id, delta) {
-      const next = Math.max(0, (qtyMap[id] || 0) + delta);
-      qtyMap[id] = next;
-      if (next > 0) {
-        document.getElementById("planSource").value = id;
+        el.querySelectorAll(".stepper button").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.id;
+            const delta = Number(btn.dataset.delta || 0);
+            const next = Math.max(0, (qtyMap[id] || 0) + delta);
+            qtyMap[id] = next;
+            if (next > 0) {
+              const sel = document.getElementById("planSource");
+              if (sel) sel.value = id;
+            }
+            renderPlans();
+            renderBar();
+          });
+        });
       }
+
+      function renderBar() {
+        let count = 0, total = 0;
+        for (const p of PLANS) {
+          const q = qtyMap[p.id] || 0;
+          count += q;
+          total += q * p.price;
+        }
+        const barCount = document.getElementById("barCount");
+        const barTotal = document.getElementById("barTotal");
+        if (barCount) barCount.textContent = `已選 ${count} 項方案`;
+        if (barTotal) barTotal.textContent = `HK$${total.toLocaleString()}`;
+      }
+
+      document.querySelectorAll(".hero-pill[data-cat]").forEach(link => {
+        link.addEventListener("click", () => selectCat(link.dataset.cat));
+      });
+
+      const submitBtn = document.getElementById("submitBtn");
+      if (submitBtn) {
+        submitBtn.addEventListener("click", async () => {
+          const sel = document.getElementById("planSource");
+          const planId = sel ? sel.value : "";
+          const planObj = PLANS.find(p => p.id === planId);
+          const planSource = planObj ? planObj.title : planId;
+          const payMethod = document.getElementById("payMethod").value;
+          const name = document.getElementById("custName").value.trim();
+          const phone = document.getElementById("custPhone").value.trim();
+          const statusEl = document.getElementById("statusMsg");
+
+          if (!name || !phone) {
+            alert("請填妥姓名及電話。");
+            return;
+          }
+
+          const selectedItems = PLANS.filter(p => (qtyMap[p.id] || 0) > 0).map(p => ({
+            id: p.id, title: p.title, qty: qtyMap[p.id], price: p.price
+          }));
+          const isConsult = payMethod.includes("不用收費");
+          const total = isConsult
+            ? 0
+            : (selectedItems.length
+                ? selectedItems.reduce((s, i) => s + i.qty * i.price, 0)
+                : (planObj ? planObj.price : 0));
+
+          if (statusEl) statusEl.textContent = "正在提交登記紀錄...";
+          if (API_URL) {
+            try {
+              await fetch(API_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  submittedAt: new Date().toISOString(),
+                  planSource,
+                  payMethod,
+                  name,
+                  phone,
+                  total,
+                  items: selectedItems,
+                  status: isConsult ? "inquiry" : "confirmed"
+                })
+              });
+            } catch {}
+          }
+
+          const itemText = selectedItems.length
+            ? selectedItems.map(i => `- ${i.title} x${i.qty} (HK$${i.price * i.qty})`).join("\n")
+            : `- ${planSource}`;
+
+          const msg = encodeURIComponent(
+            `你好！我想提交網頁方案訂購／諮詢登記：\n方案／來源：${planSource}\n付款方式：${payMethod}\n姓名：${name}\n電話：${phone}\n${itemText}\n合計：${isConsult ? "免費諮詢" : `HK$${total}`}`
+          );
+          if (statusEl) statusEl.textContent = "已準備 WhatsApp 訊息；如未自動開啟，請允許彈出視窗。";
+          window.open(`https://wa.me/${WHATSAPP_PHONE}?text=${msg}`, "_blank", "noopener,noreferrer");
+        });
+      }
+
+      renderCats();
       renderPlans();
       renderBar();
-    };
-
-    function renderBar() {
-      let count = 0, total = 0;
-      for (const p of PLANS) {
-        const q = qtyMap[p.id] || 0;
-        count += q;
-        total += q * p.price;
-      }
-      document.getElementById("barCount").textContent = `已選 ${count} 項方案`; document.getElementById("barTotal").textContent = `HK$${total.toLocaleString()}`; }  document.getElementById("submitBtn").addEventListener("click", async () => { const planId = document.getElementById("planSource").value; const planObj = PLANS.find(p => p.id === planId); const planSource = planObj ? planObj.title : planId; const payMethod = document.getElementById("payMethod").value; const name = document.getElementById("custName").value.trim(); const phone = document.getElementById("custPhone").value.trim(); const statusEl = document.getElementById("statusMsg");  if (!name \vert{}\vert{} !phone) { return alert("請填妥姓名及電話。"); }  const selectedItems = PLANS.filter(p => (qtyMap[p.id] \vert{}\vert{} 0) > 0).map(p => ({ id: p.id, title: p.title, qty: qtyMap[p.id], price: p.price })); const total = selectedItems.length ? selectedItems.reduce((s, i) => s + i.qty * i.price, 0) : (planObj ? planObj.price : 0);  statusEl.textContent = "正在提交登記紀錄..."; if (API_URL) { try { await fetch(API_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ submittedAt: new Date().toISOString(), planSource, payMethod, name, phone, total, items: selectedItems, status: "confirmed" }) }); } catch {} }  const itemText = selectedItems.length ? selectedItems.map(i => `- ${i.title} x${i.qty} (HK$${i.price * i.qty})`).join("\n")
-        : `- ${planSource} (HK$${total})`;
-
-      const msg = encodeURIComponent(
-        `你好！我想提交網頁方案訂購／諮詢登記：\
+    })();
+  </script>
+</body>
+</html>
