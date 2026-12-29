@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PawPick 萌寵選物｜寵物用品・糧食訂購 Demo</title>
+  <style>
+    :root {
+      --bg: #fdf6ec;
+      --card: #ffffff;
+      --ink: #2c241b;
+      --muted: #786958;
+      --accent: #d97b29;
+      --accent-dark: #b35f17;
+      --accent-soft: #fff1e2;
+      --line: #efe2d1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", sans-serif;
+      background:
+        radial-gradient(circle at 12% 0%, #ffe8cc 0%, transparent 42%),
+        radial-gradient(circle at 90% 8%, #fff3dc 0%, transparent 38%),
+        var(--bg);
+      color: var(--ink);
+      padding: 16px 12px 104px;
+    }
+    .wrap {
+      max-width: 580px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 18px 42px rgba(44, 36, 27, 0.08);
+      border: 1px solid var(--line);
+    }
+    .hero {
+      padding: 26px 22px 22px;
+      text-align: center;
+      background: linear-gradient(135deg, #c46a1d 0%, #e08b3c 60%, #f0a85a 100%);
+      color: #fff;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero h1 { margin: 0 0 6px; font-size: 24px; }
+    .hero p { margin: 0 auto 12px; font-size: 13.5px; color: rgba(255,255,255,0.94); max-width: 340px; line-height: 1.5; }
+    .trust-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; font-size: 11.5px; }
+    .trust-pill { background: rgba(0, 0, 0, 0.16); padding: 4px 10px; border-radius: 999px; }
+    .content { padding: 18px 18px 24px; }
+    .tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      background: #f9f2e8; padding: 5px; border-radius: 14px; margin-bottom: 16px;
+    }
+    .tab {
+      border: 0; background: transparent; color: var(--muted);
+      border-radius: 10px; padding: 10px 6px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .tab.active { background: #fff; color: var(--accent-dark); box-shadow: 0 4px 10px rgba(0,0,0,0.06); }
+    .cats { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px; }
+    .cats::-webkit-scrollbar { display: none; }
+    .cat {
+      flex: 0 0 auto; border: 1px solid var(--line); background: #fff; color: var(--ink);
+      border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .cat.active { background: var(--accent-dark); color: #fff; border-color: var(--accent-dark); }
+    .item {
+      border: 1.5px solid var(--line); border-radius: 18px; padding: 14px; margin-bottom: 12px;
+      display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; background: #fff;
+    }
+    .item.selected { border-color: var(--accent); background: #fffaf3; box-shadow: 0 6px 16px rgba(217,123,41,0.1); }
+    .meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+    .tag { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-dark); }
+    .tag.hot { background: #ffe4dc; color: #b53d1f; }
+    .title { font-size: 15px; font-weight: 700; }
+    .desc { font-size: 12.5px; color: var(--muted); margin-top: 4px; line-height: 1.45; }
+    .price-row { display: flex; align-items: baseline; gap: 8px; margin-top: 8px; }
+    .price { font-size: 16px; font-weight: 800; color: var(--accent-dark); }
+    .orig { font-size: 12px; color: #a89989; text-decoration: line-through; }
+    .qty { display: flex; align-items: center; gap: 7px; }
+    .qty button {
+      width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--accent);
+      background: #fff; color: var(--accent-dark); font-size: 18px; font-weight: 700; cursor: pointer;
+    }
+    .qty span { min-width: 18px; text-align: center; font-weight: 700; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .field { margin-bottom: 12px; }
+    label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+    input, select, textarea {
+      width: 100%; padding: 11px 12px; border: 1.5px solid var(--line);
+      border-radius: 12px; font-size: 15px; background: #fffcf7; color: var(--ink);
+    }
+    textarea { min-height: 64px; resize: vertical; }
+    .slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .slot {
+      border: 1.5px solid var(--line); background: #fff; color: var(--ink);
+      border-radius: 12px; padding: 9px 6px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .slot.active { background: var(--accent-dark); color: #fff; border-color: var(--accent-dark); }
+    .promo-box {
+      background: #fff4e3; border: 1px dashed #e6b87d; border-radius: 14px;
+      padding: 10px 14px; font-size: 12.5px; color: #8c4f13; margin-bottom: 14px; text-align: center; font-weight: 600;
+    }
+    .btn {
+      width: 100%; padding: 13px; border: 0; border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+      color: #fff; font-size: 15px; font-weight: 700; cursor: pointer;
+    }
+    .note { font-size: 12px; color: var(--muted); text-align: center; margin-top: 10px; line-height: 1.5; }
+    .status {
+      margin-top: 12px; padding: 12px; border-radius: 12px;
+      background: var(--accent-soft); color: var(--accent-dark); font-size: 13px; font-weight: 700; text-align: center;
+    }
+    .status:empty { display: none; }
+    #waLink {
+      display: none; margin-top: 12px; padding: 13px; border-radius: 999px;
+      background: #25d366; color: #fff; text-decoration: none; text-align: center; font-weight: 700;
+    }
+    .bar {
+      position: fixed; left: 0; right: 0; bottom: 0;
+      background: rgba(255,255,255,0.95); border-top: 1px solid var(--line); padding: 12px 16px;
+    }
+    .bar-in { max-width: 580px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .bar-sum { font-size: 13px; color: var(--muted); }
+    .bar-sum strong { display: block; font-size: 17px; color: var(--accent-dark); }
+    .bar .btn { width: auto; padding: 10px 22px; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div class="badge">🐾 DEMO 示範版 · 寵物用品選物店</div>
+      <h1>PawPick 萌寵選物</h1>
+      <p>天然糧食、機能零食與日常好物，自選配送或到店自取，WhatsApp 一鍵落單。</p>
+      <div class="trust-row">
+        <span class="trust-pill">🚚 滿 HK$380 免運</span>
+        <span class="trust-pill">✓ 正貨直送</span>
+        <span class="trust-pill">⚡ 10秒自助落單</span>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="tabs">
+        <button class="tab active" data-tab="menu">1. 揀產品</button>
+        <button class="tab" data-tab="cart">2. 購物車 (<span id="tabCount">0</span>)</button>
+        <button class="tab" data-tab="book">3. 落單</button>
+      </div>
+
+      <div id="panel-menu" class="panel active">
+        <div class="promo-box">🎁 新客首單滿 HK$380 免運，加購凍乾零食即享 9 折體驗！</div>
+        <div class="cats" id="cats"></div>
+        <div id="list"></div>
+      </div>
+
+      <div id="panel-cart" class="panel">
+        <div id="cartList"></div>
+        <p class="note">提示：實際庫存、送貨範圍及自取時間以店主 WhatsApp 確認為準。</p>
+      </div>
+
+      <div id="panel-book" class="panel">
+        <div class="field">
+          <label for="name">聯絡人姓名</label>
+          <input id="name" placeholder="例如：陳小姐 / 豆豆媽" required />
+        </div>
+        <div class="field">
+          <label for="phone">WhatsApp 號碼</label>
+          <input id="phone" placeholder="例如：9026 6168" required />
+        </div>
+        <div class="field">
+          <label for="petType">毛孩類型</label>
+          <select id="petType">
+            <option value="狗狗">狗狗</option>
+            <option value="貓咪">貓咪</option>
+            <option value="貓狗都有">貓狗都有</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="delivery">取貨方式</label>
+          <select id="delivery">
+            <option value="順豐 / 本地送貨">順豐 / 本地送貨</option>
+            <option value="門市自取">門市自取</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="note">地址或口味備註（選填）</label>
+          <textarea id="note" placeholder="例如：九龍區送貨、對雞肉敏感…"></textarea>
+        </div>
+        <div class="field">
+          <label for="date">期望收貨／自取日期</label>
+          <input id="date" type="date" required />
+        </div>
+        <div class="field">
+          <label>首選聯絡時段</label>
+          <div class="slots" id="slots"></div>
+        </div>
+        <button class="btn" id="submitBtn" type="button">提交產品訂單</button>
+        <div class="status" id="status"></div>
+        <a id="waLink" href="https://wa.me/85290266168" target="_blank" rel="noopener">
+          按此打開 WhatsApp 確認訂單（請記得按「傳送」）
+        </a>
+        <p class="note">提交後會自動寫入 Google Sheets（<code>Bookings</code>）及寄出通知電郵。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="bar">
+    <div class="bar-in">
+      <div class="bar-sum">已選 <span id="barCount">0</span> 件商品<strong id="barTotal">HK$0</strong></div>
+      <button class="btn" id="goBook" type="button">去落單 →</button>
+    </div>
+  </div>
+
+  <script>
+    const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxEoCkJWA0SwPfpLAKtBVk6n7ulXzn4yQiYrxYI6zprY8QMD8HFx6RTEh5sEdiZ59TJQA/exec";
+    const WHATSAPP_TARGET = "85290266168";
+
+    const PRODUCTS = [
+      { id: "ps1", cat: "主糧／罐頭", tag: "🔥 熱賣", hot: true, name: "紐西蘭無穀物三文魚主糧（2kg）", desc: "高蛋白低敏配方，護毛亮膚，貓狗適用", price: 298, origPrice: "HK$348" },
+      { id: "ps2", cat: "主糧／罐頭", tag: "主食罐", hot: false, name: "雞肉＋南瓜機能主食罐（6罐裝）", desc: "無膠無誘食劑，補水同時呵護腸胃", price: 138, origPrice: "" },
+      { id: "ps3", cat: "零食／保健", tag: "毛孩最愛", hot: true, name: "100% 純肉凍乾三文魚粒（100g）", desc: "單一肉源，可作訓練獎勵或拌糧", price: 98, origPrice: "HK$120" },
+      { id: "ps4", cat: "零食／保健", tag: "關節護理", hot: false, name: "軟骨素＋益生菌日常保健粉", desc: "適合熟齡毛孩及腸胃敏感主子", price: 228, origPrice: "" },
+      { id: "ps5", cat: "日用／玩具", tag: "好評回購", hot: true, name: "除臭植物豆腐貓砂（6L x 2包）", desc: "極速結團、低粉塵，可直接沖廁", price: 118, origPrice: "HK$140" },
+      { id: "ps6", cat: "日用／玩具", tag: "互動紓壓", hot: false, name: "耐咬嗅聞藏食毛公仔", desc: "消耗精力、減低分離焦慮", price: 128, origPrice: "" }
+    ];
+    const CATS = ["全部", "主糧／罐頭", "零食／保健", "日用／玩具"];
+    const SLOTS = ["11:00", "13:30", "15:30", "17:30", "19:00", "20:30"];
+
+    let activeCat = "全部";
+    let selectedSlot = SLOTS[0];
+    const cart = {};
+    const today = new Date().toISOString().split("T")[0];
+    document.getElementById("date").min = today;
+    document.getElementById("date").value = today;
+
+    function fmtHKD(n) { return `HK$${n.toLocaleString()}`; }
+    function renderCats() {
+      const el = document.getElementById("cats");
+      el.innerHTML = CATS.map(c => `<button class="cat ${c === activeCat ? "active" : ""}" data-cat="${c}">${c}</button>`).join("");
+      el.querySelectorAll(".cat").forEach(b => b.onclick = () => { activeCat = b.dataset.cat; renderCats(); renderList(); });
+    }
+    function renderList() {
+      const rows = PRODUCTS.filter(p => activeCat === "全部" || p.cat === activeCat);
+      document.getElementById("list").innerHTML = rows.map(p => {
+        const q = cart[p.id] || 0;
+        return `<div class="item ${q > 0 ? "selected" : ""}">
+          <div>
+            <div class="meta"><span class="tag ${p.hot ? "hot" : ""}">${p.tag}</span><span class="tag">${p.cat}</span></div>
+            <div class="title">${p.name}</div>
+            <div class="desc">${p.desc}</div>
+            <div class="price-row"><span class="price">${fmtHKD(p.price)}</span>${p.origPrice ? `<span class="orig">${p.origPrice}</span>` : ""}</div>
+          </div>
+          <div class="qty">
+            <button type="button" onclick="chg('${p.id}',-1)">−</button>
+            <span>${q}</span>
+            <button type="button" onclick="chg('${p.id}',1)">+</button>
+          </div>
+        </div>`;
+      }).join("");
+    }
+    window.chg = function(id, d) {
+      cart[id] = Math.max(0, (cart[id] || 0) + d);
+      if (!cart[id]) delete cart[id];
+      renderList(); renderCart(); updateBar();
+    };
+    function getSummary() {
+      const entries = Object.entries(cart);
+      if (!entries.length) return { text: "", total: 0, count: 0 };
+      let total = 0, count = 0;
+      const parts = entries.map(([id, q]) => {
+        const p = PRODUCTS.find(x => x.id === id);
+        const sub = p.price * q;
+        total += sub; count += q;
+        return `${p.name} x${q} (${fmtHKD(sub)})`;
+      });
+      return { text: `${parts.join("、")}（合計 ${fmtHKD(total)}）`, total, count };
+    }
+    function renderCart() {
+      const { text } = getSummary();
+      document.getElementById("cartList").innerHTML = text
+        ? `<div class="item selected" style="grid-template-columns:1fr"><div><div class="title">已選寵物用品</div><div class="desc" style="margin-top:6px;color:#2c241b">${text}</div></div></div>`
+        : `<p class="note">尚未選擇任何產品，請先到「1. 揀產品」挑選。</p>`;
+    }
+    function updateBar() {
+      const { total, count } = getSummary();
+      document.getElementById("tabCount").textContent = count;
+      document.getElementById("barCount").textContent = count;
+      document.getElementById("barTotal").textContent = fmtHKD(total);
+    }
+    function renderSlots() {
+      const el = document.getElementById("slots");
+      el.innerHTML = SLOTS.map(s => `<button type="button" class="slot ${s === selectedSlot ? "active" : ""}" data-slot="${s}">${s}</button>`).join("");
+      el.querySelectorAll(".slot").forEach(b => b.onclick = () => { selectedSlot = b.dataset.slot; renderSlots(); });
+    }
+    function switchTab(name) {
+      document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab === name));
+      document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + name));
+      document.querySelector(".bar").style.display = name === "book" ? "none" : "block";
+    }
+    document.querySelectorAll(".tab").forEach(t => t.onclick = () => switchTab(t.dataset.tab));
+    document.getElementById("goBook").onclick = () => switchTab("book");
+
+    document.getElementById("submitBtn").onclick = async () => {
+      const nameEl = document.getElementById("name");
+      const phoneEl = document.getElementById("phone");
+      const petType = document.getElementById("petType").value;
+      const delivery = document.getElementById("delivery").value;
+      const noteEl = document.getElementById("note");
+      const dateEl = document.getElementById("date");
+      const btn = document.getElementById("submitBtn");
+      const status = document.getElementById("status");
+      const waLink = document.getElementById("waLink");
+
+      const name = nameEl.value.trim();
+      const phone = phoneEl.value.trim();
+      const note = noteEl.value.trim() || "無特別備註";
+      const date = dateEl.value;
+      const { text, count } = getSummary();
+
+      if (!name || !phone || !date || !count) {
+        status.textContent = "請先揀選最少 1 件商品，並填寫姓名、WhatsApp 與日期。";
+        return;
+      }
+
+      const slotText = `${date} ${selectedSlot}`;
+      const fullService = `${text}｜毛孩：${petType}｜取貨：${delivery}｜備註：${note}`;
+      const payload = {
+        submittedAt: new Date().toISOString(),
+        source: "pet-shop-demo.html",
+        name, phone, whatsapp: phone, gender: `${petType} / ${delivery}`,
+        service: fullService, items: fullService, slot: slotText, datetime: slotText
+      };
+      const msg = [
+        "PawPick 萌寵選物訂單（示範版）：",
+        `聯絡人：${name}`, `WhatsApp：${phone}`, `毛孩：${petType}`,
+        `取貨：${delivery}`, `備註：${note}`, `商品：${text}`, `時段：${slotText}`
+      ].join("\n");
+
+      btn.disabled = true; btn.textContent = "傳送中..."; status.textContent = "正在記錄訂單…";
+      try {
+        await fetch(WEBHOOK_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
+        waLink.href = `https://wa.me/${WHATSAPP_TARGET}?text=${encodeURIComponent(msg)}`;
+        waLink.style.display = "block";
+        Object.keys(cart).forEach(k => delete cart[k]);
+        renderList(); renderCart(); updateBar();
+        nameEl.value = ""; phoneEl.value = ""; noteEl.value = ""; dateEl.value = today; selectedSlot = SLOTS[0]; renderSlots();
+        status.textContent = "訂單已記錄！請按下方綠色 WhatsApp 按鈕並按「傳送」。";
+      } catch (e) {
+        waLink.href = `https://wa.me/${WHATSAPP_TARGET}?text=${encodeURIComponent(msg)}`;
+        waLink.style.display = "block";
+        status.textContent = "傳送紀錄時遇到異常，仍可按下方 WhatsApp 按鈕聯絡。";
+      }
+      btn.disabled = false; btn.textContent = "提交產品訂單";
+    };
+
+    renderCats(); renderList(); renderCart(); updateBar(); renderSlots();
+  </script>
+</body>
+</html>
