@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PawPick 萌寵選物 | 訂購與預約</title>
+  <style>
+    :root {
+      --bg: #faf2e6;
+      --card: #ffffff;
+      --ink: #2b2118;
+      --muted: #7a6756;
+      --brand: #d97724;
+      --brand-dark: #b45b12;
+      --soft: #fff5e8;
+      --line: #ebd8c3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang HK", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding-bottom: 92px;
+    }
+
+    /* 固定返回 Shop 列，防止睇完返唔到去落單 */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #231912;
+      color: #fff;
+      padding: 9px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+    }
+    .back-btn {
+      background: #f5b700;
+      color: #1f160e;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .wrap { max-width: 720px; margin: 0 auto; padding: 12px; }
+
+    /* PawPick 暖橙 Hero */
+    .hero {
+      background: linear-gradient(135deg, #e0822b 0%, #c86416 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 22px 18px;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(180, 91, 18, 0.18);
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .hero h1 { margin: 10px 0 6px; font-size: 26px; }
+    .hero p { margin: 0 auto 14px; max-width: 480px; font-size: 13.5px; line-height: 1.5; opacity: 0.96; }
+    .hero-pills { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; font-size: 12px; }
+    .hero-pills span {
+      background: rgba(255,255,255,0.18);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    /* 3 步切換 Tab */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 6px;
+      margin: 14px 0;
+    }
+    .step-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 10px 6px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .step-btn.active {
+      background: var(--soft);
+      color: var(--ink);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    .promo {
+      background: var(--soft);
+      border: 1px dashed #e5b887;
+      border-radius: 14px;
+      padding: 11px 14px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: #8a4309;
+      margin-bottom: 12px;
+    }
+
+    .cats { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; }
+    .cat-btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .cat-btn.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+
+    .prod-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 15px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+    .tag { font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+    .tag-hot { background: #ffe8d6; color: #c85200; }
+    .tag-cat { background: #f4efe8; color: #6e5b4b; }
+    .prod-title { margin: 0; font-size: 16px; font-weight: 800; }
+    .prod-desc { margin: 4px 0 8px; font-size: 13px; color: var(--muted); }
+    .price { font-size: 17px; font-weight: 800; color: var(--brand-dark); }
+    .compare { font-size: 13px; color: #a39588; text-decoration: line-through; margin-left: 6px; }
+
+    .stepper { display: flex; align-items: center; gap: 10px; }
+    .stepper button {
+      width: 34px; height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--brand-dark);
+      cursor: pointer;
+    }
+    .stepper span { min-width: 18px; text-align: center; font-weight: 700; }
+
+    .panel {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .panel.active { display: block; }
+    .form-row { margin-bottom: 12px; }
+    label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-size: 14px;
+      background: #fff;
+    }
+
+    .slots { display: flex; flex-wrap: wrap; gap: 8px; }
+    .slot {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .slot.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+    .slot:disabled {
+      background: #efeae4;
+      color: #a3988e;
+      text-decoration: line-through;
+      cursor: not-allowed;
+    }
+
+    .primary-btn {
+      width: 100%;
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 16px;
+      background: var(--brand);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .bottom-bar {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      background: #fff;
+      border-top: 1px solid var(--line);
+      padding: 10px 16px;
+      z-index: 40;
+    }
+    .bottom-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .bottom-btn {
+      background: var(--brand);
+      color: #fff;
+      border: 0;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <span>預覽模式 · 訂購請返 Shop</span>
+    <a class="back-btn" href="./shop.html">← 返回 Shop 訂購</a>
+  </div>
+
+  <div class="wrap">
+    <section class="hero">
+      <div class="hero-badge">🐾 DEMO 示範版 · 寵物用品選物店</div>
+      <h1>PawPick 萌寵選物</h1>
+      <p>天然糧食、機能零食與日常好物，自選配送或到店自取，WhatsApp 一鍵落單。</p>
+      <div class="hero-pills">
+        <span>🚚 滿 HK$380 免運</span>
+        <span>✓ 正貨直送</span>
+        <span>⚡ 10秒自助落單</span>
+      </div>
+    </section>
+
+    <nav class="steps" aria-label="落單步驟">
+      <button type="button" class="step-btn active" data-step="1">1. 揀產品</button>
+      <button type="button" class="step-btn" data-step="2" id="stepCartBtn">2. 購物車 (0)</button>
+      <button type="button" class="step-btn" data-step="3">3. 落單</button>
+    </nav>
+
+    <!-- Step 1: 揀產品 -->
+    <section id="step-1" class="panel active" style="background:transparent;border:0;padding:0;">
+      <div class="promo">🎁 新客首單滿 HK$380 免運，加購凍乾零食即享 9 折體驗！</div>
+      <div class="cats" id="catList"></div>
+      <div id="productList"></div>
+    </section>
+
+    <!-- Step 2: 購物車 -->
+    <section id="step-2" class="panel">
+      <h2 style="margin:0 0 12px;font-size:17px;">購物車清單</h2>
+      <div id="cartItems"></div>
+      <div style="display:flex;justify-content:space-between;font-weight:800;font-size:16px;margin:14px 0;">
+        <span>小計</span>
+        <span id="cartSubtotal">HK$0</span>
+      </div>
+      <button type="button" class="primary-btn" onclick="goStep(3)">下一步：填寫資料與預約時段 →</button>
+    </section>
+
+    <!-- Step 3: 落單 -->
+    <section id="step-3" class="panel">
+      <h2 style="margin:0 0 12px;font-size:17px;">填寫落單與取貨／預約時間</h2>
+      <div class="form-row">
+        <label for="name">客人姓名 *</label>
+        <input id="name" type="text" placeholder="例如：陳小姐" />
+      </div>
+      <div class="form-row">
+        <label for="phone">聯絡電話 *</label>
+        <input id="phone" type="tel" placeholder="例如：91234567" />
+      </div>
+      <div class="form-row">
+        <label for="payMethod">付款方式 *</label>
+        <select id="payMethod">
+          <option value="FPS 轉數快">FPS 轉數快（確認後付款）</option>
+          <option value="PayMe">PayMe（確認後付款）</option>
+          <option value="門市自取付款">門市自取付款</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label for="bookDate">取貨／預約日期 *</label>
+        <input id="bookDate" type="date" />
+      </div>
+      <div class="form-row">
+        <label>時段（已預約或封鎖會自動暗咗）</label>
+        <div id="slotList" class="slots"></div>
+        <div id="slotHint" style="font-size:12.5px;color:#b45b12;margin-top:6px;"></div>
+      </div>
+      <button type="button" class="primary-btn" id="submitOrderBtn">提交訂單並開啟 WhatsApp</button>
+    </section>
+  </div>
+
+  <div class="bottom-bar">
+    <div class="bottom-inner">
+      <div>
+        <div id="barCount" style="font-size:12.5px;color:var(--muted);">已選 0 件商品</div>
+        <div id="barTotal" style="font-size:18px;font-weight:800;">HK$0</div>
+      </div>
+      <button type="button" class="bottom-btn" id="barActionBtn">去落單 →</button>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = ""; // 貼入 Apps Script Web App 網址
+    const WHATSAPP_PHONE = "85200000000"; // 改做收單 WhatsApp 號碼
+    const CART_KEY = "pawpick_cart_v1";
+    const CATEGORIES = ["全部", "主糧 / 罐頭", "零食 / 保健", "日用 / 玩具"];
+    const SLOTS = ["11:00", "12:30", "14:00", "15:30", "17:00", "18:30"];
+
+    const FALLBACK_PRODUCTS = [
+      { id: "P1", cat: "主糧 / 罐頭", tag: "🔥 熱賣", name: "紐西蘭無穀物三文魚主糧 (2kg)", desc: "高蛋白低敏配方，護毛亮膚，貓狗適用", price: 298, comparePrice: 348, active: true },
+      { id: "P2", cat: "主糧 / 罐頭", tag: "主食罐", name: "雞肉＋南瓜機能主食罐 (6罐裝)", desc: "無膠無誘食劑，補水同時呵護腸胃", price: 138, comparePrice: 0, active: true },
+      { id: "P3", cat: "零食 / 保健", tag: "人氣", name: "100% 純肉凍乾三文魚粒", desc: "低溫鎖鮮，訓練與日常獎勵首選", price: 88, comparePrice: 108, active: true }
+    ];
+
+    let products = [];
+    let activeCat = "全部";
+    let currentStep = 1;
+    let cart = loadCart();
+    let bookedSet = new Set();
+    let fullDayBlocked = false;
+    let selectedSlot = "";
+
+    function loadCart() {
+      try { return JSON.parse(localStorage.getItem(CART_KEY) || "[]"); }
+      catch { return []; }
+    }
+    function saveCart() {
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    }
+
+    function goStep(step) {
+      currentStep = step;
+      document.querySelectorAll(".step-btn").forEach(b => b.classList.toggle("active", Number(b.dataset.step) === step));
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.getElementById(`step-${step}`).classList.add("active");
+      document.getElementById("barActionBtn").textContent = step < 3 ? "去落單 →" : "返回揀貨";
+      if (step === 2) renderCart();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll(".step-btn").forEach(b => b.addEventListener("click", () => goStep(Number(b.dataset.step))));
+    document.getElementById("barActionBtn").addEventListener("click", () => goStep(currentStep < 3 ? 3 : 1));
+
+    async function initProducts() {
+      if (!API_URL) {
+        products = FALLBACK_PRODUCTS;
+      } else {
+        try {
+          const res = await fetch(`${API_URL}?format=json`);
+          const data = await res.json();
+          products = Array.isArray(data) ? data.filter(p => p.active !== false && String(p.active).toUpperCase() !== "FALSE") : FALLBACK_PRODUCTS;
+        } catch {
+          products = FALLBACK_PRODUCTS;
+        }
+      }
+      renderCats();
+      renderProducts();
+    }
+
+    function renderCats() {
+      const el = document.getElementById("catList");
+      el.innerHTML = CATEGORIES.map(c =>
+        `<button type="button" class="cat-btn ${c === activeCat ? "active" : ""}" data-cat="${c}">${c}</button>`
+      ).join("");
+      el.querySelectorAll(".cat-btn").forEach(b => {
+        b.onclick = () => { activeCat = b.dataset.cat; renderCats(); renderProducts(); };
+      });
+    }
+
+    function getQty(id) {
+      const found = cart.find(i => String(i.id) === String(id));
+      return found ? found.qty : 0;
+    }
+
+    function renderProducts() {
+      const list = products.filter(p => activeCat === "全部" || p.cat === activeCat);
+      const el = document.getElementById("productList");
+      el.innerHTML = list.map(p => {
+        const qty = getQty(p.id);
+        return `
+          <div class="prod-card">
+            <div>
+              <div class="tags">
+                ${p.tag ? `<span class="tag tag-hot">${p.tag}</span>` : ""}
+                <span class="tag tag-cat">${p.cat || ""}</span>
+              </div>
+              <h3 class="prod-title">${p.name}</h3>
+              <p class="prod-desc">${p.desc || ""}</p>
+              <div>
+                <span class="price">HK$${Number(p.price) || 0}</span>
+                ${p.comparePrice ? `<span class="compare">HK$${p.comparePrice}</span>` : ""}
+              </div>
+            </div>
+            <div class="stepper">
+              <button type="button" onclick="changeQty('${p.id}', -1)">−</button>
+              <span>${qty}</span>
+              <button type="button" onclick="changeQty('${p.id}', 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.changeQty = function(id, delta) {
+      const prod = products.find(p => String(p.id) === String(id));
+      if (!prod) return;
+      const idx = cart.findIndex(i => String(i.id) === String(id));
+      if (idx === -1 && delta > 0) {
+        cart.push({ id: prod.id, name: prod.name, price: Number(prod.price) || 0, qty: 1 });
+      } else if (idx !== -1) {
+        cart[idx].qty += delta;
+        if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      }
+      saveCart();
+      renderProducts();
+      renderCart();
+      renderBar();
+    };
+
+    function renderCart() {
+      const el = document.getElementById("cartItems");
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById("cartSubtotal").textContent = `HK$${total}`;
+      if (!cart.length) {
+        el.innerHTML = "<p style='color:var(--muted);'>購物車暫無貨品，請先喺第 1 步揀貨。</p>";
+        return;
+      }
+      el.innerHTML = cart.map(i => `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);">
+          <div><strong>${i.name}</strong><div style="font-size:12.5px;color:var(--muted);">HK$${i.price} × ${i.qty}</div></div>
+          <strong>HK$${i.price * i.qty}</strong>
+        </div>
+      `).join("");
+    }
+
+    function renderBar() {
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById("stepCartBtn").textContent = `2. 購物車 (${count})`;
+      document.getElementById("barCount").textContent = `已選 ${count} 件商品`;
+      document.getElementById("barTotal").textContent = `HK$${total}`;
+    }
+
+    async function loadSlots(dateStr) {
+      bookedSet = new Set();
+      fullDayBlocked = false;
+      const hint = document.getElementById("slotHint");
+      hint.textContent = "";
+      if (API_URL && dateStr) {
+        try {
+          const res = await fetch(`${API_URL}?action=slots&date=${encodeURIComponent(dateStr)}`);
+          const data = await res.json();
+          fullDayBlocked = Boolean(data.fullDayBlocked);
+          bookedSet = new Set(data.bookedSlots || []);
+          if (fullDayBlocked) hint.textContent = "當日已滿或休息，請揀其他日期。";
+        } catch {
+          hint.textContent = "未能即時核對時段，落單後將以店員確認為準。";
+        }
+      }
+      if (fullDayBlocked || bookedSet.has(selectedSlot)) selectedSlot = "";
+      renderSlots();
+    }
+
+    function renderSlots() {
+      const el = document.getElementById("slotList");
+      el.innerHTML = SLOTS.map(s => {
+        const disabled = fullDayBlocked || bookedSet.has(s);
+        const active = !disabled && s === selectedSlot;
+        return `<button type="button" class="slot ${active ? "active" : ""}" data-slot="${s}" ${disabled ? "disabled" : ""}>${s}${disabled ? " (已滿)" : ""}</button>`;
+      }).join("");
+      el.querySelectorAll(".slot:not(:disabled)").forEach(b => {
+        b.onclick = () => { selectedSlot = b.dataset.slot; renderSlots(); };
+      });
+    }
+
+    document.getElementById("submitOrderBtn").addEventListener("click", async () => {
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const payMethod = document.getElementById("payMethod").value;
+      const date = document.getElementById("bookDate").value;
+      if (!cart.length) return alert("請先揀選至少一件商品。");
+      if (!name || !phone || !date || !selectedSlot) return alert("請填妥姓名、電話、日期及時段。");
+
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const lines = cart.map(i => `- ${i.name} x${i.qty} (HK$${i.price * i.qty})`).join("\n");
+      const payload = { submittedAt: new Date().toISOString(), name, phone, payMethod, slot: `${date} ${selectedSlot}`, total, items: cart, status: "confirmed" };
+
+      if (API_URL) {
+        try {
+          await fetch(API_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+        } catch {}
+      }
+
+      const msg = encodeURIComponent(
+        `你好！我想喺 PawPick 落單：\n姓名：${name}\n電話：${phone}\n時段：${date} ${selectedSlot}\n付款：${payMethod}\n${lines}\n合計：HK$${total}`
+      );
+      window.open(`https://wa.me/${WHATSAPP_PHONE}?text=${msg}`, "_blank", "noopener,noreferrer");
+    });
+
+    const dateEl = document.getElementById("bookDate");
+    const tomorrow = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
+    dateEl.min = new Date().toISOString().slice(0, 10);
+    dateEl.value = tomorrow;
+    dateEl.addEventListener("change", () => loadSlots(dateEl.value));
+
+    renderBar();
+    renderCart();
+    initProducts();
+    loadSlots(tomorrow);
+  </script>
+</body>
+</html>
