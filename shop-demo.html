@@ -14,6 +14,8 @@
       --accent-2: #3fb08e;
       --accent-soft: #e8f3ef;
       --line: #e2e6e3;
+      --wa-bg: linear-gradient(135deg, #164b42 0%, #0f3630 100%);
+      --wa-border: rgba(212, 165, 76, 0.45);
     }
     * { box-sizing: border-box; }
     body {
@@ -200,10 +202,10 @@
     .status:empty { display: none; }
     #waLink {
       display: none; margin-top: 12px; padding: 14px; border-radius: 999px;
-      background: linear-gradient(135deg, #164b42 0%, #0f3630 100%);
-      border: 1px solid rgba(212, 165, 76, 0.45);
+      background: var(--wa-bg);
+      border: 1px solid var(--wa-border);
       color: #fff; text-decoration: none; text-align: center; font-weight: 700;
-      box-shadow: 0 8px 18px rgba(15, 54, 48, 0.24);
+      box-shadow: 0 8px 18px rgba(15, 54, 48, 0.22);
     }
     .bar {
       position: fixed; left: 0; right: 0; bottom: 0;
@@ -237,7 +239,7 @@
 
     <div class="content">
       <div class="demo-hub">
-        <div class="demo-hub-title">介面選擇（撳圖案直接試用，同分頁返回更順暢）：</div>
+        <div class="demo-hub-title">介面選擇（撳圖案直接試用）：</div>
         <div class="hub-grid">
           <a class="hub-card" href="./beauty-demo.html">
             <div class="hub-icon" style="background:#f6ebe6;">🧴</div>
@@ -253,11 +255,6 @@
             <div class="hub-icon" style="background:#f4eee8;">✂️</div>
             <div class="hub-name">髮型屋</div>
             <div class="hub-sub">剪染燙・頭皮護理</div>
-          </a>
-          <a class="hub-card" href="./menu.html">
-            <div class="hub-icon" style="background:#eef4f1;">📋</div>
-            <div class="hub-name">甜美餐牌風</div>
-            <div class="hub-sub">多款服務加購</div>
           </a>
           <a class="hub-card" href="./pet-shop-demo.html">
             <div class="hub-icon" style="background:#fff1e2;">🛍️</div>
@@ -365,7 +362,6 @@
       { id: "p-beauty", cat: "美容", icon: "🧴", iconBg: "#f6ebe6", tag: "🔥 美容專屬", hot: true, name: "美容館預約風格", desc: "Facial／導入療程餐牌＋加購計算＋iOS 防空白頁 WhatsApp 落單", price: 1800, demo: "./beauty-demo.html" },
       { id: "p-nail", cat: "美甲", icon: "💅", iconBg: "#fae8ef", tag: "美甲專屬", hot: true, name: "美甲店預約風格", desc: "Soft Gel／貓眼／手繪款＋卸甲狀況選項＋一鍵留位", price: 1800, demo: "./nail-demo.html" },
       { id: "p-hair", cat: "髮型", icon: "✂️", iconBg: "#f4eee8", tag: "髮型專屬", hot: true, name: "髮型屋預約風格", desc: "剪髮／染髮／電髮／頭皮淨化＋髮質備註＋自助預約", price: 1800, demo: "./hair-demo.html" },
-      { id: "p-menu", cat: "美容", icon: "📋", iconBg: "#eef4f1", tag: "餐牌版", hot: false, name: "甜美餐牌預約風格", desc: "簡潔分類與數量加減，適合多項目快速自助落單", price: 1800, demo: "./menu.html" },
       { id: "p-pet-shop", cat: "寵物", icon: "🛍️", iconBg: "#fff1e2", tag: "毛孩選物", hot: true, name: "寵物用品選物風格", desc: "糧食／零食／日用分類＋自取或送貨備註＋WhatsApp 落單", price: 2200, demo: "./pet-shop-demo.html" },
       { id: "p-pet-grooming", cat: "寵物", icon: "🛁", iconBg: "#e6f5f4", tag: "毛孩 Spa", hot: true, name: "寵物美容洗護風格", desc: "洗澡／手剪／貓咪去油＋體型與個性備註＋一鍵留位", price: 2200, demo: "./pet-grooming-demo.html" },
       { id: "p-fitness", cat: "運動／體檢", icon: "🧘", iconBg: "#eef0ea", tag: "精品感", hot: true, name: "Pilates / 瑜伽工作室風格", desc: "課程時長徽章＋程度／傷患備註＋套票展示", price: 2200, demo: "./fitness-demo.html" },
@@ -420,7 +416,7 @@
       document.querySelectorAll(".hub-card, .title-link, .demo-link").forEach(a => {
         a.removeAttribute("target");
         const rawHref = a.getAttribute("href");
-        if (rawHref && rawHref.includes("?from=")) {
+        if (rawHref && rawHref.includes("?")) {
           a.setAttribute("href", rawHref.split("?")[0]);
         }
         a.addEventListener("click", saveReturnState);
@@ -599,11 +595,11 @@
         selectedSlot = SLOTS[0];
         renderSlots();
 
-        status.textContent = "訂購資料已記錄！請按下方 WhatsApp 按鈕並按「傳送」。";
+        status.textContent = "訂購資料已記錄！請按下方按鈕開啟 WhatsApp 並按「傳送」。";
       } catch (e) {
         waLink.href = `https://wa.me/${WHATSAPP_TARGET}?text=${encodeURIComponent(msg)}`;
         waLink.style.display = "block";
-        status.textContent = "傳送紀錄時遇到異常，仍可按下方 WhatsApp 按鈕聯絡。";
+        status.textContent = "傳送紀錄時遇到異常，仍可按下方按鈕聯絡 WhatsApp。";
       }
 
       btn.disabled = false;
