@@ -3,16 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>訂購與預約中心 | Shop</title>
+  <title>方案訂購與預約 | Shop</title>
   <style>
     :root {
-      --bg: #f5f6f8;
+      --bg: #f4f7f5;
       --card: #ffffff;
-      --ink: #182026;
-      --muted: #5f6d78;
-      --accent: #1d4ed8;
-      --warn: #b45309;
-      --line: #dde3e8;
+      --ink: #1a241f;
+      --muted: #5d6e65;
+      --accent: #1f7a5c;
+      --blue: #1d4ed8;
+      --line: #dce5e0;
+      --soft: #fff8eb;
     }
     * { box-sizing: border-box; }
     body {
@@ -20,153 +21,287 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang HK", "Noto Sans TC", sans-serif;
       background: var(--bg);
       color: var(--ink);
-      padding-bottom: 56px;
+      padding-bottom: 98px;
     }
-    header {
-      position: sticky; top: 0; z-index: 30;
-      background: #111827; color: #fff;
-      padding: 12px 16px;
-      display: flex; flex-wrap: wrap; gap: 10px;
-      align-items: center; justify-content: space-between;
+    .wrap { max-width: 820px; margin: 0 auto; padding: 14px; }
+
+    .note-box {
+      background: var(--soft);
+      border: 1px dashed #e6c68a;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 14px;
+      color: #6b4e16;
+      margin-bottom: 12px;
     }
-    header h1 { margin: 0; font-size: 16px; }
-    .demo-nav { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .btn {
-      border: 1px solid transparent; border-radius: 8px;
-      padding: 8px 12px; font-size: 13px; font-weight: 600;
-      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center;
+
+    .cats { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; }
+    .cat-btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 8px 15px;
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
     }
-    .btn-demo { background: rgba(255,255,255,0.14); color: #fff; border-color: rgba(255,255,255,0.25); }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .container { max-width: 920px; margin: 0 auto; padding: 16px; }
-    .card {
-      background: var(--card); border: 1px solid var(--line);
-      border-radius: 12px; padding: 16px; margin-bottom: 14px;
-    }
-    .demo-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px; margin-top: 10px;
-    }
-    .demo-box {
-      border: 1px solid var(--line); border-radius: 10px; padding: 14px; background: #fafbfd;
-    }
-    .demo-box h3 { margin: 0 0 6px; font-size: 15px; }
-    .demo-box p { margin: 0 0 10px; font-size: 13px; color: var(--muted); }
-    .form-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    .cat-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .plan-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       gap: 12px;
     }
-    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+    .badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+    .badge { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #eef4f1; color: var(--accent); }
+    .plan-title { margin: 0; font-size: 17px; font-weight: 800; }
+    .plan-desc { margin: 5px 0 8px; font-size: 13.5px; color: var(--muted); line-height: 1.45; }
+    .plan-price { font-size: 17px; font-weight: 800; margin-bottom: 8px; }
+
+    /* 放大 2 號（約 15px）+ 中文測試版 */
+    .demo-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      background: #f5f7f6;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 13px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .stepper { display: flex; align-items: center; gap: 10px; }
+    .stepper button {
+      width: 36px; height: 36px; border-radius: 999px;
+      border: 1.5px solid var(--accent); background: #fff;
+      color: var(--accent); font-size: 19px; font-weight: 700; cursor: pointer;
+    }
+    .stepper span { min-width: 18px; text-align: center; font-size: 16px; font-weight: 800; }
+
+    /* 訂購／預約登記表單 */
+    .booking-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      margin-top: 16px;
+    }
+    .booking-card h2 { margin: 0 0 14px; font-size: 19px; }
+    .field { margin-bottom: 13px; }
+    label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
     input, select {
-      width: 100%; padding: 9px 10px; border: 1px solid var(--line);
-      border-radius: 8px; font-size: 14px; background: #fff;
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 15px;
+      background: #fff;
+      color: var(--ink);
     }
-    .slots { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .slots { display: flex; flex-wrap: wrap; gap: 8px; }
     .slot {
-      padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line);
-      background: #fff; cursor: pointer; font-size: 13px; font-weight: 600;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid #93c5fd;
+      background: #fff;
+      color: var(--blue);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
     }
-    .slot.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .slot.active { background: var(--blue); color: #fff; border-color: var(--blue); }
     .slot:disabled {
       background: #eceeed; color: #9aa29d; border-color: #dce0de;
       text-decoration: line-through; cursor: not-allowed; opacity: 0.72;
     }
-    .slot-msg { margin-top: 8px; font-size: 13px; color: var(--warn); min-height: 18px; }
-    .status-msg { margin-top: 10px; font-size: 13px; color: var(--accent); min-height: 18px; }
+    .slot-msg { font-size: 13px; color: #b45309; margin-top: 6px; min-height: 18px; }
+
+    .submit-btn {
+      margin-top: 10px;
+      background: var(--blue);
+      color: #fff;
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .status-msg { margin-top: 10px; font-size: 13.5px; color: var(--accent); min-height: 18px; }
+
+    .bottom-bar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+      background: #fff; border-top: 1px solid var(--line); padding: 10px 16px;
+    }
+    .bottom-inner {
+      max-width: 820px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .go-btn {
+      background: var(--accent); color: #fff; text-decoration: none;
+      border-radius: 12px; padding: 11px 18px; font-size: 15px; font-weight: 800;
+    }
   </style>
 </head>
 <body>
-  <header>
-    <h1>訂購與預約中心 (Shop)</h1>
-    <nav class="demo-nav">
-      <a class="btn btn-demo" href="./pet-shop-demo.html" target="_blank" rel="noopener noreferrer">PawPick Demo</a>
-      <a class="btn btn-demo" href="./shop-demo1.html" target="_blank" rel="noopener noreferrer">總覽 Demo</a>
-      <a class="btn btn-primary" href="#order-form">立即落單／預約</a>
-    </nav>
-  </header>
+  <div class="wrap">
+    <div class="note-box">
+      💡 收費模式：一口價設定費（可加購月費維護）。撳「試睇 Demo（測試版）↗」即可開新分頁預覽對應風格。
+    </div>
 
-  <main class="container">
-    <section class="card">
-      <h2 style="margin:0 0 6px;font-size:16px;">先揀想睇邊個版面 Demo</h2>
-      <p style="margin:0;font-size:13px;color:var(--muted);">
-        Demo 會開新分頁；睇完閂頁或按 Demo 內「返回 Shop 訂購」即可返嚟落單。
-      </p>
-      <div class="demo-grid">
-        <div class="demo-box">
-          <h3>🐾 PawPick 寵物用品 Demo</h3>
-          <p>3 步揀貨、購物車、時段鎖定與 WhatsApp 落單。</p>
-          <a class="btn btn-primary" href="./pet-shop-demo.html" target="_blank" rel="noopener noreferrer">開 PawPick Demo</a>
-        </div>
-        <div class="demo-box">
-          <h3>🗂️ 多行業總覽 Demo</h3>
-          <p>展示中性版面與跨行業預約／查詢流程。</p>
-          <a class="btn btn-primary" href="./shop-demo1.html" target="_blank" rel="noopener noreferrer">開總覽 Demo</a>
-        </div>
-      </div>
-    </section>
+    <div class="cats" id="catList"></div>
+    <div id="planList"></div>
 
-    <section id="order-form" class="card">
-      <h2 style="margin:0 0 12px;font-size:16px;">訂購／預約登記</h2>
-      <div class="form-grid">
-        <div>
-          <label for="plan">選擇方案／Demo 來源</label>
-          <select id="plan">
-            <option value="PawPick 寵物用品方案">PawPick 寵物用品方案</option>
-            <option value="多行業總覽方案">多行業總覽方案</option>
-            <option value="自訂多店舖方案">自訂多店舖方案</option>
-          </select>
-        </div>
-        <div>
-          <label for="payMethod">付款方式 *</label>
-          <select id="payMethod">
-            <option value="FPS 轉數快">FPS 轉數快（確認後付款）</option>
-            <option value="PayMe">PayMe（確認後付款）</option>
-            <option value="門市自取付款">門市自取付款</option>
-          </select>
-        </div>
-        <div>
-          <label for="name">姓名 *</label>
-          <input id="name" type="text" placeholder="例如：陳小姐" />
-        </div>
-        <div>
-          <label for="phone">電話 *</label>
-          <input id="phone" type="tel" placeholder="例如：91234567" />
-        </div>
-        <div>
-          <label for="date">日期 *</label>
-          <input id="date" type="date" />
-        </div>
+    <!-- 訂購／預約登記流程 -->
+    <section id="booking-section" class="booking-card">
+      <h2>訂購／預約登記</h2>
+
+      <div class="field">
+        <label for="planSource">選擇方案 / Demo 來源</label>
+        <select id="planSource">
+          <option value="PawPick 寵物用品方案">PawPick 寵物用品方案</option>
+          <option value="美容館預約風格方案">美容館預約風格方案</option>
+          <option value="美甲店預約風格方案">美甲店預約風格方案</option>
+          <option value="髮型屋預約風格方案">髮型屋預約風格方案</option>
+          <option value="甜美餐牌預約風格方案">甜美餐牌預約風格方案</option>
+        </select>
       </div>
 
-      <div style="margin-top:12px;">
+      <div class="field">
+        <label for="payMethod">付款方式 *</label>
+        <select id="payMethod">
+          <option value="FPS 轉數快（確認後付款）">FPS 轉數快（確認後付款）</option>
+          <option value="PayMe（確認後付款）">PayMe（確認後付款）</option>
+          <option value="門市自取付款">門市自取付款</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="custName">姓名 *</label>
+        <input id="custName" type="text" placeholder="例如：陳小姐" />
+      </div>
+
+      <div class="field">
+        <label for="custPhone">電話 *</label>
+        <input id="custPhone" type="tel" placeholder="例如：91234567" />
+      </div>
+
+      <div class="field">
+        <label for="bookDate">日期 *</label>
+        <input id="bookDate" type="date" />
+      </div>
+
+      <div class="field">
         <label>時段（已預約或封鎖會自動暗咗）</label>
-        <div id="slots" class="slots"></div>
+        <div id="slotList" class="slots"></div>
         <div id="slotMsg" class="slot-msg"></div>
       </div>
 
-      <div style="margin-top:14px;">
-        <button id="sendBtn" class="btn btn-primary" type="button">提交並經 WhatsApp 確認</button>
-        <div id="statusMsg" class="status-msg"></div>
-      </div>
+      <button id="submitBtn" class="submit-btn" type="button">提交並經 WhatsApp 確認</button>
+      <div id="statusMsg" class="status-msg"></div>
     </section>
-  </main>
+  </div>
+
+  <div class="bottom-bar">
+    <div class="bottom-inner">
+      <div>
+        <div id="barCount" style="font-size:13px;color:var(--muted);">已選 0 項方案</div>
+        <div id="barTotal" style="font-size:18px;font-weight:800;">HK$0</div>
+      </div>
+      <a class="go-btn" href="#booking-section">去落單 →</a>
+    </div>
+  </div>
 
   <script>
-    // === 只需改以下兩個設定 ===
-    const API_URL = ""; // 貼入 Apps Script Web App 網址（.../exec）
+    const API_URL = ""; // 填入 Apps Script Web App 網址（.../exec）
     const WHATSAPP_PHONE = "85200000000"; // 收單 WhatsApp 號碼（含國碼、唔加 +）
+    const CATS = ["全部", "美容", "美甲", "髮型", "寵物", "運動"];
     const SLOTS = ["11:00", "12:30", "14:00", "15:30", "17:00", "18:30"];
 
+    const PLANS = [
+      { id: "pet", cat: "寵物", badge: "寵物專屬", title: "PawPick 寵物用品方案", desc: "天然糧食、零食與預約時段鎖定 + WhatsApp 落單", price: 1800, demo: "./pet-shop-demo.html" },
+      { id: "beauty", cat: "美容", badge: "美容專屬", title: "美容館預約風格", desc: "Facial / 導入療程餐牌 + 加購計算 + WhatsApp 落單", price: 1800, demo: "./shop-demo1.html" },
+      { id: "nail", cat: "美甲", badge: "美甲專屬", title: "美甲店預約風格", desc: "Soft Gel / 貓眼 / 手繪款 + 卸甲選項 + 一鍵留位", price: 1800, demo: "./shop-demo1.html" },
+      { id: "hair", cat: "髮型", badge: "髮型專屬", title: "髮型屋預約風格", desc: "剪髮 / 染髮 / 電髮 + 髮質備註 + 自助預約", price: 1800, demo: "./shop-demo1.html" }
+    ];
+
+    let activeCat = "全部";
+    let qtyMap = {};
     let bookedSet = new Set();
     let fullDayBlocked = false;
     let selectedSlot = "";
+
+    function renderCats() {
+      const el = document.getElementById("catList");
+      el.innerHTML = CATS.map(c => `<button type="button" class="cat-btn ${c === activeCat ? "active" : ""}" data-cat="${c}">${c}</button>`).join("");
+      el.querySelectorAll(".cat-btn").forEach(b => b.onclick = () => { activeCat = b.dataset.cat; renderCats(); renderPlans(); });
+    }
+
+    function renderPlans() {
+      const list = PLANS.filter(p => activeCat === "全部" || p.cat === activeCat);
+      const el = document.getElementById("planList");
+      el.innerHTML = list.map(p => {
+        const q = qtyMap[p.id] || 0;
+        return `
+          <div class="plan-card">
+            <div>
+              <div class="badges"><span class="badge">${p.badge}</span><span class="badge">${p.cat}</span></div>
+              <h3 class="plan-title">${p.title}</h3>
+              <p class="plan-desc">${p.desc}</p>
+              <div class="plan-price">HK$${p.price.toLocaleString()}</div>
+              <a class="demo-link" href="${p.demo}" target="_blank" rel="noopener noreferrer">試睇 Demo（測試版）↗</a>
+            </div>
+            <div class="stepper">
+              <button type="button" onclick="changeQty('${p.id}', -1)">−</button>
+              <span>${q}</span>
+              <button type="button" onclick="changeQty('${p.id}', 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.changeQty = function(id, delta) {
+      const next = Math.max(0, (qtyMap[id] || 0) + delta);
+      qtyMap[id] = next;
+      const plan = PLANS.find(p => p.id === id);
+      if (next > 0 && plan) {
+        const sel = document.getElementById("planSource");
+        const matched = Array.from(sel.options).find(o => o.value.includes(plan.title.split(" ")[0]));
+        if (matched) sel.value = matched.value;
+      }
+      renderPlans();
+      renderBar();
+    };
+
+    function renderBar() {
+      let count = 0, total = 0;
+      for (const p of PLANS) {
+        const q = qtyMap[p.id] || 0;
+        count += q;
+        total += q * p.price;
+      }
+      document.getElementById("barCount").textContent = `已選 ${count} 項方案`;
+      document.getElementById("barTotal").textContent = `HK$${total.toLocaleString()}`;
+    }
 
     async function loadSlots(dateStr) {
       bookedSet = new Set();
       fullDayBlocked = false;
       const msgEl = document.getElementById("slotMsg");
       msgEl.textContent = "";
-
       if (API_URL && dateStr) {
         try {
           const res = await fetch(`${API_URL}?action=slots&date=${encodeURIComponent(dateStr)}`);
@@ -175,7 +310,7 @@
           bookedSet = new Set(data.bookedSlots || []);
           if (fullDayBlocked) msgEl.textContent = "當日已滿或休息，請揀其他日期。";
         } catch {
-          msgEl.textContent = "未能即時核對時段，落單後將以店員確認為準。";
+          msgEl.textContent = "未能即時核對時段，提交後將以店員確認為準。";
         }
       }
       if (fullDayBlocked || bookedSet.has(selectedSlot)) selectedSlot = "";
@@ -183,30 +318,29 @@
     }
 
     function renderSlots() {
-      const el = document.getElementById("slots");
+      const el = document.getElementById("slotList");
       el.innerHTML = SLOTS.map(s => {
         const disabled = fullDayBlocked || bookedSet.has(s);
         const active = !disabled && s === selectedSlot;
-        return `<button type="button" class="slot ${active ? "active" : ""}" data-slot="${s}" ${disabled ? "disabled" : ""}>${s}${disabled ? " (已滿)" : ""}</button>`;
+        return `<button type="button" class="slot ${active ? "active" : ""}" data-slot="${s}" ${disabled ? "disabled" : ""}>${s}</button>`;
       }).join("");
       el.querySelectorAll(".slot:not(:disabled)").forEach(b => {
         b.onclick = () => { selectedSlot = b.dataset.slot; renderSlots(); };
       });
     }
 
-    const dateEl = document.getElementById("date");
+    const dateEl = document.getElementById("bookDate");
     const today = new Date().toISOString().slice(0, 10);
     const tomorrow = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
     dateEl.min = today;
     dateEl.value = tomorrow;
     dateEl.addEventListener("change", () => loadSlots(dateEl.value));
-    loadSlots(tomorrow);
 
-    document.getElementById("sendBtn").addEventListener("click", async () => {
-      const plan = document.getElementById("plan").value;
+    document.getElementById("submitBtn").addEventListener("click", async () => {
+      const planSource = document.getElementById("planSource").value;
       const payMethod = document.getElementById("payMethod").value;
-      const name = document.getElementById("name").value.trim();
-      const phone = document.getElementById("phone").value.trim();
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
       const date = dateEl.value;
       const statusEl = document.getElementById("statusMsg");
 
@@ -214,7 +348,12 @@
         return alert("請填妥姓名、電話、日期及時段。");
       }
 
-      statusEl.textContent = "正在提交預約紀錄...";
+      const selectedItems = PLANS.filter(p => (qtyMap[p.id] || 0) > 0).map(p => ({
+        id: p.id, title: p.title, qty: qtyMap[p.id], price: p.price
+      }));
+      const total = selectedItems.reduce((s, i) => s + i.qty * i.price, 0);
+
+      statusEl.textContent = "正在提交登記紀錄...";
       if (API_URL) {
         try {
           await fetch(API_URL, {
@@ -223,23 +362,34 @@
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               submittedAt: new Date().toISOString(),
-              plan,
+              planSource,
               payMethod,
               name,
               phone,
               slot: `${date} ${selectedSlot}`,
+              total,
+              items: selectedItems,
               status: "confirmed"
             })
           });
         } catch {}
       }
 
-      const text = encodeURIComponent(
-        `你好！我想查詢／預約：\n方案：${plan}\n付款方式：${payMethod}\n姓名：${name}\n電話：${phone}\n時段：${date} ${selectedSlot}\n（以店員確認為準）`
+      const itemText = selectedItems.length
+        ? selectedItems.map(i => `- ${i.title} x${i.qty} (HK$${i.price * i.qty})`).join("\n")
+        : `- ${planSource}`;
+
+      const msg = encodeURIComponent(
+        `你好！我想提交訂購／預約登記：\n方案／來源：${planSource}\n付款方式：${payMethod}\n姓名：${name}\n電話：${phone}\n時段：${date} ${selectedSlot}\n${itemText}\n合計：HK$${total}`
       );
       statusEl.textContent = "已準備 WhatsApp 訊息；如未自動開啟，請允許彈出視窗。";
-      window.open(`https://wa.me/${WHATSAPP_PHONE}?text=${text}`, "_blank", "noopener,noreferrer");
+      window.open(`https://wa.me/${WHATSAPP_PHONE}?text=${msg}`, "_blank", "noopener,noreferrer");
     });
+
+    renderCats();
+    renderPlans();
+    renderBar();
+    loadSlots(tomorrow);
   </script>
 </body>
 </html>
