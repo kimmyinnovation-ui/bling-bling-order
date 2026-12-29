@@ -173,6 +173,7 @@
       padding: 12px 14px; font-size: 12.5px; color: #73541c; margin-bottom: 14px; line-height: 1.5;
     }
     .field { margin-bottom: 13px; }
+    .field-hidden { display: none; }
     label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
     input, select, textarea {
       width: 100%; padding: 12px 13px; border: 1.5px solid var(--line);
@@ -238,47 +239,47 @@
       <div class="demo-hub">
         <div class="demo-hub-title">介面選擇（撳圖案直接試用，同分頁返回更順暢）：</div>
         <div class="hub-grid">
-          <a class="hub-card" href="./beauty-demo.html?from=shop-demo.html">
+          <a class="hub-card" href="./beauty-demo.html">
             <div class="hub-icon" style="background:#f6ebe6;">🧴</div>
             <div class="hub-name">美容館</div>
             <div class="hub-sub">Facial・導入預約</div>
           </a>
-          <a class="hub-card" href="./nail-demo.html?from=shop-demo.html">
+          <a class="hub-card" href="./nail-demo.html">
             <div class="hub-icon" style="background:#fae8ef;">💅</div>
             <div class="hub-name">美甲店</div>
             <div class="hub-sub">Gel甲・卸甲預約</div>
           </a>
-          <a class="hub-card" href="./hair-demo.html?from=shop-demo.html">
+          <a class="hub-card" href="./hair-demo.html">
             <div class="hub-icon" style="background:#f4eee8;">✂️</div>
             <div class="hub-name">髮型屋</div>
             <div class="hub-sub">剪染燙・頭皮護理</div>
           </a>
-          <a class="hub-card" href="./menu.html?from=shop-demo.html">
+          <a class="hub-card" href="./menu.html">
             <div class="hub-icon" style="background:#eef4f1;">📋</div>
             <div class="hub-name">甜美餐牌風</div>
             <div class="hub-sub">多款服務加購</div>
           </a>
-          <a class="hub-card" href="./pet-shop-demo.html?from=shop-demo.html">
+          <a class="hub-card" href="./pet-shop-demo.html">
             <div class="hub-icon" style="background:#fff1e2;">🛍️</div>
             <div class="hub-name">寵物用品</div>
             <div class="hub-sub">糧食・零食選物</div>
           </a>
-          <a class="hub-card" href="./pet-grooming-demo.html?from=shop-demo.html">
+          <a class="hub-card" href="./pet-grooming-demo.html">
             <div class="hub-icon" style="background:#e6f5f4;">🛁</div>
             <div class="hub-name">寵物美容</div>
             <div class="hub-sub">洗護・手剪 Spa</div>
           </a>
-          <a class="hub-card" href="./fitness-demo.html?from=shop-demo.html">
+          <a class="hub-card" href="./fitness-demo.html">
             <div class="hub-icon" style="background:#eef0ea;">🧘</div>
             <div class="hub-name">Pilates / 瑜伽</div>
             <div class="hub-sub">靜謐工作室風</div>
           </a>
-          <a class="hub-card" href="./fitness-demo1.html?from=shop-demo.html">
+          <a class="hub-card" href="./fitness-demo1.html">
             <div class="hub-icon" style="background:#e9f1f5;">🏋️</div>
             <div class="hub-name">運動館 A款</div>
             <div class="hub-sub">私教・小班示範</div>
           </a>
-          <a class="hub-card" href="./checkup-only.html?from=shop-demo.html">
+          <a class="hub-card" href="./checkup-only.html">
             <div class="hub-icon" style="background:#e9f3fa;">🩺</div>
             <div class="hub-name">體檢中心</div>
             <div class="hub-sub">健康計劃分流</div>
@@ -331,11 +332,11 @@
           <label for="note">品牌色系／特別要求（選填）</label>
           <textarea id="note" placeholder="例如：想用粉金配搭、要加套票、想印檯面 QR Code…"></textarea>
         </div>
-        <div class="field">
+        <div class="field field-hidden" aria-hidden="true">
           <label for="date">期望溝通／啟動日期</label>
-          <input id="date" type="date" required />
+          <input id="date" type="date" />
         </div>
-        <div class="field">
+        <div class="field field-hidden" aria-hidden="true">
           <label>首選聯絡時段</label>
           <div class="slots" id="slots"></div>
         </div>
@@ -359,7 +360,6 @@
   <script>
     const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxEoCkJWA0SwPfpLAKtBVk6n7ulXzn4yQiYrxYI6zprY8QMD8HFx6RTEh5sEdiZ59TJQA/exec";
     const WHATSAPP_TARGET = "85290266168";
-    const RETURN_PAGE = "./shop-demo.html";
 
     const PRODUCTS = [
       { id: "p-beauty", cat: "美容", icon: "🧴", iconBg: "#f6ebe6", tag: "🔥 美容專屬", hot: true, name: "美容館預約風格", desc: "Facial／導入療程餐牌＋加購計算＋iOS 防空白頁 WhatsApp 落單", price: 1800, demo: "./beauty-demo.html" },
@@ -386,12 +386,6 @@
     document.getElementById("date").value = today;
 
     function fmtHKD(n) { return `HK$${n.toLocaleString()}`; }
-
-    function withReturnQuery(href) {
-      if (!href) return href;
-      const sep = href.includes("?") ? "&" : "?";
-      return `${href}${sep}from=${encodeURIComponent(RETURN_PAGE)}`;
-    }
 
     function saveReturnState() {
       const activeTab = document.querySelector(".tab.active")?.dataset.tab || "menu";
@@ -426,8 +420,8 @@
       document.querySelectorAll(".hub-card, .title-link, .demo-link").forEach(a => {
         a.removeAttribute("target");
         const rawHref = a.getAttribute("href");
-        if (rawHref && !rawHref.includes("from=")) {
-          a.setAttribute("href", withReturnQuery(rawHref));
+        if (rawHref && rawHref.includes("?from=")) {
+          a.setAttribute("href", rawHref.split("?")[0]);
         }
         a.addEventListener("click", saveReturnState);
       });
@@ -449,9 +443,8 @@
       const rows = PRODUCTS.filter(p => activeCat === "全部" || p.cat === activeCat);
       document.getElementById("list").innerHTML = rows.map(p => {
         const q = cart[p.id] || 0;
-        const demoHref = p.demo ? withReturnQuery(p.demo) : "";
-        const titleHtml = demoHref
-          ? `<a class="title-link" href="${demoHref}">${p.name}</a>`
+        const titleHtml = p.demo
+          ? `<a class="title-link" href="${p.demo}">${p.name}</a>`
           : p.name;
         return `<div class="item ${q > 0 ? "selected" : ""}">
           <div class="item-icon" style="background:${p.iconBg}">${p.icon}</div>
@@ -464,7 +457,7 @@
             <div class="desc">${p.desc}</div>
             <div class="demo-row">
               <span class="price">${fmtHKD(p.price)}</span>
-              ${demoHref ? `<a class="demo-link" href="${demoHref}">試睇 Demo ↗</a>` : ""}
+              ${p.demo ? `<a class="demo-link" href="${p.demo}">試睇 Demo ↗</a>` : ""}
             </div>
           </div>
           <div class="qty">
@@ -547,11 +540,11 @@
       const phone = phoneEl.value.trim();
       const industry = industryEl.value;
       const note = noteEl.value.trim() || "無特別備註";
-      const date = dateEl.value;
+      const date = dateEl.value || today;
       const { text, count } = getSummary();
 
-      if (!name || !phone || !date || !count) {
-        status.textContent = "請先揀選最少 1 項方案，並填寫聯絡人、WhatsApp 與日期。";
+      if (!name || !phone || !count) {
+        status.textContent = "請先揀選最少 1 項方案，並填寫聯絡人與 WhatsApp。";
         return;
       }
 
@@ -576,8 +569,7 @@
         `WhatsApp：${phone}`,
         `行業：${industry}`,
         `備註：${note}`,
-        `已選方案：${text}`,
-        `期望時間：${slotText}`
+        `已選方案：${text}`
       ].join("\n");
 
       btn.disabled = true;
