@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bling Bling Order｜自助預約網頁方案・風格選購</title>
+  <style>
+    :root {
+      --bg: #f4f1ec;
+      --card: #ffffff;
+      --ink: #222523;
+      --muted: #666d68;
+      --accent: #265c57;
+      --accent-2: #3fb08e;
+      --accent-soft: #e8f3ef;
+      --gold: #c89d4c;
+      --line: #e2e6e3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", sans-serif;
+      background:
+        radial-gradient(circle at 12% 0%, #e7f4ee 0%, transparent 42%),
+        radial-gradient(circle at 90% 8%, #fbf3dc 0%, transparent 38%),
+        var(--bg);
+      color: var(--ink);
+      padding: 16px 12px 106px;
+    }
+    .wrap {
+      max-width: 620px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 18px 44px rgba(34, 37, 35, 0.09);
+      border: 1px solid var(--line);
+    }
+    .hero {
+      padding: 28px 22px 24px;
+      background: linear-gradient(135deg, #1b3d3a 0%, #265c57 58%, #3fb08e 100%);
+      color: #fff;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      margin-bottom: 10px;
+    }
+    .hero h1 { margin: 0 0 6px; font-size: 25px; letter-spacing: 0.4px; }
+    .hero p { margin: 0 auto 14px; font-size: 13.5px; color: rgba(255,255,255,0.92); line-height: 1.55; max-width: 440px; }
+    .audience-strip {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 6px;
+      font-size: 11.5px;
+    }
+    .audience-pill {
+      background: rgba(0, 0, 0, 0.18);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .content { padding: 18px 18px 24px; }
+    .tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      background: #f2f5f3; padding: 5px; border-radius: 14px; margin-bottom: 16px;
+    }
+    .tab {
+      border: 0; background: transparent; color: var(--muted);
+      border-radius: 10px; padding: 10px 6px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .tab.active { background: #fff; color: var(--accent); box-shadow: 0 4px 10px rgba(0,0,0,0.06); }
+    .cats { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px; }
+    .cats::-webkit-scrollbar { display: none; }
+    .cat {
+      flex: 0 0 auto; border: 1px solid var(--line); background: #fff; color: var(--ink);
+      border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .cat.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .item {
+      border: 1.5px solid var(--line); border-radius: 18px; padding: 14px; margin-bottom: 12px;
+      display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; background: #fff;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .item.selected { border-color: var(--accent-2); background: #f8fcfa; box-shadow: 0 6px 16px rgba(63, 176, 142, 0.12); }
+    .meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+    .tag {
+      font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent);
+    }
+    .tag.hot { background: #fdf3dc; color: #9a6914; }
+    .title { font-size: 15.5px; font-weight: 800; color: var(--ink); }
+    .desc { font-size: 12.5px; color: var(--muted); margin-top: 4px; line-height: 1.45; }
+    .fit { font-size: 11.5px; color: var(--accent); margin-top: 6px; font-weight: 600; }
+    .price-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .price { font-size: 16px; font-weight: 800; color: var(--accent); }
+    .demo-link {
+      font-size: 11.5px; font-weight: 700; color: var(--accent); text-decoration: none;
+      border: 1px solid #cbe4dc; padding: 3px 9px; border-radius: 999px; background: #f4faf7;
+    }
+    .qty { display: flex; align-items: center; gap: 7px; }
+    .qty button {
+      width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--accent-2);
+      background: #fff; color: var(--accent); font-size: 18px; font-weight: 700; cursor: pointer;
+    }
+    .qty span { min-width: 18px; text-align: center; font-weight: 700; }
+    .panel { display: none; animation: fadeIn 0.2s ease; }
+    .panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .info-box {
+      background: #fbf8ef; border: 1px dashed #dec286; border-radius: 14px;
+      padding: 12px 14px; font-size: 12.5px; color: #73541c; margin-bottom: 14px; line-height: 1.5;
+    }
+    .field { margin-bottom: 13px; }
+    label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+    input, select, textarea {
+      width: 100%; padding: 12px 13px; border: 1.5px solid var(--line);
+      border-radius: 12px; font-size: 15px; background: #fafcfb; color: var(--ink);
+    }
+    textarea { min-height: 66px; resize: vertical; }
+    .slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .slot {
+      border: 1.5px solid var(--line); background: #fff; color: var(--ink);
+      border-radius: 12px; padding: 10px 6px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .slot.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn {
+      width: 100%; padding: 14px; border: 0; border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      color: #fff; font-size: 15.5px; font-weight: 700; cursor: pointer;
+      box-shadow: 0 8px 20px rgba(38, 92, 87, 0.22);
+    }
+    .note { font-size: 12px; color: var(--muted); text-align: center; margin-top: 10px; line-height: 1.5; }
+    .status {
+      margin-top: 12px; padding: 12px; border-radius: 12px;
+      background: var(--accent-soft); color: var(--accent); font-size: 13.5px; font-weight: 700; text-align: center;
+    }
+    .status:empty { display: none; }
+    #waLink {
+      display: none; margin-top: 12px; padding: 14px; border-radius: 999px;
+      background: #25d366; color: #fff; text-decoration: none; text-align: center; font-weight: 700;
+    }
+    .bar {
+      position: fixed; left: 0; right: 0; bottom: 0;
+      background: rgba(255,255,255,0.95); backdrop-filter: blur(10px);
+      border-top: 1px solid var(--line); padding: 12px 16px;
+    }
+    .bar-in {
+      max-width: 620px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .bar-sum { font-size: 13px; color: var(--muted); }
+    .bar-sum strong { display: block; font-size: 17px; color: var(--accent); }
+    .bar .btn { width: auto; padding: 11px 22px; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div class="badge">✨ Bling Bling Order · 風格產品型錄</div>
+      <h1>自助預約網頁方案</h1>
+      <p>像點餐一樣揀設計風格！一鍵接通 Google Sheets、電郵通知及 WhatsApp，唔使交貴價 SaaS 月租。</p>
+      <div class="audience-strip">
+        <span class="audience-pill">美容</span>
+        <span class="audience-pill">美甲</span>
+        <span class="audience-pill">髮型屋</span>
+        <span class="audience-pill">寵物用品</span>
+        <span class="audience-pill">寵物美容</span>
+        <span class="audience-pill">Fitness</span>
+        <span class="audience-pill">瑜伽</span>
+        <span class="audience-pill">Pilates</span>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="tabs">
+        <button class="tab active" data-tab="menu">1. 揀風格</button>
+        <button class="tab" data-tab="cart">2. 清單 (<span id="tabCount">0</span>)</button>
+        <button class="tab" data-tab="book">3. 落單/預約</button>
+      </div>
+
+      <div id="panel-menu" class="panel active">
+        <div class="info-box">
+          💡 <strong>收費模式：</strong>一口價設定費（可揀多款風格或加購月費）＋ 獨立月費維護，可先試撳 Demo 再落單。
+        </div>
+        <div class="cats" id="cats"></div>
+        <div id="list"></div>
+      </div>
+
+      <div id="panel-cart" class="panel">
+        <div id="cartList"></div>
+        <p class="note">提示：實際內容修改、QR Code 製作及上線日期會於 WhatsApp 逐一確認。</p>
+      </div>
+
+      <div id="panel-book" class="panel">
+        <div class="field">
+          <label for="name">聯絡人姓名／店名</label>
+          <input id="name" placeholder="例如：Mimi Nail Studio / 陳小姐" required />
+        </div>
+        <div class="field">
+          <label for="phone">WhatsApp 號碼</label>
+          <input id="phone" placeholder="例如：9026 6168" required />
+        </div>
+        <div class="field">
+          <label for="industry">所屬行業</label>
+          <select id="industry">
+            <option value="美容／Facial">美容／Facial</option>
+            <option value="美甲">美甲</option>
+            <option value="髮型屋">髮型屋</option>
+            <option value="寵物美容／寵物用品">寵物美容／寵物用品</option>
+            <option value="Fitness／私人教練">Fitness／私人教練</option>
+            <option value="瑜伽／Pilates">瑜伽／Pilates</option>
+            <option value="其他本地服務">其他本地服務</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="note">品牌色系／特別要求（選填）</label>
+          <textarea id="note" placeholder="例如：想用粉金配搭、要加 10 堂套票、想印檯面 QR Code…"></textarea>
+        </div>
+        <div class="field">
+          <label for="date">期望溝通／啟動日期</label>
+          <input id="date" type="date" required />
+        </div>
+        <div class="field">
+          <label>首選聯絡時段</label>
+          <div class="slots" id="slots"></div>
+        </div>
+        <button class="btn" id="submitBtn" type="button">立即訂購／預約諮詢</button>
+        <div class="status" id="status"></div>
+        <a id="waLink" href="https://wa.me/85290266168" target="_blank" rel="noopener">
+          按此打開 WhatsApp 確認訂單（請記得按「傳送」）
+        </a>
+        <p class="note">提交後會自動寫入 Google Sheets（<code>Bookings</code>）及寄出通知電郵。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="bar">
+    <div class="bar-in">
+      <div class="bar-sum">已選 <span id="barCount">0</span> 項方案<strong id="barTotal">HK$0</strong></div>
+      <button class="btn" id="goBook" type="button">去落單 →</button>
+    </div>
+  </div>
+
+  <script>
+    const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxEoCkJWA0SwPfpLAKtBVk6n7ulXzn4yQiYrxYI6zprY8QMD8HFx6RTEh5sEdiZ59TJQA/exec";
+    const WHATSAPP_TARGET = "85290266168";
+
+    const PRODUCTS = [
+      { id: "s1", cat: "一口價風格", tag: "🔥 最受歡迎", hot: true, name: "叮叮噹甜美餐牌風（Bling Bling Order）", desc: "柔和漸層＋分類餐牌＋加購計算＋iOS 防空白頁 WhatsApp 落單", fit: "適合：美容、美甲、髮型屋", price: 1800, demo: "./index.html" },
+      { id: "s2", cat: "一口價風格", tag: "精品感", hot: true, name: "Flow & Core 靜謐工作室風", desc: "暖米橄欖綠＋課程時長徽章＋程度／傷患備註＋套票展示", fit: "適合：Fitness 課程、瑜伽、Pilates", price: 2200, demo: "./fitness-demo.html" },
+      { id: "s3", cat: "一口價風格", tag: "專業信任", hot: false, name: "診所／體檢分流預約風", desc: "多套餐篩選＋同行／組合備註＋清晰預約提示", fit: "適合：健康檢查、物理治療、顧問服務", price: 2400, demo: "./checkup-only.html" },
+      { id: "s4", cat: "一口價風格", tag: "毛孩限定", hot: true, name: "Paw & Glow 萌寵預約＋選物風", desc: "洗護時段預約＋糧食／用品加購＋體重／品種備註", fit: "適合：寵物美容、寵物用品店", price: 2200, demo: "./index.html" },
+      { id: "s5", cat: "加購／月費", tag: "可選月費", hot: false, name: "基礎維護月費（每月 1 個月）", desc: "每月最多 2 次改價／轉餐牌／加時段＋Sheet 與電郵監察", fit: "建議搭配任何一口價風格", price: 380, demo: "" },
+      { id: "s6", cat: "加購／月費", tag: "進階支援", hot: false, name: "成長營運月費（每月 1 個月）", desc: "包基礎維護＋每月 4 張 IG/Threads 宣傳圖＋QR Code 更新", fit: "適合想持續推新客嘅小店", price: 680, demo: "" },
+      { id: "s7", cat: "加購／月費", tag: "物料配件", hot: false, name: "專屬 QR Code 檯卡設計檔", desc: "高解像度 Print-ready 檔案，方便印喺收銀檯、鏡面或卡片", fit: "即掃即入預約頁", price: 280, demo: "" }
+    ];
+    const CATS = ["全部", "一口價風格", "加購／月費"];
+    const SLOTS = ["10:30", "12:30", "15:00", "17:00", "19:00", "20:30"];
+
+    let activeCat = "全部";
+    let selectedSlot = SLOTS[0];
+    const cart = {};
+
+    const today = new Date().toISOString().split("T")[0];
+    document.getElementById("date").min = today;
+    document.getElementById("date").value = today;
+
+    function fmtHKD(n) { return `HK$${n.toLocaleString()}`; }
+
+    function renderCats() {
+      const el = document.getElementById("cats");
+      el.innerHTML = CATS.map(c =>
+        `<button class="cat ${c === activeCat ? "active" : ""}" data-cat="${c}">${c}</button>`
+      ).join("");
+      el.querySelectorAll(".cat").forEach(b => b.onclick = () => {
+        activeCat = b.dataset.cat;
+        renderCats();
+        renderList();
+      });
+    }
+
+    function renderList() {
+      const rows = PRODUCTS.filter(p => activeCat === "全部" || p.cat === activeCat);
+      document.getElementById("list").innerHTML = rows.map(p => {
+        const q = cart[p.id] || 0;
+        return `<div class="item ${q > 0 ? "selected" : ""}">
+          <div>
+            <div class="meta">
+              <span class="tag ${p.hot ? "hot" : ""}">${p.tag}</span>
+              <span class="tag">${p.cat}</span>
+            </div>
+            <div class="title">${p.name}</div>
+            <div class="desc">${p.desc}</div>
+            <div class="fit">${p.fit}</div>
+            <div class="price-row">
+              <span class="price">${fmtHKD(p.price)}</span>
+              ${p.demo ? `<a class="demo-link" href="${p.demo}" target="_blank" rel="noopener">試睇 Demo ↗</a>` : ""}
+            </div>
+          </div>
+          <div class="qty">
+            <button type="button" onclick="chg('${p.id}',-1)">−</button>
+            <span>${q}</span>
+            <button type="button" onclick="chg('${p.id}',1)">+</button>
+          </div>
+        </div>`;
+      }).join("");
+    }
+
+    window.chg = function(id, d) {
+      cart[id] = Math.max(0, (cart[id] || 0) + d);
+      if (!cart[id]) delete cart[id];
+      renderList();
+      renderCart();
+      updateBar();
+    };
+
+    function getSummary() {
+      const entries = Object.entries(cart);
+      if (!entries.length) return { text: "", total: 0, count: 0 };
+      let total = 0, count = 0;
+      const parts = entries.map(([id, q]) => {
+        const p = PRODUCTS.find(x => x.id === id);
+        const sub = p.price * q;
+        total += sub;
+        count += q;
+        return `${p.name} x${q} (${fmtHKD(sub)})`;
+      });
+      return { text: `${parts.join("、")}（合計 ${fmtHKD(total)}）`, total, count };
+    }
+
+    function renderCart() {
+      const { text } = getSummary();
+      document.getElementById("cartList").innerHTML = text
+        ? `<div class="item selected" style="grid-template-columns:1fr"><div><div class="title">已選風格／方案</div><div class="desc" style="margin-top:6px;font-size:13.5px;color:#222523">${text}</div></div></div>`
+        : `<p class="note">尚未選擇任何風格或方案，請先到「1. 揀風格」加選。</p>`;
+    }
+
+    function updateBar() {
+      const { total, count } = getSummary();
+      document.getElementById("tabCount").textContent = count;
+      document.getElementById("barCount").textContent = count;
+      document.getElementById("barTotal").textContent = fmtHKD(total);
+    }
+
+    function renderSlots() {
+      const el = document.getElementById("slots");
+      el.innerHTML = SLOTS.map(s =>
+        `<button type="button" class="slot ${s === selectedSlot ? "active" : ""}" data-slot="${s}">${s}</button>`
+      ).join("");
+      el.querySelectorAll(".slot").forEach(b => b.onclick = () => {
+        selectedSlot = b.dataset.slot;
+        renderSlots();
+      });
+    }
+
+    function switchTab(name) {
+      document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab === name));
+      document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + name));
+      document.querySelector(".bar").style.display = name === "book" ? "none" : "block";
+    }
+
+    document.querySelectorAll(".tab").forEach(t => t.onclick = () => switchTab(t.dataset.tab));
+    document.getElementById("goBook").onclick = () => switchTab("book");
+
+    document.getElementById("submitBtn").onclick = async () => {
+      const nameEl = document.getElementById("name");
+      const phoneEl = document.getElementById("phone");
+      const industryEl = document.getElementById("industry");
+      const noteEl = document.getElementById("note");
+      const dateEl = document.getElementById("date");
+      const btn = document.getElementById("submitBtn");
+      const status = document.getElementById("status");
+      const waLink = document.getElementById("waLink");
+
+      const name = nameEl.value.trim();
+      const phone = phoneEl.value.trim();
+      const industry = industryEl.value;
+      const note = noteEl.value.trim() || "無特別備註";
+      const date = dateEl.value;
+      const { text, count } = getSummary();
+
+      if (!name || !phone || !date || !count) {
+        status.textContent = "請先揀選最少 1 款風格或方案，並填寫聯絡人、WhatsApp 與日期。";
+        return;
+      }
+
+      const slotText = `${date} ${selectedSlot}`;
+      const fullService = `${text}｜行業：${industry}｜備註：${note}`;
+      const payload = {
+        submittedAt: new Date().toISOString(),
+        source: "shop.html",
+        name,
+        phone,
+        whatsapp: phone,
+        gender: industry,
+        service: fullService,
+        items: fullService,
+        slot: slotText,
+        datetime: slotText
+      };
+
+      const msg = [
+        "Bling Bling Order 方案訂購／預約：",
+        `聯絡人／店名：${name}`,
+        `WhatsApp：${phone}`,
+        `行業：${industry}`,
+        `備註：${note}`,
+        `已選方案：${text}`,
+        `期望時間：${slotText}`
+      ].join("\n");
+
+      btn.disabled = true;
+      btn.textContent = "傳送中...";
+      status.textContent = "正在記錄訂購資料…";
+
+      try {
+        await fetch(WEBHOOK_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+
+        waLink.href = `https://wa.me/${WHATSAPP_TARGET}?text=${encodeURIComponent(msg)}`;
+        waLink.style.display = "block";
+
+        Object.keys(cart).forEach(k => delete cart[k]);
+        renderList();
+        renderCart();
+        updateBar();
+        nameEl.value = "";
+        phoneEl.value = "";
+        noteEl.value = "";
+        dateEl.value = today;
+        selectedSlot = SLOTS[0];
+        renderSlots();
+
+        status.textContent = "訂購資料已記錄！請按下方綠色 WhatsApp 按鈕並按「傳送」。";
+      } catch (e) {
+        waLink.href = `https://wa.me/${WHATSAPP_TARGET}?text=${encodeURIComponent(msg)}`;
+        waLink.style.display = "block";
+        status.textContent = "傳送紀錄時遇到異常，仍可按下方 WhatsApp 按鈕聯絡。";
+      }
+
+      btn.disabled = false;
+      btn.textContent = "立即訂購／預約諮詢";
+    };
+
+    renderCats();
+    renderList();
+    renderCart();
+    updateBar();
+    renderSlots();
+  </script>
+</body>
+</html>
+
