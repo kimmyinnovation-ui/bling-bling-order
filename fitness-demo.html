@@ -25,7 +25,29 @@
         radial-gradient(circle at 90% 10%, #e5ebe0 0%, transparent 40%),
         var(--bg);
       color: var(--ink);
-      padding: 16px 12px 104px;
+      padding: 0 12px 104px;
+    }
+    .back-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      max-width: 580px;
+      margin: 0 auto 12px;
+      padding: 10px 14px;
+      background: rgba(47, 53, 43, 0.94);
+      backdrop-filter: blur(8px);
+      border-radius: 0 0 14px 14px;
+      box-shadow: 0 6px 16px rgba(47, 53, 43, 0.16);
+    }
+    .back-bar a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
     }
     .wrap {
       max-width: 580px;
@@ -269,12 +291,13 @@
       margin-top: 12px;
       padding: 14px;
       border-radius: 999px;
-      background: #25d366;
+      background: linear-gradient(135deg, #4f5946 0%, #2f352b 100%);
+      border: 1px solid rgba(201, 166, 107, 0.5);
       color: #fff;
       text-decoration: none;
       text-align: center;
       font-weight: 700;
-      box-shadow: 0 8px 18px rgba(37, 211, 102, 0.28);
+      box-shadow: 0 8px 18px rgba(47, 53, 43, 0.22);
     }
     /* 底部浮動欄 */
     .bar {
@@ -295,6 +318,9 @@
   </style>
 </head>
 <body>
+  <div class="back-bar">
+    <a href="./shop-demo.html">← 返回方案頁</a>
+  </div>
   <div class="wrap">
     <div class="hero">
       <div class="hero-badge">✨ DEMO 示範版 · 新客首堂優惠</div>
@@ -549,6 +575,7 @@
         await fetch(WEBHOOK_URL, {
           method: "POST",
           mode: "no-cors",
+          keepalive: true,
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
         });
@@ -567,7 +594,7 @@
         selectedSlot = SLOTS[0];
         renderSlots();
 
-        status.textContent = "預約資料已記錄！請按下方綠色 WhatsApp 按鈕並按「傳送」。";
+        status.textContent = "預約資料已記錄！請按下方按鈕開啟 WhatsApp 並按「傳送」。";
       } catch (e) {
         waLink.href = `https://wa.me/${WHATSAPP_TARGET}?text=${encodeURIComponent(msg)}`;
         waLink.style.display = "block";
