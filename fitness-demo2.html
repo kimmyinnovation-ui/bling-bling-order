@@ -25,7 +25,29 @@
         repeating-linear-gradient(45deg, rgba(47, 93, 80, 0.045) 0px, rgba(47, 93, 80, 0.045) 1px, transparent 1px, transparent 14px),
         radial-gradient(circle at 85% 10%, rgba(192, 133, 82, 0.18) 0%, transparent 45%);
       color: var(--ink);
-      padding: 16px 12px 104px;
+      padding: 0 12px 104px;
+    }
+    .back-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      max-width: 580px;
+      margin: 0 auto 12px;
+      padding: 10px 14px;
+      background: rgba(33, 68, 58, 0.94);
+      backdrop-filter: blur(8px);
+      border-radius: 0 0 14px 14px;
+      box-shadow: 0 6px 16px rgba(33, 68, 58, 0.14);
+    }
+    .back-bar a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #fffdf9;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
     }
     .wrap {
       max-width: 580px; margin: 0 auto; background: var(--card); border-radius: 24px;
@@ -120,7 +142,10 @@
     .status:empty { display: none; }
     #waLink {
       display: none; margin-top: 12px; padding: 14px; border-radius: 999px;
-      background: #25d366; color: #fff; text-decoration: none; text-align: center; font-weight: 700;
+      background: linear-gradient(135deg, #2f5d50 0%, #21443a 100%);
+      border: 1px solid rgba(192, 133, 82, 0.55);
+      color: #fff; text-decoration: none; text-align: center; font-weight: 700;
+      box-shadow: 0 8px 18px rgba(33, 68, 58, 0.22);
     }
     .bar {
       position: fixed; left: 0; right: 0; bottom: 0;
@@ -134,6 +159,9 @@
   </style>
 </head>
 <body>
+  <div class="back-bar">
+    <a href="./shop-demo.html">← 返回方案頁</a>
+  </div>
   <div class="wrap">
     <div class="hero">
       <div class="hero-badge">✨ DEMO 示範版 · 新客首堂優惠</div>
@@ -196,82 +224,4 @@
       { id: "c3", cat: "體驗試堂", tag: "小班體驗", hot: false, duration: "60 分鐘", name: "舒展瑜伽 / 痛症紓緩小班", desc: "最多 6 人精緻小班，適合上班族放鬆肩頸", price: 220, origPrice: "HK$320", priceLabel: "HK$220" },
       { id: "c4", cat: "1對1 / 雙人", tag: "私教課程", hot: false, duration: "55 分鐘", name: "1對1 器械 Pilates 單堂", desc: "度身訂造訓練計劃，針對改善體態線條", price: 950, origPrice: "", priceLabel: "HK$950" },
       { id: "c5", cat: "1對1 / 雙人", tag: "👯 二人同行", hot: true, duration: "55 分鐘", name: "Duet 雙人器械 Pilates 體驗", desc: "2人總價（人均 $480），適合閨蜜／情侶一齊上", price: 960, origPrice: "HK$1,360", priceLabel: "HK$960" },
-      { id: "c6", cat: "1對1 / 雙人", tag: "私教課程", hot: false, duration: "60 分鐘", name: "1對1 私人健身教練單堂", desc: "增肌減脂／體能提升／重訓姿勢矯正", price: 850, origPrice: "", priceLabel: "HK$850" },
-      { id: "c7", cat: "套票優惠", tag: "最抵套票", hot: true, duration: "4 個月有效", name: "10 堂 1對1 私教套票", desc: "平均每堂只需 HK$780，靈活預約時段", price: 7800, origPrice: "HK$9,500", priceLabel: "HK$7,800" },
-      { id: "c8", cat: "套票優惠", tag: "小班靈活", hot: false, duration: "3 個月有效", name: "10 堂瑜伽 / 墊上 Pilates 套票", desc: "自由配搭唔同時段課程，輕鬆養成習慣", price: 1980, origPrice: "", priceLabel: "HK$1,980" }
-    ];
-    const CATS = ["全部", "體驗試堂", "1對1 / 雙人", "套票優惠"];
-    const SLOTS = ["09:30", "11:00", "13:00", "15:00", "18:30", "20:00"];
-    let activeCat = "全部", selectedSlot = SLOTS[0];
-    const cart = {};
-    const today = new Date().toISOString().split("T")[0];
-    document.getElementById("date").min = today;
-    document.getElementById("date").value = today;
-    function fmtHKD(n) { return `HK$${n.toLocaleString()}`; }
-    function renderCats() {
-      const el = document.getElementById("cats");
-      el.innerHTML = CATS.map(c => `<button class="cat ${c === activeCat ? "active" : ""}" data-cat="${c}">${c}</button>`).join("");
-      el.querySelectorAll(".cat").forEach(b => b.onclick = () => { activeCat = b.dataset.cat; renderCats(); renderList(); });
-    }
-    function renderList() {
-      const rows = PLANS.filter(p => activeCat === "全部" || p.cat === activeCat);
-      document.getElementById("list").innerHTML = rows.map(p => {
-        const q = cart[p.id] || 0;
-        return `<div class="item ${q > 0 ? "selected" : ""}"><div><div class="meta-row"><span class="tag ${p.hot ? "hot" : ""}">${p.tag}</span><span class="tag">${p.duration}</span></div><div class="item-title">${p.name}</div><div class="item-desc">${p.desc}</div><div class="price-row"><span class="price">${p.priceLabel}</span>${p.origPrice ? `<span class="orig">${p.origPrice}</span>` : ""}</div></div><div class="qty"><div class="qty-controls"><button type="button" onclick="chg('${p.id}',-1)">−</button><span>${q}</span><button type="button" onclick="chg('${p.id}',1)">+</button></div></div></div>`;
-      }).join("");
-    }
-    window.chg = function(id, d) { cart[id] = Math.max(0, (cart[id] || 0) + d); if (!cart[id]) delete cart[id]; renderList(); renderCart(); updateBar(); };
-    function getItemsText() {
-      const entries = Object.entries(cart);
-      if (!entries.length) return { text: "", total: 0, count: 0 };
-      let total = 0, count = 0;
-      const parts = entries.map(([id, q]) => { const p = PLANS.find(x => x.id === id); const sub = p.price * q; total += sub; count += q; return `${p.name} x${q} (${fmtHKD(sub)})`; });
-      return { text: `${parts.join("、")}（合計 ${fmtHKD(total)}）`, total, count };
-    }
-    function renderCart() {
-      const { text } = getItemsText();
-      document.getElementById("cartList").innerHTML = text ? `<div class="item selected" style="grid-template-columns:1fr"><div><div class="item-title">已選課程／套票</div><div class="item-desc" style="margin-top:6px;font-size:13.5px;color:#2f261f">${text}</div></div></div>` : `<p class="note">尚未選擇任何課程，請先到「1. 揀課程」挑選。</p>`;
-    }
-    function updateBar() {
-      const { total, count } = getItemsText();
-      document.getElementById("tabCount").textContent = count;
-      document.getElementById("barCount").textContent = count;
-      document.getElementById("barTotal").textContent = fmtHKD(total);
-    }
-    function renderSlots() {
-      const el = document.getElementById("slots");
-      el.innerHTML = SLOTS.map(s => `<button type="button" class="slot ${s === selectedSlot ? "active" : ""}" data-slot="${s}">${s}</button>`).join("");
-      el.querySelectorAll(".slot").forEach(b => b.onclick = () => { selectedSlot = b.dataset.slot; renderSlots(); });
-    }
-    function switchTab(name) {
-      document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab === name));
-      document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + name));
-      document.querySelector(".bar").style.display = name === "book" ? "none" : "block";
-    }
-    document.querySelectorAll(".tab").forEach(t => t.onclick = () => switchTab(t.dataset.tab));
-    document.getElementById("goBook").onclick = () => switchTab("book");
-    document.getElementById("submitBtn").onclick = async () => {
-      const nameEl = document.getElementById("name"), phoneEl = document.getElementById("phone"), levelEl = document.getElementById("level"), injuryEl = document.getElementById("injury"), dateEl = document.getElementById("date"), btn = document.getElementById("submitBtn"), status = document.getElementById("status"), waLink = document.getElementById("waLink");
-      const name = nameEl.value.trim(), phone = phoneEl.value.trim(), level = levelEl.value, injury = injuryEl.value.trim() || "無特別備註", date = dateEl.value;
-      const { text, count } = getItemsText();
-      if (!name || !phone || !date || !count) { status.textContent = "請先揀選最少 1 項課程，並填寫姓名、WhatsApp 與日期。"; return; }
-      const slotText = `${date} ${selectedSlot}`, fullService = `${text}｜程度：${level}｜備註：${injury}`;
-      const payload = { submittedAt: new Date().toISOString(), source: "fitness-demo1.html", name, phone, whatsapp: phone, gender: level, service: fullService, items: fullService, slot: slotText, datetime: slotText };
-      const msg = ["Flow & Core Studio 課程預約（示範版）：", `姓名：${name}`, `WhatsApp：${phone}`, `程度：${level}`, `備註：${injury}`, `項目：${text}`, `時段：${slotText}`].join("\n");
-      btn.disabled = true; btn.textContent = "傳送中..."; status.textContent = "正在記錄預約資料…";
-      try {
-        await fetch(WEBHOOK_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
-        waLink.href = `https://wa.me/${WHATSAPP_TARGET}?text=${encodeURIComponent(msg)}`; waLink.style.display = "block";
-        Object.keys(cart).forEach(k => delete cart[k]); renderList(); renderCart(); updateBar();
-        nameEl.value = ""; phoneEl.value = ""; injuryEl.value = ""; dateEl.value = today; selectedSlot = SLOTS[0]; renderSlots();
-        status.textContent = "預約資料已記錄！請按下方綠色 WhatsApp 按鈕並按「傳送」。";
-      } catch (e) {
-        waLink.href = `https://wa.me/${WHATSAPP_TARGET}?text=${encodeURIComponent(msg)}`; waLink.style.display = "block";
-        status.textContent = "傳送紀錄時遇到異常，仍可按下方 WhatsApp 按鈕聯絡。";
-      }
-      btn.disabled = false; btn.textContent = "立即鎖定首選時段";
-    };
-    renderCats(); renderList(); renderCart(); updateBar(); renderSlots();
-  </script>
-</body>
-</html>
+      { id: "c6", cat: "1對1 / 雙人", tag: "私教課程", hot: false, duration: "60 分鐘", name: "1對1 私人健身教練單堂", desc: "增肌減脂／體能提升／
