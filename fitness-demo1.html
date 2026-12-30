@@ -27,7 +27,29 @@
         radial-gradient(rgba(29, 78, 216, 0.14) 1px, transparent 1px);
       background-size: auto, auto, 20px 20px;
       color: var(--ink);
-      padding: 16px 12px 104px;
+      padding: 0 12px 104px;
+    }
+    .back-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      max-width: 580px;
+      margin: 0 auto 12px;
+      padding: 10px 14px;
+      background: rgba(22, 50, 79, 0.94);
+      backdrop-filter: blur(8px);
+      border-radius: 0 0 14px 14px;
+      box-shadow: 0 6px 16px rgba(22, 50, 79, 0.16);
+    }
+    .back-bar a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
     }
     .wrap {
       max-width: 580px;
@@ -149,7 +171,10 @@
     .status:empty { display: none; }
     #waLink {
       display: none; margin-top: 12px; padding: 14px; border-radius: 999px;
-      background: #25d366; color: #fff; text-decoration: none; text-align: center; font-weight: 700;
+      background: linear-gradient(135deg, #2b6cb0 0%, #16324f 100%);
+      border: 1px solid rgba(190, 227, 248, 0.55);
+      color: #fff; text-decoration: none; text-align: center; font-weight: 700;
+      box-shadow: 0 8px 18px rgba(22, 50, 79, 0.22);
     }
     .bar {
       position: fixed; left: 0; right: 0; bottom: 0;
@@ -163,6 +188,9 @@
   </style>
 </head>
 <body>
+  <div class="back-bar">
+    <a href="./shop-demo.html">← 返回方案頁</a>
+  </div>
   <div class="wrap">
     <div class="hero">
       <div class="hero-badge">✨ DEMO 示範版 · 新客首堂優惠</div>
@@ -289,11 +317,11 @@
       const msg = ["Flow & Core Studio 課程預約（示範版）：", `姓名：${name}`, `WhatsApp：${phone}`, `程度：${level}`, `備註：${injury}`, `項目：${text}`, `時段：${slotText}`].join("\n");
       btn.disabled = true; btn.textContent = "傳送中..."; status.textContent = "正在記錄預約資料…";
       try {
-        await fetch(WEBHOOK_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
+        await fetch(WEBHOOK_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
         waLink.href = `https://wa.me/${WHATSAPP_TARGET}?text=${encodeURIComponent(msg)}`; waLink.style.display = "block";
         Object.keys(cart).forEach(k => delete cart[k]); renderList(); renderCart(); updateBar();
         nameEl.value = ""; phoneEl.value = ""; injuryEl.value = ""; dateEl.value = today; selectedSlot = SLOTS[0]; renderSlots();
-        status.textContent = "預約資料已記錄！請按下方綠色 WhatsApp 按鈕並按「傳送」。";
+        status.textContent = "預約資料已記錄！請按下方按鈕開啟 WhatsApp 並按「傳送」。";
       } catch (e) {
         waLink.href = `https://wa.me/${WHATSAPP_TARGET}?text=${encodeURIComponent(msg)}`; waLink.style.display = "block";
         status.textContent = "傳送紀錄時遇到異常，仍可按下方 WhatsApp 按鈕聯絡。";
