@@ -20,7 +20,29 @@
       font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", sans-serif;
       background: var(--bg);
       color: var(--ink);
-      padding: 20px 14px 96px;
+      padding: 0 14px 96px;
+    }
+    .back-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      max-width: 680px;
+      margin: 0 auto 14px;
+      padding: 10px 14px;
+      background: rgba(16, 61, 52, 0.94);
+      backdrop-filter: blur(8px);
+      border-radius: 0 0 14px 14px;
+      box-shadow: 0 6px 16px rgba(16, 61, 52, 0.14);
+    }
+    .back-bar a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
     }
     .wrap {
       max-width: 680px;
@@ -106,15 +128,20 @@
       margin-top: 12px;
       padding: 13px;
       border-radius: 999px;
-      background: #25d366;
+      background: linear-gradient(135deg, #1b5e50 0%, #103d34 100%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       color: #fff;
       text-decoration: none;
       text-align: center;
       font-weight: 700;
+      box-shadow: 0 8px 18px rgba(16, 61, 52, 0.22);
     }
   </style>
 </head>
 <body>
+  <div class="back-bar">
+    <a href="./shop-demo.html">← 返回方案頁</a>
+  </div>
   <div class="wrap">
     <h1>健康檢查預約｜推廣計劃</h1>
     <p class="sub">餐牌式自選 · 日曆揀期 + 時段（參考價與項目以中心最新單張為準）</p>
@@ -346,6 +373,7 @@
         await fetch(WEBHOOK_URL, {
           method: "POST",
           mode: "no-cors",
+          keepalive: true,
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
         });
@@ -363,7 +391,7 @@
         selectedSlot = SLOTS[0];
         renderSlots();
 
-        status.textContent = "預約資料已記錄！請按下方綠色 WhatsApp 按鈕並按「傳送」。";
+        status.textContent = "預約資料已記錄！請按下方按鈕開啟 WhatsApp 並按「傳送」。";
       } catch (e) {
         waLink.href = `https://wa.me/${WHATSAPP_TARGET}?text=${encodeURIComponent(msg)}`;
         waLink.style.display = "block";
