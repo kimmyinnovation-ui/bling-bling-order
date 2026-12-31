@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MY beauty | 香港專業面部與肌膚管理中心</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang HK", "Microsoft JhengHei", sans-serif; }
+    .fade-in { animation: fadeIn 0.4s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .force-lower { text-transform: lowercase !important; }
+  </style>
+</head>
+<body class="bg-[#FAF7F5] text-[#2E2623]">
+
+  <header class="sticky top-0 z-40 bg-[#FAF7F5]/90 backdrop-blur border-b border-[#EAE1DA]">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="#" class="text-xl font-semibold tracking-[0.2em]">MY <span class="lowercase force-lower">beauty</span></a>
+      <nav class="hidden md:flex items-center gap-8 text-sm text-[#6D5E57]">
+        <a href="#services" class="hover:text-[#2E2623] transition">療程與價目</a>
+        <a href="#specialists" class="hover:text-[#2E2623] transition">美容師團隊</a>
+        <a href="#reviews" class="hover:text-[#2E2623] transition">顧客好評</a>
+      </nav>
+      <button onclick="openBooking()" class="bg-[#8C6558] text-white text-sm px-5 py-2.5 rounded-full hover:bg-[#735146] transition">
+        立即預約
+      </button>
+    </div>
+  </header>
+
+  <section class="relative overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 py-14 md:py-24 grid md:grid-cols-2 gap-10 items-center">
+      <div class="fade-in">
+        <p class="text-xs tracking-[0.25em] text-[#8C6558] mb-3">Hong Kong · <span class="lowercase force-lower">beauty</span> &amp; Skin Spa</p>
+        <h1 class="text-4xl md:text-5xl font-light leading-tight mb-5">
+          以溫和科技與手技<br /><span class="font-semibold">喚醒透亮健康肌底</span>
+        </h1>
+        <p class="text-[#6D5E57] leading-relaxed mb-8">
+          先做膚質檢測再定制療程，結合深層補水、屏障修護及輪廓緊緻管理，全程獨立房間，零硬銷體驗。
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <button onclick="openBooking()" class="bg-[#8C6558] text-white px-7 py-3.5 rounded-full text-sm font-medium hover:bg-[#735146] transition">
+            預約首次體驗
+          </button>
+          <a href="#services" class="border border-[#D3C2B8] text-[#2E2623] px-7 py-3.5 rounded-full text-sm font-medium hover:bg-white transition">
+            瀏覽療程價目
+          </a>
+        </div>
+      </div>
+      <div class="relative rounded-3xl overflow-hidden shadow-xl aspect-[4/5] bg-[#EAE1DA]">
+        <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1000&q=80" alt="美容院面部護理" class="w-full h-full object-cover" />
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="py-16 md:py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center mb-10">
+        <h2 class="text-3xl font-light mb-2">精選美容療程</h2>
+        <p class="text-sm text-[#8C6558]">明碼實價，單次體驗無須強制簽約</p>
+      </div>
+      <div class="flex justify-center gap-2 mb-10 flex-wrap" id="tabs">
+        <button onclick="filterServices('hydration', this)" class="tab-btn bg-[#8C6558] text-white px-5 py-2 rounded-full text-sm">補水修護</button>
+        <button onclick="filterServices('lifting', this)" class="tab-btn bg-[#F4ECE7] text-[#61524B] px-5 py-2 rounded-full text-sm">緊緻輪廓</button>
+        <button onclick="filterServices('clarity', this)" class="tab-btn bg-[#F4ECE7] text-[#61524B] px-5 py-2 rounded-full text-sm">淨肌亮白</button>
+      </div>
+      <div id="service-grid" class="grid md:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <section id="specialists" class="py-16 md:py-20">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-light mb-2">資深美容師團隊</h2>
+        <p class="text-sm text-[#8C6558]">持 CIDESCO / ITEC 國際專業資格</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-[#EFE7E1]">
+          <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=800&q=80" alt="首席皮膚管理師" class="w-full h-72 object-cover" />
+          <div class="p-6">
+            <h3 class="font-semibold text-lg">Grace Cheng</h3>
+            <p class="text-xs text-[#8C6558] mb-2">Lead Skin Therapist｜12 年經驗</p>
+            <p class="text-sm text-[#6D5E57]">專注敏感肌屏障重建、泛紅舒緩及微生態平衡護理。</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-[#EFE7E1]">
+          <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=800&q=80" alt="輪廓護理師" class="w-full h-72 object-cover" />
+          <div class="p-6">
+            <h3 class="font-semibold text-lg">Iris Poon</h3>
+            <p class="text-xs text-[#8C6558] mb-2">Contour Specialist｜9 年經驗</p>
+            <p class="text-sm text-[#6D5E57]">擅長面部筋膜按摩、淋巴引流及下顎線緊緻調理。</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-[#EFE7E1]">
+          <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=800&q=80" alt="亮肌護理師" class="w-full h-72 object-cover" />
+          <div class="p-6">
+            <h3 class="font-semibold text-lg">Natalie Koo</h3>
+            <p class="text-xs text-[#8C6558] mb-2">Brightening Therapist｜7 年經驗</p>
+            <p class="text-sm text-[#6D5E57]">精通溫和煥膚、毛孔淨化及均勻膚色亮白療程。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews" class="py-16 bg-[#F4ECE7]">
+    <div class="max-w-5xl mx-auto px-4 text-center">
+      <h2 class="text-3xl font-light mb-10">顧客真實評價</h2>
+      <div class="grid md:grid-cols-2 gap-6 text-left">
+        <div class="bg-white p-6 rounded-2xl shadow-sm">
+          <p class="text-amber-500 text-sm mb-2">★★★★★</p>
+          <p class="text-sm text-[#61524B] leading-relaxed mb-3">「做完深層補水之後換季脫皮完全改善，翌日上妝非常貼服，而且全程沒有推銷。」</p>
+          <p class="text-xs text-[#8C6558]">— 鄭小姐（尖沙咀分店）</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow-sm">
+          <p class="text-amber-500 text-sm mb-2">★★★★★</p>
+          <p class="text-sm text-[#61524B] leading-relaxed mb-3">「手勢很細緻，按完肩頸同面部線條都輕盈好多，環境安靜得可以一路瞓到尾。」</p>
+          <p class="text-xs text-[#8C6558]">— 吳小姐（銅鑼灣分店）</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-10 bg-[#2E2623] text-[#DFD5CE] text-sm">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between gap-4">
+      <div>
+        <p class="text-white font-semibold tracking-[0.2em] mb-1">MY <span class="lowercase force-lower">beauty</span></p>
+        <p class="text-xs text-[#B3A49B]">地址：九龍尖沙咀彌敦道 132 號 10 樓｜營業時間：11:00 - 20:30｜WhatsApp：9026 6168</p>
+      </div>
+      <p class="text-xs text-[#B3A49B]">© 2026 MY <span class="lowercase force-lower">beauty</span>. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 md:p-8 shadow-2xl fade-in">
+      <div class="flex justify-between items-center mb-5">
+        <h3 class="text-xl font-semibold">線上預約療程</h3>
+        <button onclick="closeBooking()" class="text-[#8C6558] hover:text-[#2E2623] text-2xl leading-none">&times;</button>
+      </div>
+      <form onsubmit="submitBooking(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs text-[#6D5E57] mb-1">選擇療程</label>
+          <select id="book-service" required class="w-full border border-[#DFD3CA] rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#8C6558]">
+            <option value="神經醯胺深層補水護理 ($580)">神經醯胺深層補水護理 ($580)</option>
+            <option value="微電流面部緊緻提升 ($780)">微電流面部緊緻提升 ($780)</option>
+            <option value="溫和酵素淨肌亮白療程 ($680)">溫和酵素淨肌亮白療程 ($680)</option>
+            <option value="敏感肌屏障修護體驗 ($480)">敏感肌屏障修護體驗 ($480)</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-[#6D5E57] mb-1">預約日期</label>
+            <input type="date" id="book-date" required class="w-full border border-[#DFD3CA] rounded-xl px-3.5 py-2.5 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-[#6D5E57] mb-1">時段</label>
+            <select id="book-time" class="w-full border border-[#DFD3CA] rounded-xl px-3.5 py-2.5 text-sm">
+              <option>11:30</option><option>14:00</option><option>16:30</option><option>18:30</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs text-[#6D5E57] mb-1">你的稱呼</label>
+          <input type="text" id="book-name" placeholder="例如：陳小姐" required class="w-full border border-[#DFD3CA] rounded-xl px-3.5 py-2.5 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs text-[#6D5E57] mb-1">聯絡電話 / WhatsApp</label>
+          <input type="tel" id="book-phone" placeholder="例如：9026 6168" required class="w-full border border-[#DFD3CA] rounded-xl px-3.5 py-2.5 text-sm" />
+        </div>
+        <button type="submit" class="w-full bg-[#8C6558] text-white py-3 rounded-full text-sm font-medium hover:bg-[#735146] transition">
+          確認並以 WhatsApp 傳送預約
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const services = [
+      { cat: 'hydration', title: '神經醯胺深層補水護理', price: '$580', time: '75 分鐘', desc: '導入高純度保濕精華與舒緩面膜，即時緩解乾燥緊繃。', img: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80' },
+      { cat: 'hydration', title: '敏感肌屏障修護體驗', price: '$480', time: '60 分鐘', desc: '針對泛紅與脆弱肌底，溫和鎮靜並強化鎖水力。', img: 'https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=800&q=80' },
+      { cat: 'lifting', title: '微電流面部緊緻提升', price: '$780', time: '80 分鐘', desc: '刺激面部肌肉與膠原活化，改善鬆弛與輪廓線。', img: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80' },
+      { cat: 'clarity', title: '溫和酵素淨肌亮白療程', price: '$680', time: '75 分鐘', desc: '清理多餘角質與暗沉，重現通透均勻好氣色。', img: 'https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=800&q=80' }
+    ];
+
+    function renderServices(cat) {
+      const grid = document.getElementById('service-grid');
+      grid.innerHTML = services.filter(s => s.cat === cat).map(s => `
+        <div class="bg-[#FAF7F5] rounded-2xl overflow-hidden border border-[#EFE7E1] hover:shadow-md transition fade-in">
+          <img src="${s.img}" alt="${s.title}" class="w-full h-48 object-cover" />
+          <div class="p-5">
+            <div class="flex justify-between items-start mb-2">
+              <h3 class="font-semibold">${s.title}</h3>
+              <span class="font-semibold text-[#8C6558]">${s.price}</span>
+            </div>
+            <p class="text-xs text-[#8C6558] mb-2">需時約 ${s.time}</p>
+            <p class="text-sm text-[#6D5E57] mb-4">${s.desc}</p>
+            <button onclick="openBooking('${s.title} (${s.price})')" class="w-full border border-[#8C6558] text-[#8C6558] py-2 rounded-full text-xs font-medium hover:bg-[#8C6558] hover:text-white transition">預約此療程</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterServices(cat, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.remove('bg-[#8C6558]', 'text-white');
+        b.classList.add('bg-[#F4ECE7]', 'text-[#61524B]');
+      });
+      btn.classList.remove('bg-[#F4ECE7]', 'text-[#61524B]');
+      btn.classList.add('bg-[#8C6558]', 'text-white');
+      renderServices(cat);
+    }
+
+    function openBooking(serviceName) {
+      if (serviceName) document.getElementById('book-service').value = serviceName;
+      document.getElementById('booking-modal').classList.remove('hidden');
+      document.getElementById('booking-modal').classList.add('flex');
+    }
+
+    function closeBooking() {
+      document.getElementById('booking-modal').classList.add('hidden');
+      document.getElementById('booking-modal').classList.remove('flex');
+    }
+
+    function submitBooking(e) {
+      e.preventDefault();
+      const s = document.getElementById('book-service').value;
+      const d = document.getElementById('book-date').value;
+      const t = document.getElementById('book-time').value;
+      const n = document.getElementById('book-name').value;
+      const p = document.getElementById('book-phone').value;
+      const msg = encodeURIComponent(`你好！我想預約 MY beauty：\n療程：${s}\n日期：${d} ${t}\n稱呼：${n}\n電話：${p}`);
+      window.open(`https://wa.me/85290266168?text=${msg}`, '_blank');
+      closeBooking();
+    }
+
+    renderServices('hydration');
+  </script>
+</body>
+</html>
