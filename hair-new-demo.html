@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ATELIER HAIR | 香港專業髮型造型沙龍</title>
+  <title>ATELIER hair | 香港專業髮型造型沙龍</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     html { scroll-behavior: smooth; }
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang HK", "Microsoft JhengHei", sans-serif; }
     .fade-in { animation: fadeIn 0.4s ease-out; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .force-lower { text-transform: lowercase !important; }
   </style>
 </head>
 <body class="bg-[#FAF8F5] text-[#2C2520]">
 
-  <!-- Navbar -->
   <header class="sticky top-0 z-40 bg-[#FAF8F5]/90 backdrop-blur border-b border-[#E8E1D9]">
     <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
-      <a href="#" class="text-xl font-semibold tracking-[0.2em]">ATELIER HAIR</a>
+      <a href="#" class="text-xl font-semibold tracking-[0.2em]">ATELIER <span class="lowercase force-lower">hair</span></a>
       <nav class="hidden md:flex items-center gap-8 text-sm text-[#6B5E53]">
         <a href="#services" class="hover:text-[#2C2520] transition">價目與服務</a>
         <a href="#stylists" class="hover:text-[#2C2520] transition">髮型師團隊</a>
@@ -29,11 +29,10 @@
     </div>
   </header>
 
-  <!-- Hero -->
   <section class="relative overflow-hidden">
     <div class="max-w-6xl mx-auto px-4 py-14 md:py-24 grid md:grid-cols-2 gap-10 items-center">
       <div class="fade-in">
-        <p class="text-xs tracking-[0.25em] uppercase text-[#8C7A6B] mb-3">Hong Kong · Hair Salon</p>
+        <p class="text-xs tracking-[0.25em] text-[#8C7A6B] mb-3">Hong Kong · <span class="lowercase force-lower">hair</span> Salon</p>
         <h1 class="text-4xl md:text-5xl font-light leading-tight mb-5">
           為你的髮質與輪廓<br /><span class="font-semibold">定制專屬高級感</span>
         </h1>
@@ -55,7 +54,6 @@
     </div>
   </section>
 
-  <!-- Services -->
   <section id="services" class="py-16 md:py-20 bg-white">
     <div class="max-w-6xl mx-auto px-4">
       <div class="text-center mb-10">
@@ -71,7 +69,6 @@
     </div>
   </section>
 
-  <!-- Stylists -->
   <section id="stylists" class="py-16 md:py-20">
     <div class="max-w-6xl mx-auto px-4">
       <div class="text-center mb-12">
@@ -99,7 +96,7 @@
           <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80" alt="頭皮護理師" class="w-full h-72 object-cover" />
           <div class="p-6">
             <h3 class="font-semibold text-lg">Chloe Wong</h3>
-            <p class="text-xs text-[#8C7A6B] mb-2">Scalp & Perm Specialist｜8 年經驗</p>
+            <p class="text-xs text-[#8C7A6B] mb-2">Scalp &amp; Perm Specialist｜8 年經驗</p>
             <p class="text-sm text-[#6B5E53]">精通韓系水波紋電髮與深層毛囊舒緩再生護理。</p>
           </div>
         </div>
@@ -107,7 +104,6 @@
     </div>
   </section>
 
-  <!-- Reviews -->
   <section id="reviews" class="py-16 bg-[#F2ECE4]">
     <div class="max-w-5xl mx-auto px-4 text-center">
       <h2 class="text-3xl font-light mb-10">顧客真實評價</h2>
@@ -126,18 +122,16 @@
     </div>
   </section>
 
-  <!-- Footer -->
   <footer class="py-10 bg-[#2C2520] text-[#D8CFC5] text-sm">
     <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between gap-4">
       <div>
-        <p class="text-white font-semibold tracking-[0.2em] mb-1">ATELIER HAIR</p>
+        <p class="text-white font-semibold tracking-[0.2em] mb-1">ATELIER <span class="lowercase force-lower">hair</span></p>
         <p class="text-xs text-[#A89B8E]">地址：九龍尖沙咀海防道 88 號 12 樓全層｜營業時間：11:00 - 20:30｜WhatsApp：9026 6168</p>
       </div>
-      <p class="text-xs text-[#A89B8E]">© 2026 ATELIER HAIR. All rights reserved.</p>
+      <p class="text-xs text-[#A89B8E]">© 2026 ATELIER <span class="lowercase force-lower">hair</span>. All rights reserved.</p>
     </div>
   </footer>
 
-  <!-- Booking Modal -->
   <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 md:p-8 shadow-2xl fade-in">
       <div class="flex justify-between items-center mb-5">
@@ -172,7 +166,7 @@
         </div>
         <div>
           <label class="block text-xs text-[#6B5E53] mb-1">聯絡電話 / WhatsApp</label>
-          <input type="tel" id="book-phone" placeholder="例如：9123 4567" required class="w-full border border-[#DDD4C8] rounded-xl px-3.5 py-2.5 text-sm" />
+          <input type="tel" id="book-phone" placeholder="例如：9026 6168" required class="w-full border border-[#DDD4C8] rounded-xl px-3.5 py-2.5 text-sm" />
         </div>
         <button type="submit" class="w-full bg-[#2C2520] text-white py-3 rounded-full text-sm font-medium hover:bg-[#4A3E36] transition">
           確認並以 WhatsApp 傳送預約
@@ -237,7 +231,7 @@
       const t = document.getElementById('book-time').value;
       const n = document.getElementById('book-name').value;
       const p = document.getElementById('book-phone').value;
-      const msg = encodeURIComponent(`你好！我想預約 ATELIER HAIR：\n服務：${s}\n日期：${d} ${t}\n稱呼：${n}\n電話：${p}`);
+      const msg = encodeURIComponent(`你好！我想預約 ATELIER hair：\n服務：${s}\n日期：${d} ${t}\n稱呼：${n}\n電話：${p}`);
       window.open(`https://wa.me/85290266168?text=${msg}`, '_blank');
       closeBooking();
     }
