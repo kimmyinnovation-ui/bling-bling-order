@@ -3,17 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>方案目錄與行業示範｜Shop New Demo</title>
+  <title>行業預約與落單方案｜Studio Directory</title>
   <style>
     :root {
-      --bg: #f5f3ef;
+      --bg: #f4f2ee;
       --surface: #ffffff;
-      --ink: #181c1b;
-      --muted: #616865;
+      --ink: #161b19;
+      --muted: #5f6763;
       --line: #e4e0d8;
-      --accent: #1f2e2b;
+      --accent: #1d322c;
+      --gold: #d8b989;
+      --gold-soft: rgba(216, 185, 137, 0.16);
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", sans-serif;
@@ -22,72 +25,298 @@
       line-height: 1.5;
       padding-bottom: 72px;
     }
+
+    /* 頂部固定導覽 */
     header {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(245, 243, 239, 0.94);
+      z-index: 30;
+      background: rgba(244, 242, 238, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
     }
     .nav-in {
-      max-width: 980px;
+      max-width: 1020px;
       margin: 0 auto;
-      padding: 13px 16px;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
     }
     .brand {
-      font-weight: 700;
+      font-weight: 800;
       font-size: 15px;
       color: var(--ink);
       text-decoration: none;
       letter-spacing: 0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px rgba(29, 50, 44, 0.14);
     }
     .nav-cta {
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 12.5px;
+      font-weight: 700;
       color: #fff;
       background: var(--accent);
       text-decoration: none;
-      padding: 8px 15px;
+      padding: 7px 15px;
       border-radius: 999px;
       white-space: nowrap;
     }
+
     main {
-      max-width: 980px;
+      max-width: 1020px;
       margin: 0 auto;
-      padding: 20px 16px 0;
+      padding: 16px 14px 0;
     }
+
+    /* Hero 門面（含浮動預覽小卡） */
     .hero {
-      background: linear-gradient(145deg, #ffffff 0%, #f1efe9 100%);
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      padding: 24px 20px;
-      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(145deg, #0f1816 0%, #1a2e29 52%, #28453d 100%);
+      color: #ffffff;
+      border-radius: 26px;
+      padding: 26px 20px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 20px 44px rgba(15, 24, 22, 0.24);
     }
-    .eyebrow {
-      font-size: 11px;
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(216, 185, 137, 0.26) 0%, transparent 70%);
+      top: -110px;
+      right: -70px;
+      pointer-events: none;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(96, 178, 158, 0.22) 0%, transparent 70%);
+      bottom: -95px;
+      left: -60px;
+      pointer-events: none;
+    }
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+    @media (min-width: 780px) {
+      .hero {
+        padding: 38px 34px;
+      }
+      .hero-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 32px;
+      }
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.11);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #f4e6cc;
+      font-size: 11.5px;
       font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 6px;
+      letter-spacing: 0.04em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
     }
     h1 {
-      margin: 0 0 8px;
-      font-size: clamp(24px, 6vw, 34px);
-      font-weight: 700;
+      margin: 0 0 10px;
+      font-size: clamp(25px, 6.2vw, 38px);
+      font-weight: 800;
       letter-spacing: -0.02em;
-      line-height: 1.2;
+      line-height: 1.18;
+    }
+    h1 span {
+      color: var(--gold);
     }
     .hero p {
-      margin: 0;
-      max-width: 540px;
-      color: var(--muted);
+      margin: 0 0 18px;
+      max-width: 500px;
+      color: rgba(255, 255, 255, 0.82);
       font-size: 14px;
+      line-height: 1.55;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #e5cba0 0%, #c6a267 100%);
+      color: #161c1a;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 11px 18px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      color: #fff;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 11px 18px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* 模擬浮動預約預覽小卡 */
+    .mockup-wrap {
+      position: relative;
+      padding-bottom: 10px;
+    }
+    .mockup-card {
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--ink);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 22px 46px rgba(0, 0, 0, 0.34);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+    .mockup-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #ece9e3;
+      margin-bottom: 12px;
+    }
+    .mockup-store {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .mockup-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #9d4565 0%, #df8ea9 100%);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .mockup-store strong {
+      display: block;
+      font-size: 13.5px;
+      line-height: 1.25;
+    }
+    .mockup-store span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .mockup-ok {
+      background: #e9f4ef;
+      color: #1c6b4d;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .mockup-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      margin-bottom: 10px;
+    }
+    .mockup-row span { color: var(--muted); }
+    .mockup-row strong { color: var(--ink); font-weight: 700; }
+    .mockup-slots {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .m-slot {
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 4px;
+      border-radius: 9px;
+      border: 1px solid #e4e0d8;
+      color: var(--muted);
+      background: #f8f7f4;
+    }
+    .m-slot.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .mockup-toast {
+      background: #f4f2ee;
+      border-radius: 12px;
+      padding: 9px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .mockup-float {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    /* 分類列（手機單行橫向滑動） */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .section-head span {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
     }
     .filters {
       display: flex;
@@ -96,8 +325,8 @@
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
       gap: 8px;
-      padding-bottom: 4px;
-      margin-bottom: 16px;
+      padding: 2px 0 8px;
+      margin-bottom: 12px;
     }
     .filters::-webkit-scrollbar { display: none; }
     .filter-btn {
@@ -106,7 +335,7 @@
       background: var(--surface);
       color: var(--muted);
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       padding: 8px 15px;
       border-radius: 999px;
       cursor: pointer;
@@ -116,6 +345,8 @@
       border-color: var(--accent);
       color: #fff;
     }
+
+    /* 行業示範卡片 */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -128,7 +359,12 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 4px 16px rgba(24, 28, 27, 0.04);
+      box-shadow: 0 6px 20px rgba(22, 27, 25, 0.045);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(22, 27, 25, 0.08);
     }
     .card-banner {
       height: 76px;
@@ -137,7 +373,6 @@
       align-items: flex-end;
       justify-content: space-between;
       color: #fff;
-      position: relative;
     }
     .theme-beauty { background: linear-gradient(135deg, #8c4a63 0%, #c47a96 100%); }
     .theme-health { background: linear-gradient(135deg, #1b5e50 0%, #3d8b7b 100%); }
@@ -159,7 +394,7 @@
     }
     .banner-sub {
       font-size: 11.5px;
-      opacity: 0.92;
+      opacity: 0.94;
       font-weight: 600;
     }
     .card-body {
@@ -170,7 +405,7 @@
       justify-content: space-between;
       gap: 14px;
     }
-    .card h2 {
+    .card h3 {
       margin: 0 0 5px;
       font-size: 17px;
       font-weight: 700;
@@ -189,17 +424,21 @@
       padding-top: 12px;
       border-top: 1px solid var(--line);
     }
-    .price {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--muted);
+    .feature-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent);
+      background: #edf1ef;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
     .link-btn {
       font-size: 13px;
       font-weight: 700;
       color: var(--ink);
       text-decoration: none;
-      background: #f5f3ef;
+      background: #f4f2ee;
       border: 1px solid var(--line);
       padding: 8px 14px;
       border-radius: 999px;
@@ -210,11 +449,13 @@
       border-color: var(--accent);
       color: #fff;
     }
+
+    /* 底部查詢卡 */
     .inquiry {
-      margin-top: 24px;
+      margin-top: 26px;
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 20px;
       display: flex;
       flex-wrap: wrap;
@@ -230,7 +471,7 @@
       text-decoration: none;
       font-size: 13.5px;
       font-weight: 700;
-      padding: 11px 18px;
+      padding: 11px 20px;
       border-radius: 999px;
       white-space: nowrap;
     }
@@ -239,17 +480,69 @@
 <body>
   <header>
     <div class="nav-in">
-      <a class="brand" href="./shop-new-demo.html">Studio Directory</a>
+      <a class="brand" href="./shop-new-demo.html">
+        <span class="brand-dot"></span>
+        Studio Directory
+      </a>
       <a class="nav-cta" href="#inquiry">查詢方案</a>
     </div>
   </header>
 
   <main>
     <section class="hero">
-      <div class="eyebrow">Booking &amp; Ordering Demos</div>
-      <h1>行業預約與落單方案</h1>
-      <p>點入各行各業示範頁測試流程，每頁頂部都可直接返回目錄。</p>
+      <div class="hero-grid">
+        <div>
+          <div class="hero-badge">✨ 2026 精選互動示範目錄</div>
+          <h1>專為預約與落單設計的<br /><span>行業示範方案</span></h1>
+          <p>唔使再來回等回覆。直接喺手機試玩 8 款唔同行業版型，由揀服務、選時段到 WhatsApp 確認一次搞掂。</p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#demos">立即瀏覽示範 ↓</a>
+            <a
+              class="btn-ghost"
+              href="https://wa.me/85290266168?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E6%9F%A5%E8%A9%A2%E9%A0%90%E7%B4%84%E8%90%BD%E5%96%AE%E6%96%B9%E6%A1%88%E3%80%82"
+              target="_blank"
+              rel="noopener"
+            >
+              WhatsApp 查詢
+            </a>
+          </div>
+        </div>
+
+        <div class="mockup-wrap" aria-label="系統預約畫面預覽">
+          <div class="mockup-card">
+            <div class="mockup-top">
+              <div class="mockup-store">
+                <div class="mockup-avatar">G</div>
+                <div>
+                  <strong>Glaze &amp; Rose Nail Studio</strong>
+                  <span>自助預約系統 · 即時示範</span>
+                </div>
+              </div>
+              <span class="mockup-ok">✓ 已鎖定</span>
+            </div>
+            <div class="mockup-row">
+              <span>已選項目</span>
+              <strong>貓眼 Gel 甲＋卸甲</strong>
+            </div>
+            <div class="mockup-slots">
+              <div class="m-slot">12:00</div>
+              <div class="m-slot active">14:00</div>
+              <div class="m-slot">16:30</div>
+            </div>
+            <div class="mockup-toast">
+              <span>自動寫入 Sheets 紀錄</span>
+              <span>WhatsApp →</span>
+            </div>
+          </div>
+          <div class="mockup-float">⚡ 實機 10 秒完成預約，每頁頂部一鍵返回</div>
+        </div>
+      </div>
     </section>
+
+    <div class="section-head" id="demos">
+      <h2>揀選行業版型</h2>
+      <span id="countLabel">共 8 款示範</span>
+    </div>
 
     <div class="filters" role="tablist" aria-label="行業分類">
       <button class="filter-btn active" data-cat="all" type="button">全部</button>
@@ -283,6 +576,7 @@
         theme: "theme-beauty",
         catLabel: "美容",
         sub: "預約流程",
+        feature: "含時段鎖定",
         title: "美容院預約示範",
         desc: "療程分類、時段選擇與自助預約表單。",
         href: "./beauty-demo.html"
@@ -292,6 +586,7 @@
         theme: "theme-health",
         catLabel: "健康",
         sub: "計劃選單",
+        feature: "自動計合計",
         title: "健康檢查計劃選單",
         desc: "多項套餐自選、合計計算與時段登記。",
         href: "./checkup-only.html"
@@ -301,6 +596,7 @@
         theme: "theme-hair",
         catLabel: "髮型",
         sub: "沙龍預約",
+        feature: "附髮質備註",
         title: "Atelier Hair Lounge",
         desc: "剪髮染髮與頭皮護理，附髮質備註。",
         href: "./hair-demo.html"
@@ -310,6 +606,7 @@
         theme: "theme-nail",
         catLabel: "美甲",
         sub: "美甲預約",
+        feature: "卸甲加購",
         title: "Glaze & Rose Nail Studio",
         desc: "Gel 甲款式、卸甲加購與參考圖確認。",
         href: "./nail-demo.html"
@@ -319,6 +616,7 @@
         theme: "theme-petg",
         catLabel: "寵物美容",
         sub: "美容預約",
+        feature: "個性備註欄",
         title: "PawSpa 萌寵美容館",
         desc: "洗澡修剪、碳酸泉加購及毛孩個性備註。",
         href: "./pet-grooming-demo.html"
@@ -328,6 +626,7 @@
         theme: "theme-pets",
         catLabel: "寵物選物",
         sub: "選物落單",
+        feature: "含購物車",
         title: "PawPick 萌寵選物",
         desc: "三步購物車落單、自取／配送與時段。",
         href: "./pet-shop-demo.html"
@@ -337,6 +636,7 @@
         theme: "theme-fit1",
         catLabel: "運動",
         sub: "暖綠版",
+        feature: "套票＋私教",
         title: "Flow & Core Studio",
         desc: "Pilates、瑜伽與私教套票預約版型。",
         href: "./fitness-demo.html"
@@ -346,6 +646,7 @@
         theme: "theme-fit2",
         catLabel: "運動",
         sub: "幾何版",
+        feature: "幾何藍配色",
         title: "Flow & Core Studio（幾何）",
         desc: "同一預約流程，換用清雅藍系視覺。",
         href: "./fitness-demo1.html"
@@ -353,10 +654,12 @@
     ];
 
     const grid = document.getElementById("demoGrid");
+    const countLabel = document.getElementById("countLabel");
     const buttons = document.querySelectorAll(".filter-btn");
 
     function render(cat) {
       const list = cat === "all" ? DEMOS : DEMOS.filter(d => d.cat === cat);
+      countLabel.textContent = `共 ${list.length} 款示範`;
       grid.innerHTML = list.map(d => `
         <article class="card">
           <div class="card-banner ${d.theme}">
@@ -365,11 +668,11 @@
           </div>
           <div class="card-body">
             <div>
-              <h2>${d.title}</h2>
+              <h3>${d.title}</h3>
               <p>${d.desc}</p>
             </div>
             <div class="card-foot">
-              <span class="price">互動示範</span>
+              <span class="feature-pill">${d.feature}</span>
               <a class="link-btn" href="${d.href}">開啟預覽 →</a>
             </div>
           </div>
