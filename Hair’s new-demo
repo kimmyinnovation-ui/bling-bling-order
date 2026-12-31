@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATELIER HAIR | 香港專業髮型造型沙龍</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang HK", "Microsoft JhengHei", sans-serif; }
+    .fade-in { animation: fadeIn 0.4s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="bg-[#FAF8F5] text-[#2C2520]">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 bg-[#FAF8F5]/90 backdrop-blur border-b border-[#E8E1D9]">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="#" class="text-xl font-semibold tracking-[0.2em]">ATELIER HAIR</a>
+      <nav class="hidden md:flex items-center gap-8 text-sm text-[#6B5E53]">
+        <a href="#services" class="hover:text-[#2C2520] transition">價目與服務</a>
+        <a href="#stylists" class="hover:text-[#2C2520] transition">髮型師團隊</a>
+        <a href="#reviews" class="hover:text-[#2C2520] transition">顧客好評</a>
+      </nav>
+      <button onclick="openBooking()" class="bg-[#2C2520] text-white text-sm px-5 py-2.5 rounded-full hover:bg-[#4A3E36] transition">
+        立即預約
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 py-14 md:py-24 grid md:grid-cols-2 gap-10 items-center">
+      <div class="fade-in">
+        <p class="text-xs tracking-[0.25em] uppercase text-[#8C7A6B] mb-3">Hong Kong · Hair Salon</p>
+        <h1 class="text-4xl md:text-5xl font-light leading-tight mb-5">
+          為你的髮質與輪廓<br /><span class="font-semibold">定制專屬高級感</span>
+        </h1>
+        <p class="text-[#6B5E53] leading-relaxed mb-8">
+          嚴選日系低敏染燙藥水與頭皮護理療程，由資深髮型師一對一診斷，打造自然好打理的質感髮型。
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <button onclick="openBooking()" class="bg-[#2C2520] text-white px-7 py-3.5 rounded-full text-sm font-medium hover:bg-[#4A3E36] transition">
+            預約首次體驗
+          </button>
+          <a href="#services" class="border border-[#C9BFAF] text-[#2C2520] px-7 py-3.5 rounded-full text-sm font-medium hover:bg-white transition">
+            瀏覽服務價目
+          </a>
+        </div>
+      </div>
+      <div class="relative rounded-3xl overflow-hidden shadow-xl aspect-[4/5] bg-[#E8E1D9]">
+        <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=80" alt="髮型屋造型服務" class="w-full h-full object-cover" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="py-16 md:py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center mb-10">
+        <h2 class="text-3xl font-light mb-2">精選服務項目</h2>
+        <p class="text-sm text-[#8C7A6B]">明碼實價，不含任何隱藏收費</p>
+      </div>
+      <div class="flex justify-center gap-2 mb-10 flex-wrap" id="tabs">
+        <button onclick="filterServices('cut', this)" class="tab-btn bg-[#2C2520] text-white px-5 py-2 rounded-full text-sm">剪髮造型</button>
+        <button onclick="filterServices('color', this)" class="tab-btn bg-[#F2ECE4] text-[#5C5047] px-5 py-2 rounded-full text-sm">染髮 / 挑染</button>
+        <button onclick="filterServices('treatment', this)" class="tab-btn bg-[#F2ECE4] text-[#5C5047] px-5 py-2 rounded-full text-sm">電髮與護理</button>
+      </div>
+      <div id="service-grid" class="grid md:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- Stylists -->
+  <section id="stylists" class="py-16 md:py-20">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-light mb-2">專業髮型師團隊</h2>
+        <p class="text-sm text-[#8C7A6B]">平均超過 10 年沙龍實戰經驗</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-[#EFE9E1]">
+          <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=800&q=80" alt="總監髮型師" class="w-full h-72 object-cover" />
+          <div class="p-6">
+            <h3 class="font-semibold text-lg">Kenji Lau</h3>
+            <p class="text-xs text-[#8C7A6B] mb-2">Creative Director｜14 年經驗</p>
+            <p class="text-sm text-[#6B5E53]">擅長日系空氣感剪裁、修飾臉型層次及柔和霧感髮色。</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-[#EFE9E1]">
+          <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=800&q=80" alt="資深染髮師" class="w-full h-72 object-cover" />
+          <div class="p-6">
+            <h3 class="font-semibold text-lg">Miki Chan</h3>
+            <p class="text-xs text-[#8C7A6B] mb-2">Senior Colorist｜9 年經驗</p>
+            <p class="text-sm text-[#6B5E53]">專注低受損手刷染、巴黎畫染及顯白自然啡調。</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-[#EFE9E1]">
+          <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80" alt="頭皮護理師" class="w-full h-72 object-cover" />
+          <div class="p-6">
+            <h3 class="font-semibold text-lg">Chloe Wong</h3>
+            <p class="text-xs text-[#8C7A6B] mb-2">Scalp & Perm Specialist｜8 年經驗</p>
+            <p class="text-sm text-[#6B5E53]">精通韓系水波紋電髮與深層毛囊舒緩再生護理。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section id="reviews" class="py-16 bg-[#F2ECE4]">
+    <div class="max-w-5xl mx-auto px-4 text-center">
+      <h2 class="text-3xl font-light mb-10">顧客真實評價</h2>
+      <div class="grid md:grid-cols-2 gap-6 text-left">
+        <div class="bg-white p-6 rounded-2xl shadow-sm">
+          <p class="text-amber-500 text-sm mb-2">★★★★★</p>
+          <p class="text-sm text-[#5C5047] leading-relaxed mb-3">「第一次來就完全被圈粉！Kenji 剪完之後回家自己吹乾就已經很有層次，完全不用特別抓造型。」</p>
+          <p class="text-xs text-[#8C7A6B]">— 陳小姐（尖沙咀分店）</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow-sm">
+          <p class="text-amber-500 text-sm mb-2">★★★★★</p>
+          <p class="text-sm text-[#5C5047] leading-relaxed mb-3">「染完頭髮完全不乾澀，光澤感維持了兩個月，環境也很安靜舒服，絕對會再回訪。」</p>
+          <p class="text-xs text-[#8C7A6B]">— 李小姐（中環分店）</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-10 bg-[#2C2520] text-[#D8CFC5] text-sm">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between gap-4">
+      <div>
+        <p class="text-white font-semibold tracking-[0.2em] mb-1">ATELIER HAIR</p>
+        <p class="text-xs text-[#A89B8E]">地址：九龍尖沙咀海防道 88 號 12 樓全層｜營業時間：11:00 - 20:30</p>
+      </div>
+      <p class="text-xs text-[#A89B8E]">© 2026 ATELIER HAIR. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Booking Modal -->
+  <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 md:p-8 shadow-2xl fade-in">
+      <div class="flex justify-between items-center mb-5">
+        <h3 class="text-xl font-semibold">線上預約服務</h3>
+        <button onclick="closeBooking()" class="text-[#8C7A6B] hover:text-[#2C2520] text-2xl leading-none">&times;</button>
+      </div>
+      <form onsubmit="submitBooking(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs text-[#6B5E53] mb-1">選擇服務</label>
+          <select id="book-service" required class="w-full border border-[#DDD4C8] rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#2C2520]">
+            <option value="質感洗剪吹造型 ($380)">質感洗剪吹造型 ($380)</option>
+            <option value="日系低敏全頭染髮 ($880)">日系低敏全頭染髮 ($880)</option>
+            <option value="巴黎畫染 / 手刷挑染 ($1,480)">巴黎畫染 / 手刷挑染 ($1,480)</option>
+            <option value="京喚羽深層護髮 ($680)">京喚羽深層護髮 ($680)</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-[#6B5E53] mb-1">預約日期</label>
+            <input type="date" id="book-date" required class="w-full border border-[#DDD4C8] rounded-xl px-3.5 py-2.5 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-[#6B5E53] mb-1">時段</label>
+            <select id="book-time" class="w-full border border-[#DDD4C8] rounded-xl px-3.5 py-2.5 text-sm">
+              <option>11:30</option><option>14:00</option><option>16:30</option><option>18:30</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs text-[#6B5E53] mb-1">你的稱呼</label>
+          <input type="text" id="book-name" placeholder="例如：陳小姐" required class="w-full border border-[#DDD4C8] rounded-xl px-3.5 py-2.5 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs text-[#6B5E53] mb-1">聯絡電話 / WhatsApp</label>
+          <input type="tel" id="book-phone" placeholder="例如：9123 4567" required class="w-full border border-[#DDD4C8] rounded-xl px-3.5 py-2.5 text-sm" />
+        </div>
+        <button type="submit" class="w-full bg-[#2C2520] text-white py-3 rounded-full text-sm font-medium hover:bg-[#4A3E36] transition">
+          確認並以 WhatsApp 傳送預約
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const services = [
+      { cat: 'cut', title: '質感洗剪吹造型', price: '$380', time: '60 分鐘', desc: '包含頭皮診斷、舒緩洗髮、專屬層次剪裁及造型。', img: 'https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=800&q=80' },
+      { cat: 'cut', title: '總監專屬設計剪裁', price: '$580', time: '75 分鐘', desc: '由總監親自操刀，針對頭型與髮流度身訂造。', img: 'https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=800&q=80' },
+      { cat: 'color', title: '日系低敏全頭染髮', price: '$880', time: '120 分鐘', desc: '採用 Milbon 低氨染膏，顏色柔和不傷頭皮。', img: 'https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?auto=format&fit=crop&w=800&q=80' },
+      { cat: 'color', title: '巴黎畫染 / 手刷挑染', price: '$1,480', time: '180 分鐘', desc: '自然漸層光影效果，長出新髮也不顯布丁頭。', img: 'https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=800&q=80' },
+      { cat: 'treatment', title: '韓系水波紋 / 數碼電髮', price: '$1,180', time: '150 分鐘', desc: '彈性自然捲度，包含電前蛋白修護打底。', img: 'https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=800&q=80' },
+      { cat: 'treatment', title: '京喚羽深層結構護髮', price: '$680', time: '60 分鐘', desc: '五段式角蛋白重建，回復髮絲絲滑光澤。', img: 'https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=800&q=80' }
+    ];
+
+    function renderServices(cat) {
+      const grid = document.getElementById('service-grid');
+      grid.innerHTML = services.filter(s => s.cat === cat).map(s => `
+        <div class="bg-[#FAF8F5] rounded-2xl overflow-hidden border border-[#EFE9E1] hover:shadow-md transition fade-in">
+          <img src="${s.img}" alt="${s.title}" class="w-full h-48 object-cover" />
+          <div class="p-5">
+            <div class="flex justify-between items-start mb-2">
+              <h3 class="font-semibold">${s.title}</h3>
+              <span class="font-semibold text-[#8C7A6B]">${s.price}</span>
+            </div>
+            <p class="text-xs text-[#8C7A6B] mb-2">需時約 ${s.time}</p>
+            <p class="text-sm text-[#6B5E53] mb-4">${s.desc}</p>
+            <button onclick="openBooking('${s.title} (${s.price})')" class="w-full border border-[#2C2520] text-[#2C2520] py-2 rounded-full text-xs font-medium hover:bg-[#2C2520] hover:text-white transition">預約此項目</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterServices(cat, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.remove('bg-[#2C2520]', 'text-white');
+        b.classList.add('bg-[#F2ECE4]', 'text-[#5C5047]');
+      });
+      btn.classList.remove('bg-[#F2ECE4]', 'text-[#5C5047]');
+      btn.classList.add('bg-[#2C2520]', 'text-white');
+      renderServices(cat);
+    }
+
+    function openBooking(serviceName) {
+      if (serviceName) document.getElementById('book-service').value = serviceName;
+      document.getElementById('booking-modal').classList.remove('hidden');
+      document.getElementById('booking-modal').classList.add('flex');
+    }
+
+    function closeBooking() {
+      document.getElementById('booking-modal').classList.add('hidden');
+      document.getElementById('booking-modal').classList.remove('flex');
+    }
+
+    function submitBooking(e) {
+      e.preventDefault();
+      const s = document.getElementById('book-service').value;
+      const d = document.getElementById('book-date').value;
+      const t = document.getElementById('book-time').value;
+      const n = document.getElementById('book-name').value;
+      const p = document.getElementById('book-phone').value;
+      const msg = encodeURIComponent(`你好！我想預約 ATELIER HAIR：\n服務：${s}\n日期：${d} ${t}\n稱呼：${n}\n電話：${p}`);
+      window.open(`https://wa.me/85290000000?text=${msg}`, '_blank');
+      closeBooking();
+    }
+
+    renderServices('cut');
+  </script>
+</body>
+</html>
