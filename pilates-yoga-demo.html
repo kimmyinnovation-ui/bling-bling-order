@@ -1,1 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SERENE STUDIO | 香港普拉提及瑜伽練習空間</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang HK", "Microsoft JhengHei", sans-serif; }
+    .fade-in { animation: fadeIn 0.4s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="bg-[#F5F6F3] text-[#28312B]">
 
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 bg-[#F5F6F3]/90 backdrop-blur border-b border-[#DCE2D9]">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="#" class="text-xl font-semibold tracking-[0.2em]">SERENE STUDIO</a>
+      <nav class="hidden md:flex items-center gap-8 text-sm text-[#58665C]">
+        <a href="#services" class="hover:text-[#28312B] transition">課程與價目</a>
+        <a href="#instructors" class="hover:text-[#28312B] transition">導師團隊</a>
+        <a href="#reviews" class="hover:text-[#28312B] transition">學員分享</a>
+      </nav>
+      <button onclick="openBooking()" class="bg-[#4B6653] text-white text-sm px-5 py-2.5 rounded-full hover:bg-[#3B5242] transition">
+        立即預約
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 py-14 md:py-24 grid md:grid-cols-2 gap-10 items-center">
+      <div class="fade-in">
+        <p class="text-xs tracking-[0.25em] uppercase text-[#4B6653] mb-3">Hong Kong · Pilates & Yoga</p>
+        <h1 class="text-4xl md:text-5xl font-light leading-tight mb-5">
+          在呼吸與控制之間<br /><span class="font-semibold">找回身體的平衡與柔韌</span>
+        </h1>
+        <p class="text-[#58665C] leading-relaxed mb-8">
+          結合器械普拉提（Reformer Pilates）的精準核心鍛鍊與正念瑜伽的深度伸展，小班教學照顧每一位學員的體態與節奏。
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <button onclick="openBooking()" class="bg-[#4B6653] text-white px-7 py-3.5 rounded-full text-sm font-medium hover:bg-[#3B5242] transition">
+            預約首次體驗
+          </button>
+          <a href="#services" class="border border-[#B9C5B9] text-[#28312B] px-7 py-3.5 rounded-full text-sm font-medium hover:bg-white transition">
+            瀏覽課程價目
+          </a>
+        </div>
+      </div>
+      <div class="relative rounded-3xl overflow-hidden shadow-xl aspect-[4/5] bg-[#DCE2D9]">
+        <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1000&q=80" alt="普拉提及瑜伽練習空間" class="w-full h-full object-cover" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="py-16 md:py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center mb-10">
+        <h2 class="text-3xl font-light mb-2">精選課程項目</h2>
+        <p class="text-sm text-[#4B6653]">明碼實價，單堂或套票均可靈活預約</p>
+      </div>
+      <div class="flex justify-center gap-2 mb-10 flex-wrap" id="tabs">
+        <button onclick="filterServices('pilates', this)" class="tab-btn bg-[#4B6653] text-white px-5 py-2 rounded-full text-sm">器械普拉提</button>
+        <button onclick="filterServices('yoga', this)" class="tab-btn bg-[#E9EFE7] text-[#3F5345] px-5 py-2 rounded-full text-sm">正念瑜伽</button>
+        <button onclick="filterServices('private', this)" class="tab-btn bg-[#E9EFE7] text-[#3F5345] px-5 py-2 rounded-full text-sm">一對一體態調理</button>
+      </div>
+      <div id="service-grid" class="grid md:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- Instructors -->
+  <section id="instructors" class="py-16 md:py-20">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-light mb-2">專業導師團隊</h2>
+        <p class="text-sm text-[#4B6653]">持 STOTT PILATES / RYT 200 國際認證</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-[#E5ECE3]">
+          <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=800&q=80" alt="普拉提導師" class="w-full h-72 object-cover" />
+          <div class="p-6">
+            <h3 class="font-semibold text-lg">Rachel Chow</h3>
+            <p class="text-xs text-[#4B6653] mb-2">Lead Pilates Instructor｜10 年經驗</p>
+            <p class="text-sm text-[#58665C]">專注核心穩定、脊椎排列改善及跑者下肢平衡訓練。</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-[#E5ECE3]">
+          <img src="https://images.unsplash.com/photo-1599447421416-3414500d18a5?auto=format&fit=crop&w=800&q=80" alt="瑜伽導師" class="w-full h-72 object-cover" />
+          <div class="p-6">
+            <h3 class="font-semibold text-lg">Claire Tang</h3>
+            <p class="text-xs text-[#4B6653] mb-2">Senior Yoga Teacher｜8 年經驗</p>
+            <p class="text-sm text-[#58665C]">擅長陰陽瑜伽、肩頸深度伸展與呼吸減壓引導。</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-[#E5ECE3]">
+          <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=800&q=80" alt="體態調理導師" class="w-full h-72 object-cover" />
+          <div class="p-6">
+            <h3 class="font-semibold text-lg">Hannah Mak</h3>
+            <p class="text-xs text-[#4B6653] mb-2">Posture Specialist｜7 年經驗</p>
+            <p class="text-sm text-[#58665C]">協助久坐族與熟齡學員重建關節活動度與體態線條。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section id="reviews" class="py-16 bg-[#E9EFE7]">
+    <div class="max-w-5xl mx-auto px-4 text-center">
+      <h2 class="text-3xl font-light mb-10">學員真實分享</h2>
+      <div class="grid md:grid-cols-2 gap-6 text-left">
+        <div class="bg-white p-6 rounded-2xl shadow-sm">
+          <p class="text-amber-500 text-sm mb-2">★★★★★</p>
+          <p class="text-sm text-[#3F5345] leading-relaxed mb-3">「上完幾堂 Reformer 之後，腰背緊繃明顯改善，導師會逐一調整動作，非常安心。」</p>
+          <p class="text-xs text-[#4B6653]">— 黃小姐（中環教室）</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow-sm">
+          <p class="text-amber-500 text-sm mb-2">★★★★★</p>
+          <p class="text-sm text-[#3F5345] leading-relaxed mb-3">「傍晚的修復瑜伽節奏剛剛好，練完晚上睡得特別沉，空間採光也很舒服。」</p>
+          <p class="text-xs text-[#4B6653]">— 梁小姐（尖沙咀教室）</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-10 bg-[#28312B] text-[#D7E0D8] text-sm">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between gap-4">
+      <div>
+        <p class="text-white font-semibold tracking-[0.2em] mb-1">SERENE STUDIO</p>
+        <p class="text-xs text-[#A3B3A6]">地址：中環擺花街 28 號 6 樓｜開放時間：07:30 - 21:30</p>
+      </div>
+      <p class="text-xs text-[#A3B3A6]">© 2026 SERENE STUDIO. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Booking Modal -->
+  <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 md:p-8 shadow-2xl fade-in">
+      <div class="flex justify-between items-center mb-5">
+        <h3 class="text-xl font-semibold">線上預約課程</h3>
+        <button onclick="closeBooking()" class="text-[#4B6653] hover:text-[#28312B] text-2xl leading-none">&times;</button>
+      </div>
+      <form onsubmit="submitBooking(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs text-[#58665C] mb-1">選擇課程</label>
+          <select id="book-service" required class="w-full border border-[#CBD5C9] rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#4B6653]">
+            <option value="器械普拉提小班體驗 ($280)">器械普拉提小班體驗 ($280)</option>
+            <option value="核心線條 Reformer 常規課 ($360)">核心線條 Reformer 常規課 ($360)</option>
+            <option value="正念流動 / 修復瑜伽 ($240)">正念流動 / 修復瑜伽 ($240)</option>
+            <option value="一對一體態與呼吸評估 ($780)">一對一體態與呼吸評估 ($780)</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-[#58665C] mb-1">預約日期</label>
+            <input type="date" id="book-date" required class="w-full border border-[#CBD5C9] rounded-xl px-3.5 py-2.5 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-[#58665C] mb-1">時段</label>
+            <select id="book-time" class="w-full border border-[#CBD5C9] rounded-xl px-3.5 py-2.5 text-sm">
+              <option>08:30</option><option>12:30</option><option>18:15</option><option>19:45</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs text-[#58665C] mb-1">你的稱呼</label>
+          <input type="text" id="book-name" placeholder="例如：陳小姐" required class="w-full border border-[#CBD5C9] rounded-xl px-3.5 py-2.5 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs text-[#58665C] mb-1">聯絡電話 / WhatsApp</label>
+          <input type="tel" id="book-phone" placeholder="例如：9123 4567" required class="w-full border border-[#CBD5C9] rounded-xl px-3.5 py-2.5 text-sm" />
+        </div>
+        <button type="submit" class="w-full bg-[#4B6653] text-white py-3 rounded-full text-sm font-medium hover:bg-[#3B5242] transition">
+          確認並以 WhatsApp 傳送預約
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const services = [
+      { cat: 'pilates', title: '器械普拉提小班體驗', price: '$280', time: '55 分鐘', desc: '適合首次接觸 Reformer，建立正確呼吸與核心發力。', img: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=80' },
+      { cat: 'pilates', title: '核心線條 Reformer 常規課', price: '$360', time: '55 分鐘', desc: '透過彈簧阻力強化深層腹肌、臀肌與背部控制力。', img: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=800&q=80' },
+      { cat: 'yoga', title: '正念流動 / 修復瑜伽', price: '$240', time: '60 分鐘', desc: '結合溫和串聯與深層伸展，舒緩日常累積的疲勞。', img: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=800&q=80' },
+      { cat: 'yoga', title: '晚間助眠陰瑜伽', price: '$240', time: '60 分鐘', desc: '低強度靜態停留配合調息，幫助神經系統放鬆。', img: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=800&q=80' },
+      { cat: 'private', title: '一對一體態與呼吸評估', price: '$780', time: '60 分鐘', desc: '針對高低肩、骨盆前傾或運動後恢復度身設計。', img: 'https://images.unsplash.com/photo-1599447421416-3414500d18a5?auto=format&fit=crop&w=800&q=80' }
+    ];
+
+    function renderServices(cat) {
+      const grid = document.getElementById('service-grid');
+      grid.innerHTML = services.filter(s => s.cat === cat).map(s => `
+        <div class="bg-[#F5F6F3] rounded-2xl overflow-hidden border border-[#E5ECE3] hover:shadow-md transition fade-in">
+          <img src="${s.img}" alt="${s.title}" class="w-full h-48 object-cover" />
+          <div class="p-5">
+            <div class="flex justify-between items-start mb-2">
+              <h3 class="font-semibold">${s.title}</h3>
+              <span class="font-semibold text-[#4B6653]">${s.price}</span>
+            </div>
+            <p class="text-xs text-[#4B6653] mb-2">需時約 ${s.time}</p>
+            <p class="text-sm text-[#58665C] mb-4">${s.desc}</p>
+            <button onclick="openBooking('${s.title} (${s.price})')" class="w-full border border-[#4B6653] text-[#4B6653] py-2 rounded-full text-xs font-medium hover:bg-[#4B6653] hover:text-white transition">預約此課程</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterServices(cat, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.remove('bg-[#4B6653]', 'text-white');
+        b.classList.add('bg-[#E9EFE7]', 'text-[#3F5345]');
+      });
+      btn.classList.remove('bg-[#E9EFE7]', 'text-[#3F5345]');
+      btn.classList.add('bg-[#4B6653]', 'text-white');
+      renderServices(cat);
+    }
+
+    function openBooking(serviceName) {
+      if (serviceName) document.getElementById('book-service').value = serviceName;
+      document.getElementById('booking-modal').classList.remove('hidden');
+      document.getElementById('booking-modal').classList.add('flex');
+    }
+
+    function closeBooking() {
+      document.getElementById('booking-modal').classList.add('hidden');
+      document.getElementById('booking-modal').classList.remove('flex');
+    }
+
+    function submitBooking(e) {
+      e.preventDefault();
+      const s = document.getElementById('book-service').value;
+      const d = document.getElementById('book-date').value;
+      const t = document.getElementById('book-time').value;
+      const n = document.getElementById('book-name').value;
+      const p = document.getElementById('book-phone').value;
+      const msg = encodeURIComponent(`你好！我想預約 SERENE STUDIO：\n課程：${s}\n日期：${d} ${t}\n稱呼：${n}\n電話：${p}`);
+      window.open(`https://wa.me/85290000000?text=${msg}`, '_blank');
+      closeBooking();
+    }
+
+    renderServices('pilates');
+  </script>
+</body>
+</html>
