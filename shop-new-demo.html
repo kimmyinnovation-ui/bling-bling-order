@@ -6,13 +6,12 @@
   <title>方案目錄與行業示範｜Shop New Demo</title>
   <style>
     :root {
-      --bg: #f8f7f5;
+      --bg: #f5f3ef;
       --surface: #ffffff;
-      --ink: #1e2221;
-      --muted: #666d6a;
-      --line: #e5e2dc;
-      --accent: #2c423f;
-      --accent-soft: #eef2f1;
+      --ink: #181c1b;
+      --muted: #616865;
+      --line: #e4e0d8;
+      --accent: #1f2e2b;
     }
     * { box-sizing: border-box; }
     body {
@@ -20,21 +19,21 @@
       font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.55;
-      padding-bottom: 64px;
+      line-height: 1.5;
+      padding-bottom: 72px;
     }
     header {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(248, 247, 245, 0.92);
-      backdrop-filter: blur(10px);
+      background: rgba(245, 243, 239, 0.94);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
     }
     .nav-in {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
-      padding: 14px 18px;
+      padding: 13px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -42,109 +41,144 @@
     }
     .brand {
       font-weight: 700;
-      font-size: 16px;
-      letter-spacing: 0.02em;
+      font-size: 15px;
       color: var(--ink);
       text-decoration: none;
+      letter-spacing: 0.02em;
     }
     .nav-cta {
       font-size: 13px;
       font-weight: 600;
-      color: var(--surface);
+      color: #fff;
       background: var(--accent);
       text-decoration: none;
-      padding: 8px 14px;
+      padding: 8px 15px;
       border-radius: 999px;
       white-space: nowrap;
     }
     main {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
-      padding: 28px 18px 0;
+      padding: 20px 16px 0;
     }
     .hero {
-      padding: 12px 0 24px;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 24px;
+      background: linear-gradient(145deg, #ffffff 0%, #f1efe9 100%);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 24px 20px;
+      margin-bottom: 16px;
     }
     .eyebrow {
-      font-size: 12px;
-      letter-spacing: 0.08em;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--muted);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
     h1 {
-      margin: 0 0 10px;
-      font-size: clamp(26px, 4vw, 36px);
+      margin: 0 0 8px;
+      font-size: clamp(24px, 6vw, 34px);
       font-weight: 700;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
     }
     .hero p {
       margin: 0;
-      max-width: 560px;
+      max-width: 540px;
       color: var(--muted);
-      font-size: 15px;
+      font-size: 14px;
     }
     .filters {
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
       gap: 8px;
-      margin-bottom: 22px;
+      padding-bottom: 4px;
+      margin-bottom: 16px;
     }
+    .filters::-webkit-scrollbar { display: none; }
     .filter-btn {
+      flex: 0 0 auto;
       border: 1px solid var(--line);
       background: var(--surface);
       color: var(--muted);
       font-size: 13px;
       font-weight: 600;
-      padding: 7px 14px;
+      padding: 8px 15px;
       border-radius: 999px;
       cursor: pointer;
     }
     .filter-btn.active {
       background: var(--accent);
       border-color: var(--accent);
-      color: var(--surface);
+      color: #fff;
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
     }
     .card {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 18px;
+      border-radius: 20px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
+      box-shadow: 0 4px 16px rgba(24, 28, 27, 0.04);
     }
-    .meta {
+    .card-banner {
+      height: 76px;
+      padding: 14px 16px;
       display: flex;
+      align-items: flex-end;
       justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 8px;
+      color: #fff;
+      position: relative;
     }
-    .pill {
-      background: var(--accent-soft);
-      color: var(--accent);
-      padding: 2px 9px;
+    .theme-beauty { background: linear-gradient(135deg, #8c4a63 0%, #c47a96 100%); }
+    .theme-health { background: linear-gradient(135deg, #1b5e50 0%, #3d8b7b 100%); }
+    .theme-hair   { background: linear-gradient(135deg, #594330 0%, #8f6d50 100%); }
+    .theme-nail   { background: linear-gradient(135deg, #9d4565 0%, #df8ea9 100%); }
+    .theme-petg   { background: linear-gradient(135deg, #2b6f6e 0%, #58a6a4 100%); }
+    .theme-pets   { background: linear-gradient(135deg, #b45b12 0%, #e0822b 100%); }
+    .theme-fit1   { background: linear-gradient(135deg, #3c4635 0%, #6b7660 100%); }
+    .theme-fit2   { background: linear-gradient(135deg, #1c3d5e 0%, #3b76ad 100%); }
+
+    .banner-tag {
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 3px 10px;
       border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .banner-sub {
+      font-size: 11.5px;
+      opacity: 0.92;
       font-weight: 600;
     }
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 14px;
+    }
     .card h2 {
-      margin: 0 0 6px;
-      font-size: 18px;
+      margin: 0 0 5px;
+      font-size: 17px;
       font-weight: 700;
+      letter-spacing: -0.01em;
     }
     .card p {
       margin: 0;
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--muted);
     }
     .card-foot {
@@ -156,45 +190,47 @@
       border-top: 1px solid var(--line);
     }
     .price {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
-      color: var(--ink);
+      color: var(--muted);
     }
     .link-btn {
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--ink);
       text-decoration: none;
+      background: #f5f3ef;
       border: 1px solid var(--line);
-      padding: 7px 13px;
+      padding: 8px 14px;
       border-radius: 999px;
       white-space: nowrap;
     }
     .link-btn:hover {
+      background: var(--accent);
       border-color: var(--accent);
-      color: var(--accent);
+      color: #fff;
     }
     .inquiry {
-      margin-top: 36px;
+      margin-top: 24px;
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 22px;
+      border-radius: 20px;
+      padding: 20px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
     }
-    .inquiry h3 { margin: 0 0 4px; font-size: 17px; }
-    .inquiry p { margin: 0; font-size: 14px; color: var(--muted); }
+    .inquiry h3 { margin: 0 0 4px; font-size: 16px; }
+    .inquiry p { margin: 0; font-size: 13.5px; color: var(--muted); }
     .inquiry-btn {
       background: var(--accent);
-      color: var(--surface);
+      color: #fff;
       text-decoration: none;
-      font-size: 14px;
-      font-weight: 600;
-      padding: 10px 18px;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 11px 18px;
       border-radius: 999px;
       white-space: nowrap;
     }
@@ -212,7 +248,7 @@
     <section class="hero">
       <div class="eyebrow">Booking &amp; Ordering Demos</div>
       <h1>行業預約與落單方案</h1>
-      <p>以目錄方式整理各行業示範頁，先揀貼近業務流程嘅版型，再按實機體驗調整。</p>
+      <p>點入各行各業示範頁測試流程，每頁頂部都可直接返回目錄。</p>
     </section>
 
     <div class="filters" role="tablist" aria-label="行業分類">
@@ -244,66 +280,74 @@
     const DEMOS = [
       {
         cat: "beauty",
+        theme: "theme-beauty",
         catLabel: "美容",
+        sub: "預約流程",
         title: "美容院預約示範",
         desc: "療程分類、時段選擇與自助預約表單。",
-        meta: "預約流程",
         href: "./beauty-demo.html"
       },
       {
         cat: "beauty",
+        theme: "theme-health",
         catLabel: "健康",
+        sub: "計劃選單",
         title: "健康檢查計劃選單",
         desc: "多項套餐自選、合計計算與時段登記。",
-        meta: "計劃選單",
         href: "./checkup-only.html"
       },
       {
         cat: "beauty",
+        theme: "theme-hair",
         catLabel: "髮型",
+        sub: "沙龍預約",
         title: "Atelier Hair Lounge",
         desc: "剪髮染髮與頭皮護理，附髮質備註。",
-        meta: "沙龍預約",
         href: "./hair-demo.html"
       },
       {
         cat: "beauty",
+        theme: "theme-nail",
         catLabel: "美甲",
+        sub: "美甲預約",
         title: "Glaze & Rose Nail Studio",
         desc: "Gel 甲款式、卸甲加購與參考圖確認。",
-        meta: "美甲預約",
         href: "./nail-demo.html"
       },
       {
         cat: "pet",
+        theme: "theme-petg",
         catLabel: "寵物美容",
+        sub: "美容預約",
         title: "PawSpa 萌寵美容館",
         desc: "洗澡修剪、碳酸泉加購及毛孩個性備註。",
-        meta: "美容預約",
         href: "./pet-grooming-demo.html"
       },
       {
         cat: "pet",
+        theme: "theme-pets",
         catLabel: "寵物選物",
+        sub: "選物落單",
         title: "PawPick 萌寵選物",
         desc: "三步購物車落單、自取／配送與時段。",
-        meta: "選物落單",
         href: "./pet-shop-demo.html"
       },
       {
         cat: "fitness",
+        theme: "theme-fit1",
         catLabel: "運動",
+        sub: "暖綠版",
         title: "Flow & Core Studio",
         desc: "Pilates、瑜伽與私教套票預約版型。",
-        meta: "暖綠版",
         href: "./fitness-demo.html"
       },
       {
         cat: "fitness",
+        theme: "theme-fit2",
         catLabel: "運動",
+        sub: "幾何版",
         title: "Flow & Core Studio（幾何）",
         desc: "同一預約流程，換用清雅藍系視覺。",
-        meta: "幾何版",
         href: "./fitness-demo1.html"
       }
     ];
@@ -315,17 +359,19 @@
       const list = cat === "all" ? DEMOS : DEMOS.filter(d => d.cat === cat);
       grid.innerHTML = list.map(d => `
         <article class="card">
-          <div>
-            <div class="meta">
-              <span class="pill">${d.catLabel}</span>
-              <span>${d.meta}</span>
-            </div>
-            <h2>${d.title}</h2>
-            <p>${d.desc}</p>
+          <div class="card-banner ${d.theme}">
+            <span class="banner-tag">${d.catLabel}</span>
+            <span class="banner-sub">${d.sub}</span>
           </div>
-          <div class="card-foot">
-            <span class="price">互動示範</span>
-            <a class="link-btn" href="${d.href}">開啟預覽</a>
+          <div class="card-body">
+            <div>
+              <h2>${d.title}</h2>
+              <p>${d.desc}</p>
+            </div>
+            <div class="card-foot">
+              <span class="price">互動示範</span>
+              <a class="link-btn" href="${d.href}">開啟預覽 →</a>
+            </div>
           </div>
         </article>
       `).join("");
